@@ -1951,10 +1951,10 @@ const BENCH_SIDE={chair:1,armchair:1,stove:1,rack:1,shelf:1}; // 옆으로 돌�
 const BENCH_FIX=['chair','table','plant','side'],BENCH_ROT=['armchair','stove','shelf','rack','lamp','rug','win:forest','win:sky','win:sea'];
 // ── 만물상 진열 운영 ──────────────────────────────────────────
 // 11/30부터: 고정 없이 전부 돌려서 매일 다른 8개 (오래 안 나온 것부터, 창문은 하루 2개까지, 의자류 1개 이상)
-// 12/2부터: 그날 새 가구가 들어오면 그 수만큼 '판매율'(팔린 수 ÷ 진열된 날) 제일 낮은 가구가 창고로 빠짐
+// 12/1부터: 그날 새 가구가 들어오면 그 수만큼 '판매율'(팔린 수 ÷ 진열된 날) 제일 낮은 가구가 창고로 빠짐
 //           새 소품은 들어온 날 3번 칸(신상), 다음 날부터 4번 칸 순환에 들어가고 판매율 제일 낮은 소품 하나가 빠짐
 // 새 물건 추가: FURN/DECO에 정의하고 아래 목록에 {k, on:'진열 시작 날짜'} 를 넣으면 끝 (지난 날짜는 절대 바꾸지 말 것: 모두가 같은 진열을 계산하는 기준)
-const STOCK_START='2026-11-30',SWAP_START='2026-12-02',STOCK_N=8,DECO_N=10;
+const STOCK_START='2026-11-30',SWAP_START='2026-12-01',STOCK_N=8,DECO_N=10;
 const NEW_FURN=[],NEW_DECO=[];
 const DECO_BASE=['snowglobe','compass','musicbox','bouquet','frame','starlights','stocking','candle','teapot','globe'];
 const Stock={
@@ -2579,7 +2579,7 @@ const Admin={
     if(SEC.length){const first=admBody.querySelector('.stb');const bar=document.createElement('div');bar.className='stabs';bar.innerHTML=SEC.map((t,i)=>`<button data-st="${i}" class="${(this.stab||0)===i?'on':''}">${t}</button>`).join('');first.parentNode.insertBefore(bar,first);
       bar.querySelectorAll('[data-st]').forEach(x=>x.onclick=()=>{this.stab=+x.dataset.st;bar.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));admBody.querySelectorAll('.stb').forEach(s=>s.style.display=+s.dataset.si===this.stab?'':'none');x.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});const on0=bar.querySelector('.on');if(on0)bar.scrollLeft=on0.offsetLeft-bar.offsetWidth/2+on0.offsetWidth/2;}
     {const el=admBody.querySelector('#stockList');if(el){Stock.load(true).then(()=>{const c=Stock.sim(),t=Quest.today(),nm=k=>{const kk=k.split(':')[0];return kk==='win'?Bench.nm(k):FURN[kk]?FURN[kk].n:DECO[k]?DECO[k][0]:k;},rt=(k,sh)=>`${Stock.sold(k,'9999')}개/${sh[k]||0}일`;
-      el.innerHTML=`<b>오늘 가구</b> ${c.disp.map(k=>esc(nm(k))+(c.newF.includes(k)?'🆕':'')).join(', ')}<br><b>오늘 소품</b> ${[c.r3,c.r4].filter(Boolean).map(k=>esc(nm(k))+(c.newD===k?'🆕':'')).join(', ')}<br><small>12/2부터 새 가구 들어오는 날 판매율 낮은 가구가 빠져</small><br><b>판매(팔린 수/진열된 날)</b><br>${c.pool.map(k=>esc(nm(k))+' '+rt(k,c.shown)).join(' · ')}<br>${c.dpool.map(k=>esc(nm(k))+' '+rt(k,c.ds)).join(' · ')}${c.out.length||c.dout.length?`<br><b>창고로 간 것</b> ${c.out.concat(c.dout).map(o=>esc(nm(o.k))+'('+o.d.slice(5)+')').join(', ')}`:''}<br><small>예정: 가구 ${NEW_FURN.filter(x=>x.on>t).length}개 · 소품 ${NEW_DECO.filter(x=>x.on>t).length}개</small>`;});}}
+      el.innerHTML=`<b>오늘 가구</b> ${c.disp.map(k=>esc(nm(k))+(c.newF.includes(k)?'🆕':'')).join(', ')}<br><b>오늘 소품</b> ${[c.r3,c.r4].filter(Boolean).map(k=>esc(nm(k))+(c.newD===k?'🆕':'')).join(', ')}<br><small>12/1부터 새 가구 들어오는 날 판매율 낮은 가구가 빠져</small><br><b>판매(팔린 수/진열된 날)</b><br>${c.pool.map(k=>esc(nm(k))+' '+rt(k,c.shown)).join(' · ')}<br>${c.dpool.map(k=>esc(nm(k))+' '+rt(k,c.ds)).join(' · ')}${c.out.length||c.dout.length?`<br><b>창고로 간 것</b> ${c.out.concat(c.dout).map(o=>esc(nm(o.k))+'('+o.d.slice(5)+')').join(', ')}`:''}<br><small>예정: 가구 ${NEW_FURN.filter(x=>x.on>t).length}개 · 소품 ${NEW_DECO.filter(x=>x.on>t).length}개</small>`;});}}
     {const el=admBody.querySelector('#resList');if(el){Res.at=0;Res.load().then(()=>{const L=Res.list.filter(r=>r.name!==H_NAME).sort((a,b)=>(b.day||0)-(a.day||0));el.innerHTML=`<b>${L.length}명</b> (현디 빼고)<br>`+(L.map(r=>`${esc(r.name)} · ${r.day?r.day+'일차':'도착 전'}${r.open>1?` <small>(못 한 날 ${r.open-1}개 쌓임)</small>`:''}${r.v?` <small style="opacity:.6">${esc(r.v)}</small>`:''}${r.cd?` <small>⛺${r.cd.ok?r.cd.n+'개 보임':'못 불러옴'}${r.cd.mine!=null?'·내텐트 '+r.cd.mine:''}</small>`:''}${r.err?`<br><small style="color:#c55">⚠ ${esc(r.err.w)}: ${esc(r.err.m)} (${esc(r.err.v||'')})</small>`:''}`).join('<br>')||'아직 없어');}).catch(()=>{el.textContent='불러오기 실패 · 온라인일 때만 돼';});}}
     admBody.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>this.click(x.dataset.k));
     admBody.querySelectorAll('[data-hm]').forEach(x=>x.onclick=()=>{const m=hm[+x.dataset.hm];if(!m)return;const RP=Me.d.hRep||(Me.d.hRep={}),done=RP[m.id];admEl.classList.remove('on');
