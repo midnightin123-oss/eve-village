@@ -748,7 +748,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1128u</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1128v</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -1913,7 +1913,7 @@ const HDK=0.736; // 바닥 깊이 1(가로%)이 화면 세로로 몇 %인지
 //   pl: 놓을 수 있는 곳(앞에 있는 게 처음 꺼낼 때 기본) — 'floor' 바닥 · 'wall' 벽에 걸기 · 'top' 테이블·협탁 위
 //       예) 양말·전구줄 ['wall'] / 나침반·찻주전자 ['top','floor'] / 액자 ['wall','top'] / 침대·의자 ['floor'](안 쓰면 바닥)
 //   top: 이 가구 위에 물건을 올릴 수 있으면 윗면 범위(그림 안 비율) [왼x, 오른x, 뒤y, 앞y]
-//   wsw: 벽에 걸 때 폭(없으면 sw)
+//   wsw: 벽에 걸 때 폭(없으면 sw) · wimg/war: 벽에 걸 때 쓰는 그림·비율(전구줄처럼 펼친 모양이 따로 있으면) · photo: 사진 넣기 가능
 const FURN={
   bed:{n:'침대',sw:1.8,fw:1.65,fd:0.62,s:[0.98,0.9,1.05],seat:'lie',ar:424/572,ars:599/441,fr:{f:1,s:1},hip:{f:[0.45,0.6],s:[0.5,0.53]},rot:[['f'],['s'],['f',1]]},
   rug:{n:'러그',sw:1.91,flat:1,ar:351/558,rot:[['f']]},
@@ -1934,8 +1934,8 @@ const DECO={snowglobe:['스노우볼',14,'흔들면 눈이 와. 이 마을에서
  frame:['빈 액자',8,'뭘 넣을지는 네 몫이야. 거울은 넣지 마. 나랑 눈 마주치니까.',1.189],starlights:['별 전구줄',11,'진짜 별은 비싸서 못 들여놨어. 이걸로 참아.',0.687],
  stocking:['크리스마스 양말',7,'걸어 두면 뭐가 들어온대. 보통은 먼지지만.',1.586],candle:['촛대',6,'불은 켜져 있어. 언제부터인지는 나도 몰라.',0.961],
  teapot:['찻주전자',9,'차는 안 들어 있어. 차 마실 시간은 여기 넘치는데 말이야.',0.871],globe:['지구본',13,'우리 마을은 너무 작아서 안 나와. 섭섭하구먼.',1.368]};
-const DECO_PL={stocking:['wall'],starlights:['wall'],frame:['wall','top']},DECO_WSW={starlights:1.1,stocking:0.42,frame:0.42};
-Object.entries(DECO).forEach(([k,d])=>{FURN[k]={n:d[0],sw:k==='starlights'?0.5:0.36,fw:0.32,fd:0.28,ar:d[3],rot:[['f']],deco:1,pl:DECO_PL[k]||['top','floor'],wsw:DECO_WSW[k]};window.MAPS['b_h_'+k]='deco/'+k+'.webp';});
+const DECO_PL={stocking:['wall'],starlights:['wall'],frame:['top']},DECO_WSW={starlights:5,stocking:0.42};
+Object.entries(DECO).forEach(([k,d])=>{FURN[k]={n:d[0],sw:k==='starlights'?0.5:k==='frame'?0.46:0.36,fw:0.32,fd:0.28,ar:d[3],rot:[['f']],deco:1,pl:DECO_PL[k]||['top','floor'],wsw:DECO_WSW[k]};if(k==='starlights'){FURN[k].wimg='h_starlights_w';FURN[k].war=165/1200;window.MAPS['b_h_starlights_w']='deco/starlights_w.webp';}if(k==='frame')FURN[k].photo=1;window.MAPS['b_h_'+k]='deco/'+k+'.webp';});
 // 옷은 만물상에서 하나씩 (day=그날부터 진열). 니트·멜빵·파자마는 3D 오면 추가
 // 색까지 정해서 파는 옷 (같은 옷을 색만 바꿔 또 팔 수 있게). cl=옷 모양, col=색
 const OUT_SHOP={hood_brown:{cl:3,col:'#8a5a3c',nm:'갈색 곰돌이귀 후드',p:32,day:2,line:'곰 귀 달린 후드야. 쓰면 곰이 되는 건 아니고, 곰 같아지긴 해.'},
@@ -1988,8 +1988,28 @@ const HVIEWS=['sea','forest','sky'],HVIEWN={sea:'바다',forest:'숲',sky:'하�
 const HOME_KINDS=['bed','shelf','rack','lamp','stove','rug','table','chair','armchair','side','plant'];
 const HENT=[40,91,60,100]; // 입구 앞은 비워둠
 const Home={edit:false,sel:null,drag:null,host:null,
-  room(){if(this.host)return this.host.R;let R=Me.d.room;if(!R||R.ver!==3)R=Me.d.room={ver:3,items:[],inv:[{k:'bed'},{k:'rug'},{k:'lamp'},{k:'win',v:'sea'}]};R.inv=R.inv||[];R.items=(R.items||[]).filter(o=>o&&FURN[o.k]);R.items.forEach(o=>{if(!o.u)o.u=Math.random().toString(36).slice(2,8);if(!o.m&&!FURN[o.k].wall&&(FURN[o.k].pl||[])[0]==='wall'&&!(FURN[o.k].pl||[]).includes('floor')){o.m='wall';o.y=Math.min(o.y,HWALL.y1-3);this.clamp(o);}});return R;},
+  room(){if(this.host)return this.host.R;let R=Me.d.room;if(!R||R.ver!==3)R=Me.d.room={ver:3,items:[],inv:[{k:'bed'},{k:'rug'},{k:'lamp'},{k:'win',v:'sea'}]};R.inv=R.inv||[];R.items=(R.items||[]).filter(o=>o&&FURN[o.k]);R.items.forEach(o=>{if(!o.u)o.u=Math.random().toString(36).slice(2,8);{const L=this.PL(o.k);let m=o.m&&L.includes(o.m)?o.m:(L[0]==='top'?'floor':L[0]);if(m==='top'&&!R.items.some(p=>p.u===o.on&&FURN[p.k].top))m='floor';if(!FURN[o.k].wall&&!L.includes(m)&&!(L[0]==='wall'&&!o.m))o._back=1;}if(!o.m&&!FURN[o.k].wall&&(FURN[o.k].pl||[])[0]==='wall'&&!(FURN[o.k].pl||[]).includes('floor')){o.m='wall';o.y=Math.min(o.y,HWALL.y1-3);this.clamp(o);}});if(R.items.some(o=>o._back)){R.items.filter(o=>o._back).forEach(o=>R.inv.push(o.ph?{k:o.k,ph:o.ph}:{k:o.k}));R.items=R.items.filter(o=>!o._back);}return R;},
   PL(k){const F=FURN[k];return F.pl||(F.wall?['wall']:['floor']);},
+  // 액자 사진: 액자 그림 안쪽(기울어진 네모)에 사진을 두 삼각형으로 나눠 붙여서 새 그림으로 만듦
+  FQ:[[60,44],[143,51],[127,196],[42,175]],
+  photoKey(o){const key='h_frame_'+o.u+'_'+(o.ph.length%9973);if(window.MAPS['b_'+key])return key;if(this._pk&&this._pk[key])return 'h_frame';(this._pk||(this._pk={}))[key]=1;
+    const fr=new Image(),ph=new Image();let n=0;const go=()=>{if(++n<2)return;try{const c=document.createElement('canvas');c.width=fr.naturalWidth;c.height=fr.naturalHeight;const x=c.getContext('2d');x.drawImage(fr,0,0);
+      const Q=this.FQ.map(([a,b])=>[a*c.width/201,b*c.height/239]),w=ph.naturalWidth,hh=ph.naturalHeight;
+      const tri=(p0,p1,p2,s0,s1,s2)=>{x.save();x.beginPath();x.moveTo(...p0);x.lineTo(...p1);x.lineTo(...p2);x.closePath();x.clip();
+        const [x0,y0]=s0,[x1,y1]=s1,[x2,y2]=s2,dn=x0*(y1-y2)+x1*(y2-y0)+x2*(y0-y1);
+        const a=(p0[0]*(y1-y2)+p1[0]*(y2-y0)+p2[0]*(y0-y1))/dn,b=(p0[0]*(x2-x1)+p1[0]*(x0-x2)+p2[0]*(x1-x0))/dn,cc=(p0[0]*(x1*y2-x2*y1)+p1[0]*(x2*y0-x0*y2)+p2[0]*(x0*y1-x1*y0))/dn;
+        const d2=(p0[1]*(y1-y2)+p1[1]*(y2-y0)+p2[1]*(y0-y1))/dn,e=(p0[1]*(x2-x1)+p1[1]*(x0-x2)+p2[1]*(x1-x0))/dn,f=(p0[1]*(x1*y2-x2*y1)+p1[1]*(x2*y0-x0*y2)+p2[1]*(x0*y1-x1*y0))/dn;
+        x.transform(a,d2,b,e,cc,f);x.drawImage(ph,0,0);x.restore();};
+      // 가장자리 틈 안 보이게 살짝 넓혀서
+      const C=[Q[0][0]+Q[2][0],Q[0][1]+Q[2][1]].map(v=>v/2),G=Q.map(([a,b])=>[a+(a-C[0])*0.015,b+(b-C[1])*0.015]);
+      tri(G[0],G[1],G[3],[0,0],[w,0],[0,hh]);tri(G[1],G[2],G[3],[w,0],[w,hh],[0,hh]);
+      x.save();x.globalCompositeOperation='multiply';x.globalAlpha=0.12;x.fillStyle='#c9a27a';x.beginPath();x.moveTo(...G[0]);G.slice(1).forEach(p=>x.lineTo(...p));x.closePath();x.fill();x.restore();
+      window.MAPS['b_'+key]=c.toDataURL('image/png');if(placeKey==='home'){this.build();buildOcc();if(this.edit)this.hi();}}catch(e){reportErr(e,'photo');}};
+    fr.onload=go;ph.onload=go;fr.src=window.MAPS['b_h_frame'];ph.src=o.ph;return 'h_frame';},
+  photoView(o){if(!o||!o.ph)return;Camp.show(`<div class="hd">${this.host?esc(this.host.name||'친구')+'의 액자':'내 액자'}</div><div style="text-align:center;padding:6px 0 4px"><img src="${o.ph}" alt="" style="width:62%;max-width:240px;border-radius:6px;border:8px solid #a8693f;box-shadow:0 6px 18px rgba(0,0,0,.35)"></div><div class="sub" style="text-align:center">${this.host?'친구가 아끼는 사진인가 봐.':'꾸미기에서 액자를 누르면 사진을 바꿀 수 있어.'}</div>`);},
+  pickPhoto(o){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+      im.onload=()=>{try{const W=120,H=180,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),r=W/H,ir=im.naturalWidth/im.naturalHeight;let sw,sh;if(ir>r){sh=im.naturalHeight;sw=sh*r;}else{sw=im.naturalWidth;sh=sw/r;}
+        x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,0,0,W,H);o.ph=c.toDataURL('image/jpeg',0.72);URL.revokeObjectURL(url);Snd.syn('tap');say(me,'사진을 넣었어');this.refresh();Me.save();}catch(e){reportErr(e,'pickPhoto');}};im.src=url;};inp.click();},
   mode(o){const L=this.PL(o.k);if(o.m&&L.includes(o.m))return o.m==='top'&&!this.hostOf(o)?(L.includes('floor')?'floor':L[0]==='top'?'floor':L[0]):o.m;return L[0]==='top'?'floor':L[0];},
   hostOf(o){if(!o.on)return null;const H=this.room().items.find(p=>p.u===o.on);return H&&FURN[H.k].top?H:null;},
   // 테이블 윗면(화면 좌표) [x0,x1,y0,y1]
@@ -1999,7 +2019,7 @@ const Home={edit:false,sel:null,drag:null,host:null,
   U0(){return PLACES.home.size*(0.78+0.45*0.7)*150;}, // 캐릭터 키를 가로 %로
   view(o){const F=FURN[o.k],r=F.rot[(o.d||0)%F.rot.length];return {side:r[0]==='s',flip:!!r[1]};},
   dims(o){const F=FURN[o.k],U=this.U0(),v=this.view(o);
-    if(F.wall||this.mode(o)==='wall'){const w=(F.wsw||F.sw)*U;return {w,h:w*F.ar*(2/3),sw:w};}
+    if(F.wall||this.mode(o)==='wall'){const w=(F.wsw||F.sw)*U;return {w,h:w*(F.war||F.ar)*(2/3),sw:w};}
     if(F.flat){const w=F.sw*U;return {fw:w,fd:w*F.ar*(2/3),sw:w};}
     const s=v.side?F.s:[F.sw,F.fw,F.fd];return {sw:s[0]*U,fw:s[1]*U,fd:s[2]*U*HDK,ar:v.side?F.ars:F.ar};},
   rect(o){const d=this.dims(o),m=this.mode(o);if(m==='wall')return [o.x-d.w/2,o.y-d.h,o.x+d.w/2,o.y];if(m==='top')return [o.x-d.fw*0.3,o.y-d.fd*0.4,o.x+d.fw*0.3,o.y];return [o.x-d.fw/2,o.y-d.fd,o.x+d.fw/2,o.y];},
@@ -2022,8 +2042,10 @@ const Home={edit:false,sel:null,drag:null,host:null,
   build(){const R=this.room(),bld=[],seats=[],glows=[];
     for(const o of R.items){const F=FURN[o.k],d=this.dims(o),v=this.view(o);
       const md=this.mode(o);
-      if(md==='wall'){bld.push({img:o.k==='win'?'h_win_'+(o.v||'sea'):'h_'+o.k,cx:o.x,by:o.y,w:d.w,fp:[[o.x,o.y]],z:o.y,noShadow:1,ho:o});continue;}
-      if(md==='top'){const H=this.hostOf(o);bld.push({img:'h_'+o.k,cx:o.x,by:o.y,w:d.sw,fp:[[o.x,o.y]],z:H.y+0.3+(o.y-this.surf(H)[2])*0.01,noShadow:1,ho:o});continue;}
+      if(md==='wall'){bld.push({img:o.k==='win'?'h_win_'+(o.v||'sea'):(F.wimg||'h_'+o.k),cx:o.x,by:o.y,w:d.w,fp:[[o.x,o.y]],z:o.y,noShadow:1,ho:o});
+        if(o.k==='starlights')for(let i=0;i<5;i++){const t=0.1+i*0.2;glows.push([+(o.x+(t-0.5)*d.w).toFixed(2),+(o.y-d.h*(0.55-0.3*Math.sin(Math.PI*((t*2)%1)))).toFixed(2),3,'255,214,130',0]);}continue;}
+      if(md==='top'){const H=this.hostOf(o),tb={img:F.photo&&o.ph?this.photoKey(o):'h_'+o.k,cx:o.x,by:o.y,w:d.sw,fp:[[o.x,o.y]],z:H.y+0.3+(o.y-this.surf(H)[2])*0.01,noShadow:1,ho:o};
+        if(F.photo&&o.ph){tb.door=[o.x,+Math.min(98,H.y+3).toFixed(2)];tb.use='photoView';}bld.push(tb);continue;}
       const b={img:'h_'+o.k+(v.side?'_s':''),cx:o.x,by:o.y,w:d.sw,fp:[[o.x,o.y]],flip:v.flip,ho:o};
       if(F.flat){b.z=-50;b.noShadow=1;}
       if(F.use&&!this.host){b.door=[o.x,+Math.min(98,o.y+3.5).toFixed(2)];b.use=F.use;}
@@ -2091,7 +2113,7 @@ const Home={edit:false,sel:null,drag:null,host:null,
     const tabs=tid!=null?`<div class="htab"><button data-tab="furn"${this.tab!=='tent'?' class="on"':''}>가구</button><button data-tab="tent"${this.tab==='tent'?' class="on"':''}>텐트 겉모습</button></div>`:'';
     if(this.tab==='tent'){this.tentBar(el,tabs,tid);return;}
     const img=it=>window.MAPS['b_'+(it.k==='win'?'h_win_'+(it.v||'sea'):'h_'+it.k)];
-    el.innerHTML=tabs+`<div class="hb1">${o?`<b>${this.nm(o)}</b>${F.rot.length>1?`<button data-h="rot">돌리기</button>`:''}<button data-h="put">넣기</button>`:`<span>${R.items.length?'가구를 끌어서 옮겨봐. 벽이나 다른 가구 가까이 가면 착 붙어.':'아래 가구를 눌러서 방에 놓아봐.'}</span>`}<button class="done" data-h="done">다 했어</button></div>
+    el.innerHTML=tabs+`<div class="hb1">${o?`<b>${this.nm(o)}</b>${F.rot.length>1?`<button data-h="rot">돌리기</button>`:''}${F.photo?`<button data-h="ph">${o.ph?'사진 바꾸기':'사진 넣기'}</button>${o.ph?'<button data-h="phx">사진 빼기</button>':''}`:''}<button data-h="put">넣기</button>`:`<span>${R.items.length?'가구를 끌어서 옮겨봐. 벽이나 다른 가구 가까이 가면 착 붙어.':'아래 가구를 눌러서 방에 놓아봐.'}</span>`}<button class="done" data-h="done">다 했어</button></div>
       <div class="hb2">${R.inv.length?R.inv.map((it,i)=>`<button class="hinv" data-i="${i}"><img src="${img(it)}" alt=""><i>${this.nm(it)}</i></button>`).join(''):'<span class="sub">넣어둔 가구가 여기 모여</span>'}</div>`;
     el.classList.add('on');
     el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>this.cmd(b.dataset.h));
@@ -2116,7 +2138,9 @@ const Home={edit:false,sel:null,drag:null,host:null,
       const stick=()=>{const d=this.dims(o);if(tB)o.y=HF.yb+d.fd;const yb=o.y-d.fd;if(tL)o.x=hxl(yb)+d.fw/2;if(tR)o.x=hxr(yb)-d.fw/2;this.clamp(o);};
       o.d=((o.d||0)+1)%F.rot.length;stick();
       if(!this.ok(o)){let k=0;while(k<F.rot.length-1&&!this.ok(o)){o.d=(o.d+1)%F.rot.length;stick();k++;}if(!this.ok(o)){Object.assign(o,old);say(me,'돌릴 자리가 없어');}}}
-    if(h==='put'){const kids=R.items.filter(p=>p.on===o.u&&this.mode(p)==='top');for(const p of [o,...kids]){R.items.splice(R.items.indexOf(p),1);R.inv.push(p.k==='win'?{k:p.k,v:p.v}:{k:p.k});}if(kids.length)say(me,'위에 있던 것도 같이 넣었어');this.sel=null;}
+    if(h==='ph'){this.pickPhoto(o);return;}
+    if(h==='phx'){delete o.ph;say(me,'사진을 뺐어');}
+    if(h==='put'){const kids=R.items.filter(p=>p.on===o.u&&this.mode(p)==='top');for(const p of [o,...kids]){R.items.splice(R.items.indexOf(p),1);R.inv.push(p.k==='win'?{k:p.k,v:p.v}:p.ph?{k:p.k,ph:p.ph}:{k:p.k});}if(kids.length)say(me,'위에 있던 것도 같이 넣었어');this.sel=null;}
     Snd.syn('tap');this.refresh();},
   take(i){const R=this.room(),it=R.inv[i],F=FURN[it.k];let o=null;const t=Object.assign({},it,{d:0,u:Math.random().toString(36).slice(2,8)}),PL=this.PL(it.k);
     for(const m of PL){t.m=m;delete t.on;
@@ -2124,7 +2148,7 @@ const Home={edit:false,sel:null,drag:null,host:null,
       const L=[];if(m==='wall'){for(let y=34;y>=HWALL.y0+10;y-=3)for(let x=50,k=0;k<16;k++){const xx=50+(k%2?1:-1)*Math.ceil(k/2)*5;L.push([xx,y]);}}
       else{for(let y=60;y<=95;y+=2)for(let x=10;x<=90;x+=2)L.push([x,y]);L.sort((a,b)=>Math.hypot(a[0]-50,(a[1]-68)*1.4)-Math.hypot(b[0]-50,(b[1]-68)*1.4));}
       for(const [x,y] of L){t.x=x;t.y=y;this.clamp(t);if(this.ok(t)){o=t;break;}}if(o)break;}
-    if(!o){say(me,'놓을 자리가 없어');return;}R.inv.splice(i,1);R.items.push(o);Quest.mark('furn');this.sel=o;Snd.syn('tap');this.refresh();},
+    if(!o){say(me,PL.length===1&&PL[0]==='top'?'테이블이나 협탁 위에만 올릴 수 있어':'놓을 자리가 없어');return;}R.inv.splice(i,1);R.items.push(o);Quest.mark('furn');this.sel=o;Snd.syn('tap');this.refresh();},
   refresh(){this.build();buildOcc();this.hi();this.bar();},
   hi(ok){let e=document.getElementById('hHi');const o=this.sel;if(!o){if(e)e.remove();return;}if(!e){e=document.createElement('div');e.id='hHi';tagsEl.appendChild(e);}
     const r=this.rect(o);e.style.left=(r[0]/100*SW)+'px';e.style.top=(r[1]/100*SH)+'px';e.style.width=((r[2]-r[0])/100*SW)+'px';e.style.height=((r[3]-r[1])/100*SH)+'px';e.classList.toggle('bad',ok===false||(ok==null&&!this.ok(o)));},
@@ -3295,7 +3319,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1128u';
+const APP_V='v1128v';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
@@ -3324,7 +3348,7 @@ document.getElementById('view').addEventListener('pointerup',e=>{if(!me||switchi
     if(hit&&hit.seatRef&&!seatTaken(hit.seatRef)){const s=hit.seatRef;goTo(me,s.x,s.y,s);Net.move(s.x,s.y,P.seats.indexOf(s));return;}
     if(hit&&hit.furn){Bench.card(hit.furn);return;}
     if(hit&&hit.deco){Bench.dcard(hit.deco,hit.today);return;}
-    if(hit&&hit.door){goTo(me,hit.door[0],hit.door[1]);Net.move(hit.door[0],hit.door[1],-1);if(hit.act==='enter'){}else if(hit.use){const u=hit.use;me.onArrive=()=>Home[u]();}else if(hit.tent!=null){const id=hit.tent;Camp.tap(id);} /* 걸어가는 동안 바로 창이 뜸 (못 걸어가도 됨) */else if(hit.mail!=null){const id=hit.mail;me.onArrive=()=>Camp.openMail(id);}else if(hit.act==='shop')me.onArrive=()=>Shop.open();else if(hit.img==='news'){me.onArrive=()=>News.open();}else if(hit.img==='board'){me.onArrive=()=>Board.open();}else if(hit.img==='cafe'){me.onArrive=()=>{Snd.syn&&Snd.syn('tap');Case.talk('🐻 모카곰 · 카페 사장',[rnd(['곧 열어. 곰한테 곧은 좀 길어.','원두 볶는 중이야. 냄새만 먼저 가져가.','메뉴판 쓰다가 잠들었어. 곧 깨면 열게.','문 앞에서 기다리면 더 늦게 열어. 부담돼서.'])]);};}else if(hit.img==='board'&&Case.st()==='open'){me.onArrive=()=>Case.board();}else if(hit.msg){const ck=hit.img==='clock';me.onArrive=()=>{let m=hit.msg;if(ck){CLK.n=(CLK.n||0)+1;if(CLK.n===2)m='…아직도 5시 30분이야. 놀랍게도.';else if(CLK.n===5)m='시계를 노려본다고 가진 않아. 이미 해봤어.';Quest.mark('clock');}say(me,m);};}return;}}
+    if(hit&&hit.door){goTo(me,hit.door[0],hit.door[1]);Net.move(hit.door[0],hit.door[1],-1);if(hit.act==='enter'){}else if(hit.use){const u=hit.use,ho=hit.ho;me.onArrive=()=>Home[u](ho);}else if(hit.tent!=null){const id=hit.tent;Camp.tap(id);} /* 걸어가는 동안 바로 창이 뜸 (못 걸어가도 됨) */else if(hit.mail!=null){const id=hit.mail;me.onArrive=()=>Camp.openMail(id);}else if(hit.act==='shop')me.onArrive=()=>Shop.open();else if(hit.img==='news'){me.onArrive=()=>News.open();}else if(hit.img==='board'){me.onArrive=()=>Board.open();}else if(hit.img==='cafe'){me.onArrive=()=>{Snd.syn&&Snd.syn('tap');Case.talk('🐻 모카곰 · 카페 사장',[rnd(['곧 열어. 곰한테 곧은 좀 길어.','원두 볶는 중이야. 냄새만 먼저 가져가.','메뉴판 쓰다가 잠들었어. 곧 깨면 열게.','문 앞에서 기다리면 더 늦게 열어. 부담돼서.'])]);};}else if(hit.img==='board'&&Case.st()==='open'){me.onArrive=()=>Case.board();}else if(hit.msg){const ck=hit.img==='clock';me.onArrive=()=>{let m=hit.msg;if(ck){CLK.n=(CLK.n||0)+1;if(CLK.n===2)m='…아직도 5시 30분이야. 놀랍게도.';else if(CLK.n===5)m='시계를 노려본다고 가진 않아. 이미 해봤어.';Quest.mark('clock');}say(me,m);};}return;}}
   {const sp=sparkAt(nx,ny);if(sp){const [gx,gy]=[sp.x,sp.y+1.5];goTo(me,gx,gy);Net.move(gx,gy,-1);return;}}
   let seat=null,sd=4.5;P.seats.forEach(s=>{const d=Math.hypot((s.x-nx)*AR,s.y-ny);if(d<sd&&!seatTaken(s)){sd=d;seat=s;}});
   if(seat){goTo(me,seat.x,seat.y,seat);Net.move(seat.x,seat.y,P.seats.indexOf(seat));return;}
