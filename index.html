@@ -819,7 +819,10 @@ let GX=window.NAV.GX,GY=window.NAV.GY;const GRID={},GDIM={};
 for(const k of Object.keys(PLACES)){const gx=PLACES[k].gx||window.NAV.GX,gy=PLACES[k].gy||window.NAV.GY;GDIM[k]=[gx,gy];if(!window.NAV[k]){GRID[k]=new Uint8Array(gx*gy);continue;}const bin=atob(window.NAV[k]);const g=new Uint8Array(gx*gy);for(let i=0;i<gx*gy;i++){g[i]=(bin.charCodeAt(i>>3)>>(7-(i&7)))&1;}GRID[k]=g;}
 function useGrid(k){[GX,GY]=GDIM[k];}
 {const fix=(k,cx,cy,rx,ry,v)=>{const [gx,gy]=GDIM[k],g=GRID[k];for(let y=0;y<gy;y++)for(let x=0;x<gx;x++){const px=(x+.5)/gx*100,py=(y+.5)/gy*100;if(((px-cx)/rx)**2+((py-cy)/ry)**2<1)g[y*gx+x]=v;}};
-  if(window.NAV.plaza){fix('plaza',40,41,2.6,1.8,1);}}
+  if(window.NAV.plaza){fix('plaza',40,41,2.6,1.8,1);}
+  // 해변: 펍 앞(데크 바로 아래)으로 계단 쪽 ↔ 모닥불 쪽 지름길
+  const fixR=(k,x0,y0,x1,y1)=>{const [gx,gy]=GDIM[k],g=GRID[k];for(let y=0;y<gy;y++)for(let x=0;x<gx;x++){const px=(x+.5)/gx*100,py=(y+.5)/gy*100;if(px>x0&&px<x1&&py>y0&&py<y1)g[y*gx+x]=1;}};
+  if(window.NAV.beach){fixR('beach',16,57.8,43.6,61);fixR('beach',42.5,52.6,48.5,57.9);}}
 // 미리 구운 길 지도가 없는 장소는 walk·block으로 바로 만든다 (이브 언덕)
 for(const k of Object.keys(PLACES)){if(window.NAV[k]||(k!=='hill'&&k!=='pub'))continue;const P0=PLACES[k],[gx,gy]=GDIM[k],g=GRID[k];
   for(let y=0;y<gy;y++)for(let x=0;x<gx;x++){const px=(x+.5)/gx*100,py=(y+.5)/gy*100;
@@ -3507,7 +3510,7 @@ const Snd={ctx:null,on:true,L:{},B:{},
     if(placeKey==='beach'&&typeof Bul!=='undefined'&&Bul.on){m={waves:[0.55,9000],fire:[2.2,18000],wind:[0.12,18000],trees:[0.02,4000],crickets:[0.03,9000]};}
     else if(placeKey==='beach'){const d=me?Math.hypot((me.x-52)*AR,me.y-63):40;const f=Math.max(0,1-d/45);
       m={waves:[0.95-0.45*f,18000],fire:[1.8*f,18000],wind:[0.22,18000],trees:[0.1,6000],crickets:[0.04,9000]};
-      if(typeof placeOpen==='function'&&placeOpen('pub')){const px=me?Math.max(0,Math.min(1,(me.x-40)/50)):0;m.music=[0.05+0.13*px,420+380*px,0.6];}}
+      if(typeof placeOpen==='function'&&placeOpen('pub')){const px=me?Math.max(0,1-Math.hypot((me.x-30)*AR,me.y-60)/55):0;m.music=[0.05+0.13*px,420+380*px,0.6];}}
     else if(placeKey==='library'){const d=me?Math.hypot((me.x-50)*AR,me.y-57):40;const f=Math.max(0,1-d/42);
       m={waves:[0,500],fire:[0.3+1.3*f,6000+12000*f],wind:[0.05,600],trees:[0.06,1200],crickets:[0,3000],snow:[0.55,1400]};
       // 다른 사람들이 책장을 넘기고 뭔가를 적는 소리가 가끔 멀리서
