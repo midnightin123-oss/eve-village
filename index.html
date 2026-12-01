@@ -3457,6 +3457,8 @@ if(!FIREBASE_CONFIG&&!DEMO)document.getElementById('pw').style.display='none';
 /* ===================== 8-a. 소리: 파도, 바람, 모닥불 (직접 합성, 파일 없음) ===================== */
 // 소리: 실제 녹음(Moodist 수록 CC0·Pixabay 라이선스 자연음)을 끊김 없는 고리로 다듬어 장소별로 섞음
 const SND_FILES={waves:90,fire:60,wind:55,trees:52,crickets:60},SND_PAD=0.1;
+// 비치펍 기본 음악 (차례대로 돌아가며 재생). 파일을 snd/ 에 넣고 여기 이름만 추가하면 됨
+const PUB_TRACKS=['pub1.mp3','pub2.mp3','pub3.mp3'];
 const Snd={ctx:null,on:true,L:{},B:{},
   syn(n,vol){const C=this.ctx;if(!C||!this.on)return;const t=C.currentTime,o=vol!=null?(()=>{const g=C.createGain();g.gain.value=vol;g.connect(this.master);return g;})():this.master;
     const nz=(dur,f,q,g,at)=>{const b=C.createBuffer(1,Math.ceil(C.sampleRate*dur),C.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=C.createBufferSource();s.buffer=b;const bp=C.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;const gg=C.createGain();gg.gain.value=g;s.connect(bp).connect(gg).connect(o);s.start(t+(at||0));};
@@ -3464,6 +3466,7 @@ const Snd={ctx:null,on:true,L:{},B:{},
     else if(n==='tap')nz(0.06,1400,1.2,0.7);
     else if(n==='thud'){const s=C.createOscillator(),g=C.createGain();s.frequency.setValueAtTime(140,t);s.frequency.exponentialRampToValueAtTime(55,t+0.18);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.25);s.connect(g).connect(o);s.start(t);s.stop(t+0.3);nz(0.08,900,0.8,0.6);}
     else if(n==='ding'){[[2093,1],[2637,0.5],[4186,0.25]].forEach(([f,a])=>{const s=C.createOscillator(),g=C.createGain();s.type='sine';s.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5*a,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+1.5);s.connect(g).connect(o);s.start(t);s.stop(t+1.6);});}
+    else if(n==='clink'){[[3520,1],[5270,0.45],[7040,0.2]].forEach(([f,a])=>{const s=C.createOscillator(),g=C.createGain();s.type='sine';s.frequency.value=f*(0.97+Math.random()*0.06);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35*a,t+0.004);g.gain.exponentialRampToValueAtTime(0.0001,t+0.45);s.connect(g).connect(o);s.start(t);s.stop(t+0.5);});if(Math.random()<0.5)setTimeout(()=>this.syn('tick',vol*0.5),90);}
     else if(n==='flap'){for(let i=0;i<7;i++)nz(0.07,700+Math.random()*500,0.9,0.35,i*0.09);}
     // 책장 넘기는 소리: 종이가 스치며 쓸려가는 소리(주파수가 내려가는 잡음) + 끝에 살짝 탁
     else if(n==='page'){const dur=0.42,b=C.createBuffer(1,Math.ceil(C.sampleRate*dur),C.sampleRate),d=b.getChannelData(0);let br=0;
@@ -3487,6 +3490,12 @@ const Snd={ctx:null,on:true,L:{},B:{},
       const f=Math.floor(sr*0.5);for(let i=0;i<f;i++){const a=i/f;d[i]=d[i]*a+d[d.length-f+i]*(1-a);}}
      const g=C.createGain();g.gain.value=0;const lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1200;lp.Q.value=0.5;lp.connect(g).connect(master);
      const src=C.createBufferSource();src.buffer=b;src.loop=true;src.loopEnd=dur-0.5;src.connect(lp);src.start();this.L.snow={g,lp,ready:true};}
+    // 펍 음악: 음악 → 먹먹하게(lp) → 그대로 + 가게 울림(작은 방 잔향) → 볼륨
+    {const lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;lp.Q.value=0.6;const g=C.createGain();g.gain.value=0;const dry=C.createGain(),wet=C.createGain();dry.gain.value=1;wet.gain.value=0.3;
+      const cv=C.createConvolver(),sr=C.sampleRate,len=Math.floor(sr*1.1),ir=C.createBuffer(2,len,sr);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)*(i<sr*0.012?0.2:1);}cv.buffer=ir;
+      lp.connect(dry).connect(g);lp.connect(cv).connect(wet).connect(g);g.connect(master);const M=this.L.music={g,lp,wet,ready:false,bufs:[],i:0};
+      const next=()=>{const b=M.bufs.filter(Boolean);if(!b.length)return;const buf=b[M.i++%b.length];const s=C.createBufferSource();s.buffer=buf;s.connect(lp);s.onended=next;s.start(C.currentTime+0.8);M.src=s;};
+      PUB_TRACKS.forEach((f,i)=>fetch('snd/'+f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(ab=>new Promise((res,rej)=>C.decodeAudioData(ab,res,rej))).then(buf=>{M.bufs[i]=buf;if(!M.ready){M.ready=true;M.i=i;next();}}).catch(()=>{}));}
     for(const [k,len] of Object.entries(SND_FILES)){
       const g=C.createGain();g.gain.value=0;const lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=18000;lp.Q.value=0.5;lp.connect(g).connect(master);
       const L=this.L[k]={g,lp,ready:false};
@@ -3497,20 +3506,22 @@ const Snd={ctx:null,on:true,L:{},B:{},
     let m;
     if(placeKey==='beach'&&typeof Bul!=='undefined'&&Bul.on){m={waves:[0.55,9000],fire:[2.2,18000],wind:[0.12,18000],trees:[0.02,4000],crickets:[0.03,9000]};}
     else if(placeKey==='beach'){const d=me?Math.hypot((me.x-52)*AR,me.y-63):40;const f=Math.max(0,1-d/45);
-      m={waves:[0.95-0.45*f,18000],fire:[1.8*f,18000],wind:[0.22,18000],trees:[0.1,6000],crickets:[0.04,9000]};}
+      m={waves:[0.95-0.45*f,18000],fire:[1.8*f,18000],wind:[0.22,18000],trees:[0.1,6000],crickets:[0.04,9000]};
+      if(typeof placeOpen==='function'&&placeOpen('pub')){const px=me?Math.max(0,Math.min(1,(me.x-40)/50)):0;m.music=[0.05+0.13*px,420+380*px,0.6];}}
     else if(placeKey==='library'){const d=me?Math.hypot((me.x-50)*AR,me.y-57):40;const f=Math.max(0,1-d/42);
       m={waves:[0,500],fire:[0.3+1.3*f,6000+12000*f],wind:[0.05,600],trees:[0.06,1200],crickets:[0,3000],snow:[0.55,1400]};
       // 다른 사람들이 책장을 넘기고 뭔가를 적는 소리가 가끔 멀리서
       this._amb=(this._amb||6)-dt;if(this._amb<0){this._amb=7+Math.random()*14;if(Math.random()<0.55)this.syn('page',0.12+Math.random()*0.1);else this.syn('pencil',0.1+Math.random()*0.1);}}
-    else if(placeKey==='pub'){const yt=typeof Pub!=='undefined'&&Pub.big();m={waves:[yt?0.38:0.7,9000],fire:[0.18,3000],wind:[0.12,4000],trees:[0.05,3000],crickets:[0.05,4000]};}
+    else if(placeKey==='pub'){const yt=typeof Pub!=='undefined'&&Pub.big();m={waves:[yt?0.3:0.45,6000],fire:[0.18,3000],wind:[0.1,4000],trees:[0.05,3000],crickets:[0.05,4000],music:[yt?0:0.55,15000,0.32]};
+      this._clk=(this._clk||5)-dt;if(this._clk<0){this._clk=6+Math.random()*12;if(!yt)this.syn('clink',0.1+Math.random()*0.1);}}
     else if(placeKey==='home')m={waves:[0.03,500],fire:[(Me.d.room&&Me.d.room.items.some(o=>o.k==='stove'))?0.16:0,1600],wind:[0.05,700],trees:[0.03,800],crickets:[0.05,1200]};
     else if(placeKey==='camp')m={waves:[0.12,900],fire:[0,18000],wind:[0.34,900],trees:[0.2,1200],crickets:[0.3,1400]};
     else if(placeKey==='post')m={waves:[0.04,380],fire:[0,18000],wind:[0.1,1100],trees:[0.14,1600],crickets:[0.03,2000]};
     else if(placeKey==='curio')m={waves:[0.05,380],fire:[0,18000],wind:[0.06,900],trees:[0.12,1400],crickets:[0.03,2000]};
     else m={waves:[0.32,650],fire:[0,18000],wind:[0.12,2500],trees:[0.5,18000],crickets:[0.18,18000]};
     const k=Math.min(1,dt*1.2);
-    for(const n in this.L){const L=this.L[n],[v,f]=m[n]||[0,18000];const tv=this.on?v:0;
-      L.g.gain.value+=(tv-L.g.gain.value)*k;L.lp.frequency.value+=(f-L.lp.frequency.value)*k;}}};
+    for(const n in this.L){const L=this.L[n],[v,f,w]=m[n]||[0,n==='music'?600:18000];const tv=this.on?v:0;
+      L.g.gain.value+=(tv-L.g.gain.value)*k;L.lp.frequency.value+=(f-L.lp.frequency.value)*k;if(L.wet&&w!=null)L.wet.gain.value+=(w-L.wet.gain.value)*k;}}};
 const sndBtn=document.getElementById('sndBtn');
 document.addEventListener('pointerdown',()=>{if(Snd.ctx)Snd.wake();},{passive:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Snd.ctx)setTimeout(()=>Snd.wake(),300);});
 sndBtn.addEventListener('pointerup',e=>{Snd.start();e.stopPropagation();Snd.on=!Snd.on;sndBtn.querySelector('img').src=Snd.on?'ui/i_snd_on.webp':'ui/i_snd_off.webp';if(Snd.ctx&&Snd.ctx.state==='suspended')Snd.ctx.resume();try{LS.setItem('ev_snd',Snd.on?'1':'0');}catch(_){}});
