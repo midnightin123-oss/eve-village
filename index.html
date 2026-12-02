@@ -2496,7 +2496,9 @@ const Quest={
   // 다음 날 쪽지: 전날 부탁을 다 못 했어도 날짜가 바뀌면 와 (못 한 건 수첩에 그대로 남아 쌓임). 첫날만 다 해야 둘째 날이 와
   check(){if(!Me.ready||!me||Tut.step||switching)return;if(isHR())return;const n=this.cur();if(!n||n>=QUESTS.length)return;
     const D=this.q().days[n];if(n===1&&!this.done(1))return;if(!D.gotDay){D.gotDay=D.doneDay&&this.done(n)?D.doneDay:ymd(new Date(D.got));Me.save();}
-    if(this.today()<=D.gotDay)return;if(this._wait)return;this._wait=1;setTimeout(()=>{this._wait=0;if(this.cur()!==n)return;Tut.bird(n+1);
+    // 하루 하나가 기본. 단, 날짜로는 더 와 있어야 하는데 늦게 온 사람(며칠 못 들어온 사람)은 그날 부탁을 다 끝내면 다음 쪽지를 바로 받아 따라잡음
+    if(this.today()<=D.gotDay){const d1=this.q().days[1],start=d1&&(d1.gotDay||ymd(new Date(d1.got)));const due=start?Math.round((Date.parse(this.today())-Date.parse(start))/86400000)+1:0;if(!(this.done(n)&&due>n))return;}
+    if(this._wait)return;this._wait=1;setTimeout(()=>{this._wait=0;if(this.cur()!==n)return;Tut.bird(n+1);
       const left=this.open_().filter(i=>i<=n);if(left.length)setTimeout(()=>think(`${QUESTS[left[0]-1].day}도 아직 남아 있지. 천천히 같이 하자.`),9000);},2500);},
   // H 답장은 다음 날 우체통에 도착 (날짜 넘기기 반영)
   replyText(){const n=me.name;const text=H_REPLY[n]?H_REPLY[n]+'\n\n— H':`${voc(n)}, 편지 잘 받았어!\n와 줘서 정말 고마워. 네가 이 마을에 있다고 생각하니까 벌써 든든해.\n\n우리 처음 만났던 날 기억나? 그때부터 지금까지 곁에 있어 줘서 고마워.\n\n오늘은 천천히 마을 구경하고 푹 쉬어. 내일도 편지새가 쪽지 가져갈 거야.\n\n— H`;return text;},
