@@ -3463,7 +3463,7 @@ if(!FIREBASE_CONFIG&&!DEMO)document.getElementById('pw').style.display='none';
 // 소리: 실제 녹음(Moodist 수록 CC0·Pixabay 라이선스 자연음)을 끊김 없는 고리로 다듬어 장소별로 섞음
 const SND_FILES={waves:90,fire:60,wind:55,trees:52,crickets:60},SND_PAD=0.1;
 // 비치펍 기본 음악 (차례대로 돌아가며 재생). 파일을 snd/ 에 넣고 여기 이름만 추가하면 됨
-const PUB_TRACKS=['pub1.mp3','pub2.mp3','pub3.mp3'];
+const PUB_TRACKS=['pub1.mp3']; // pub1: Take the Sting Out - Jazz Fi (FreePD, CC0)
 const Snd={ctx:null,on:true,L:{},B:{},
   syn(n,vol){const C=this.ctx;if(!C||!this.on)return;const t=C.currentTime,o=vol!=null?(()=>{const g=C.createGain();g.gain.value=vol;g.connect(this.master);return g;})():this.master;
     const nz=(dur,f,q,g,at)=>{const b=C.createBuffer(1,Math.ceil(C.sampleRate*dur),C.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=C.createBufferSource();s.buffer=b;const bp=C.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;const gg=C.createGain();gg.gain.value=g;s.connect(bp).connect(gg).connect(o);s.start(t+(at||0));};
