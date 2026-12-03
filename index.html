@@ -3446,7 +3446,8 @@ document.getElementById('view').addEventListener('pointerup',e=>{if(!me||switchi
   if(placeKey==='pub'&&(ny>73.2||(nx>81.8&&ny>66))){Pub.open();return;}
   if(P.book&&Math.hypot((P.book.x-nx)*AR,P.book.y-ny)<7){say(me,'책 꺼내기는 곧 열려요');}
   me.onArrive=null;
-  if(placeKey==='plaza'&&nx>28.5&&nx<41.5&&ny>45&&ny<61.5&&Math.hypot((nx-35)*AR*0.9,ny-56)<9){goTo(me,35,64);Net.move(35,64,-1);me.onArrive=()=>Wish.tap();return;}
+  // 시계탑 아래 분수 물가만 (시계탑 몸통은 기존처럼 시계 메시지)
+  if(placeKey==='plaza'&&nx>27.5&&nx<42.5&&ny>51.5&&ny<61.5&&!(nx>32.2&&nx<37.8&&ny<56)){goTo(me,35,64);Net.move(35,64,-1);me.onArrive=()=>Wish.tap();return;}
   if(P.acts){const a=P.acts.find(a=>nx>a.r[0]&&nx<a.r[2]&&ny>a.r[1]&&ny<a.r[3]);if(a){goTo(me,a.to[0],a.to[1]);Net.move(a.to[0],a.to[1],-1);const go=f=>{me.onArrive=()=>{ringBell(a);setTimeout(f,550);};};if(a.act==='shop')go(()=>Shop.open());else if(a.act==='owl')me.onArrive=()=>Owl.say(a.say);else if(a.act==='post')go(()=>Post.open(a.say));else if(a.act==='lib')go(()=>Libr.open());else if(a.act==='relay')me.onArrive=()=>Relay.open();return;}}
   if(P.bld){let hit=null;for(const b of [...P.bld].sort((a,b)=>b.by-a.by)){const hw=b.w/2,top=b.by-(b._h||b.w*AR);if(nx>b.cx-hw&&nx<b.cx+hw&&ny>top&&ny<b.by&&bldAlpha(b,b.flip?1-(nx-(b.cx-hw))/b.w:(nx-(b.cx-hw))/b.w,(ny-top)/(b.by-top))){hit=b;break;}}
     // 들판 텐트는 그림 판정이 빗나가도 근처만 누르면 잡히게
