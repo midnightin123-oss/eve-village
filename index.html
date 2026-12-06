@@ -809,7 +809,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1206q</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1206r</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -2382,15 +2382,16 @@ const Case={
   give(c,n,from){const D=this.D(),k=c.id+'-'+n;if(D.cl[k])return false;D.cl[k]={f:from||'',t:Date.now()};Me.save();
     if(this.got(c).length===3&&!D.done[c.id]){D.done[c.id]=Date.now();Me.save();Me.log(`실마리 세 개가 맞춰졌다. ${c.concl}`,'cs'+c.id+'_x');setTimeout(()=>think('실마리가 셋 다 모였어! 수첩 수수께끼 칸에서 맞춰 보자.'),900);}
     if(Note.on)Note.render();return true;},
-  set(st){const D=this.D();D.st=st;Me.save();this.badge();this.marks();},
+  today(){const D=this.D();return D.st==='open'&&D.od===Quest.today();},
+  set(st){const D=this.D();D.st=st;if(st==='open')D.od=Quest.today();Me.save();this.badge();this.marks();},
   paid(){const D=this.D();return !!(D.pp&&D.pp[this.C().id]);},
   paper(){Paper.open();},
   badge(){},
   // 지도 위 표시(❗ 같은 것)
   marks(){document.querySelectorAll('.csMk:not(.qMk):not(.errMk),.csBird').forEach(e=>e.remove());const st=this.st();if(!st||!me)return;const c=this.C();const M=[];
     if(placeKey==='plaza'){
-      if(st==='open'&&!this.paid())M.push({at:[12,41],go:[14,58.5],ic:'🗞️',t:'오늘 신문',f:()=>News.open()});
-      if(st==='open'&&this.paid())M.push({at:[22,50],go:[20,60],ic:'🐦',t:'제보',f:()=>this.tip()});}
+      if(this.today()&&!this.paid())M.push({at:[12,41],go:[14,58.5],ic:'🗞️',t:'오늘 신문',f:()=>News.open()});
+      if(this.today()&&this.paid()&&!this.D().ht[c.id])M.push({at:[22,50],go:[20,60],ic:'🐦',t:'제보',f:()=>this.tip()});}
     if(st==='open'&&this.paid()&&placeKey==='curio')M.push({at:[41.5,56.5],go:[42,72],ic:'❗',t:c.nm,f:()=>this.alibi()});
     if(st==='open'&&this.paid())c.clues.forEach(q=>{if(q.pl===placeKey&&!this.has(c,q.n))M.push({at:q.mk,go:q.at,ic:q.mi,t:q.ml,f:()=>this.find(q)});});
     M.forEach(m=>{const b=document.createElement('button');b.className='csMk';b.innerHTML=`<span>${m.ic}</span>${m.t?`<i>${esc(m.t)}</i>`:''}`;b.style.left=m.at[0]+'%';b.style.top=m.at[1]+'%';
@@ -3095,7 +3096,7 @@ const Paper={
   no(t){if(!t||t===Quest.today()){const n=Quest.cur&&Quest.cur()||0;return Math.max(1,n-3);}return Math.max(1,this.pday(t)-3);},
   label(t){t=t||Quest.today();if(this.dated(t)){const d=new Date(t+'T12:00');return `${d.getMonth()+1}월 ${d.getDate()}일자`;}return `제 ${this.no(t)}호`;},
   issue(t){const td=Quest.today();t=t||td;
-    if(t===td){const c=Case.st()==='open'?Case.C():null;if(c&&c.np)return Object.assign({cs:1},c.np);}
+    if(t===td){const c=Case.today()?Case.C():null;if(c&&c.np)return Object.assign({cs:1},c.np);}
     if(this.dated(t))return NEWS_DAYS[t]||NEWS_POOL[((this.dIdx(t)%NEWS_POOL.length)+NEWS_POOL.length)%NEWS_POOL.length];
     const no=this.no(t);if(no===3&&CASES[1].np)return Object.assign({cs:1},CASES[1].np);
     if(NEWS_DAYS[t])return NEWS_DAYS[t];if(NEWS_NO[no])return NEWS_NO[no];return NEWS_POOL[no%NEWS_POOL.length];},
@@ -3103,7 +3104,7 @@ const Paper={
   // 지난 신문: 가판대가 열린 날(4일차)부터 어제까지
   past(){const td=Quest.today(),q=Quest.q(),L=[];let st=null;if(isHR())st=NP_EPOCH;else if(q&&q.days[4]&&q.days[4].got)st=q.days[4].gotDay||ymd(new Date(q.days[4].got));if(!st)return L;
     const d=new Date(td+'T12:00');for(let i=0;i<14;i++){d.setDate(d.getDate()-1);const k=ymd(d);if(k<st)break;L.push(k);}return L;},
-  markCase(){if(Case.st()==='open'){const cd=Case.D();cd.pp=cd.pp||{};cd.pp[Case.C().id]=1;Me.save();Case.marks();}},
+  markCase(){if(Case.today()){const cd=Case.D();cd.pp=cd.pp||{};cd.pp[Case.C().id]=1;Me.save();Case.marks();}},
   async buy(t){const td=Quest.today();t=t||td;const live=t===td;if(this.bought(t)){if(live)this.markCase();this.open(t);return 'again';}const P=live?5:NP_OLD;if((Me.d.sec||0)<P)return 'poor';
     const ok=await Pay.fx(P);if(ok===false)return 'poor';const D=Me.d.np||(Me.d.np={});D[t]=1;Me.save();
     if(live){Quest.mark('paper');this.markCase();Me.log(`가판대에서 오늘 신문을 샀다. "${this.issue().head}"`,'np_'+td);}
@@ -3823,7 +3824,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1206q';
+const APP_V='v1206r';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
