@@ -222,6 +222,16 @@
   #cafp .mb{display:grid;grid-template-columns:1fr 1fr;gap:8px;} #cafp .wide{grid-column:1/3;width:100%;} #cafp .qa{display:flex;flex-direction:column;gap:7px;}
   #cafp .dl{display:flex;flex-direction:column;gap:7px;max-height:52vh;overflow:auto;} #cafp .dl button{display:grid;grid-template-columns:34px 1fr auto;grid-template-rows:auto auto;text-align:left;column-gap:6px;padding:9px 10px;}
   #cafp .dl i{grid-row:1/3;font-size:24px;font-style:normal;align-self:center;} #cafp .dl b{font-size:14.5px;} #cafp .dl b small{font-weight:400;font-size:11px;background:#c9773b;color:#fff;border-radius:6px;padding:1px 5px;margin-left:3px;} #cafp .dl span{grid-column:2;font-size:12.5px;opacity:.8;} #cafp .dl em{grid-row:1/3;grid-column:3;align-self:center;}
+  #cafp .qd{display:flex;gap:5px;justify-content:center;margin:-4px 0 10px;} #cafp .qd i{width:7px;height:7px;border-radius:50%;background:#e3cba8;} #cafp .qd i.on{background:#c9773b;} #cafp .qd i.cur{background:#8a4b24;transform:scale(1.3);}
+  #cafp .myc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;margin:4px 0 10px;} #cafp .myc img{height:120px;filter:drop-shadow(0 4px 4px rgba(60,20,0,.3));} #cafp .myc b{font-size:16px;} #cafp .myc small{font-size:11.5px;opacity:.65;} #cafp .myc span{font-size:13.5px;line-height:1.5;margin-top:4px;}
+  #cafp .btm{text-align:center;} #cafp .btm img{height:110px;filter:sepia(.3) brightness(.95) drop-shadow(0 4px 4px rgba(60,20,0,.3));transform:rotate(-12deg);margin:6px 0;} #cafp .btm p{margin:4px 0;font-size:13px;opacity:.75;} #cafp .btm b{display:block;font:24px/1.35 'Nanum Pen Script',cursive;margin:6px 0 12px;color:#6b3a1c;}
+  #cafp .dsg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;} #cafp .dsg button{display:flex;flex-direction:column;align-items:center;padding:8px 4px;gap:2px;} #cafp .dsg button:disabled{opacity:.45;} #cafp .dsg img{height:62px;max-width:100%;object-fit:contain;} #cafp .dsg b{font-size:12.5px;} #cafp .dsg span{font-size:11px;opacity:.7;}
+  #cafp .wl2{display:flex;flex-direction:column;gap:6px;} #cafp .wr{display:grid;grid-template-columns:38px repeat(5,1fr);gap:4px;align-items:center;} #cafp .wr em{font-style:normal;font-size:11px;opacity:.7;} #cafp .wc{display:flex;flex-direction:column;align-items:center;background:#f3e2c8;border-radius:9px;padding:5px 2px;min-height:62px;justify-content:flex-end;} #cafp .wc img{height:38px;max-width:100%;object-fit:contain;} #cafp .wc b{font-size:9.5px;font-weight:400;line-height:1.2;text-align:center;opacity:.8;margin-top:2px;} #cafp .wc.out{background:#e6d0ae;box-shadow:inset 0 2px 5px rgba(80,40,10,.25);} #cafp .wc .nm{font:15px/1.1 'Nanum Pen Script',cursive;color:#8a4b24;text-align:center;flex:1;display:flex;align-items:center;}
+  #cafp .em{font-size:12px;opacity:.7;text-align:center;margin:8px 0 0;}
+  .pubCup .stm{position:absolute;left:50%;bottom:78%;width:18%;height:60%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(2px);animation:stm 2.6s ease-out infinite;pointer-events:none;} .pubCup .stm:nth-of-type(2){animation-delay:.9s;margin-left:-14%;} .pubCup .stm:nth-of-type(3){animation-delay:1.7s;margin-left:12%;}
+  .pubCup.cool .stm,.pubCup.lift .stm{display:none;} @keyframes stm{0%{transform:translate(-50%,10%) scale(.5);opacity:0}30%{opacity:.9}100%{transform:translate(-50%,-90%) scale(1.3);opacity:0}}
+  .pubCup.dsPl{height:4.4%;} .hdIt{position:absolute;pointer-events:none;z-index:2;transform:translate(-50%,-60%);filter:drop-shadow(0 2px 2px rgba(40,15,0,.35));} .hdIt img{height:100%;width:100%;object-fit:contain;display:block;} .hdIt.tg{aspect-ratio:200/262;} .hdIt.tg span{position:absolute;left:57%;top:66%;transform:translate(-50%,-50%) rotate(-3deg);font-weight:700;line-height:1;font-family:'Nanum Pen Script',cursive;color:#3b2414;white-space:nowrap;}
+  #tgBtn,#biteBtn{display:none;position:absolute;translate:-50% -100%;border:0;padding:4px 10px;white-space:nowrap;pointer-events:auto;border-radius:999px;background:rgba(40,28,48,.82);color:#ffe9c4;font:600 12px 'Gowun Dodum',sans-serif;box-shadow:0 4px 14px rgba(20,10,20,.35);z-index:6;}
   #cafp .bk{margin-top:8px;background:none;padding:6px 4px;opacity:.8;} #cafp .row2{display:flex;gap:8px;margin-top:8px;} #cafp .row2 button{flex:1;}
   #cafp .myc{display:flex;flex-direction:column;align-items:center;gap:4px;margin:2px 0 12px;text-align:center;} #cafp .myc img{width:120px;height:auto;filter:drop-shadow(0 4px 6px rgba(90,40,10,.3));} #cafp .myc b{font-size:15px;} #cafp .myc span{font-size:13.5px;opacity:.85;}
   #cafp .myc.sm{flex-direction:row;justify-content:center;margin:0 0 10px;} #cafp .myc.sm img{width:46px;}
@@ -773,7 +783,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1206d</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1206e</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -1267,14 +1277,14 @@ const Net={online:false,uid:null,db:null,fn:null,all:new Map(),peers:new Map(),c
       D.onChildRemoved(pres,s=>{this.all.delete(s.key);this.dropPeer(s.key);updateWho();});
       return {ok:true};}catch(e){console.warn('firebase 연결 실패',e);return {ok:false,msg:'서버에 연결하지 못했어'};}},
   write(extra){if(!this.online||!me)return;const D=this.fn;
-    D.set(D.ref(this.db,'presence/'+this.uid),Object.assign({name:me.name,sid:this.sid,look:me.look||{},place:netPlace(),x:+me.x.toFixed(2),y:+me.y.toFixed(2),tx:+me.x.toFixed(2),ty:+me.y.toFixed(2),seat:-1,fo:me.fo||null,t:D.serverTimestamp()},extra||{}));},
+    D.set(D.ref(this.db,'presence/'+this.uid),Object.assign({name:me.name,sid:this.sid,look:me.look||{},place:netPlace(),x:+me.x.toFixed(2),y:+me.y.toFixed(2),tx:+me.x.toFixed(2),ty:+me.y.toFixed(2),seat:-1,fo:me.fo||null,hd:me.hd||null,t:D.serverTimestamp()},extra||{}));},
   move(tx,ty,seatIdx){this.write({tx:+tx.toFixed(2),ty:+ty.toFixed(2),seat:seatIdx??-1});this.lastSync=performance.now();},
   tick(){if(!this.online||!me)return;const moving=me.path&&me.path.length;if(moving&&performance.now()-this.lastSync>2500){const d=me.path[me.path.length-1];this.move(d[0],d[1],me.seat?P.seats.indexOf(me.seat):-1);}},
   ghost(d){return !d||!d.t||(Date.now()+(this.off||0)-d.t)>600000;},
   onPeer(uid,d){if(!d)return;this.all.set(uid,d);if(uid===this.uid)return;if(this.ghost(d)){this.dropPeer(uid);updateWho();return;}this.applyPeer(uid,d);updateWho();},
   applyPeer(uid,d){if(d.place!==netPlace()){this.dropPeer(uid);return;}let c=this.peers.get(uid);
     if(!c){c=makeChar(d.name||'이웃',d.x,d.y,false);this.peers.set(uid,c);}
-    c.tag.textContent=d.name||'이웃';c.name=d.name||'이웃';c.fo=d.fo||null;if(JSON.stringify(c.look)!==JSON.stringify(d.look||{}))setLook(c,d.look);
+    c.tag.textContent=d.name||'이웃';c.name=d.name||'이웃';c.fo=d.fo||null;c.hd=d.hd||null;if(JSON.stringify(c.look)!==JSON.stringify(d.look||{}))setLook(c,d.look);
     if(Math.hypot((c.x-d.x)*AR,c.y-d.y)>10){c.x=d.x;c.y=d.y;}
     const seat=d.seat>=0?P.seats[d.seat]:null;goTo(c,seat?seat.x:d.tx,seat?seat.y:d.ty,seat);},
   dropPeer(uid){const c=this.peers.get(uid);if(c){removeChar(c);this.peers.delete(uid);}},
@@ -1538,9 +1548,9 @@ const Shop={tray:{},line:'',mode:'sell',
 const PRICE={n:10,p:30,c:20};
 const postD=()=>{const P=Me.d.post||(Me.d.post={});P.st=P.st||{n:0,p:0};P.dr=P.dr||[];P.sent=P.sent||[];if(P.pen==null)P.pen='';return P;};
 const Res={list:[],at:0,
-  reg(){if(!Net.online||!me)return;const D=Net.fn;D.update(D.ref(Net.db,'residents/'+Net.uid),{name:me.name,day:(Quest.cur&&Quest.cur())||0,open:(Quest.open_&&Quest.open_().length)||0,v:APP_V,h:me.name===H_NAME?1:null,cup:(Me.d&&Me.d.cup&&Me.d.cup.i!=null)?Me.d.cup.i:null,ts:D.serverTimestamp()}).catch(e=>console.warn('주민 등록 실패',e&&e.code));},
-  async load(){if(Net.online&&Date.now()-this.at>60000){try{const D=Net.fn;const v=(await D.get(D.ref(Net.db,'residents'))).val()||{};
-      this.list=Object.entries(v).filter(([u,r])=>u!==Net.uid&&r&&r.name).map(([u,r])=>({uid:u,name:String(r.name),h:r.h?1:0,ts:r.ts||0,day:r.day||0,open:r.open||0,v:r.v||'',err:r.err||null,cd:r.cd||null,cup:r.cup!=null?r.cup:null})).sort((a,b)=>a.name.localeCompare(b.name,'ko'));this.at=Date.now();}catch(e){console.warn('주민 목록 읽기 실패',e&&e.code);}}
+  reg(){if(!Net.online||!me)return;const D=Net.fn;D.update(D.ref(Net.db,'residents/'+Net.uid),{name:me.name,day:(Quest.cur&&Quest.cur())||0,open:(Quest.open_&&Quest.open_().length)||0,v:APP_V,h:me.name===H_NAME?1:null,cup:(Me.d&&Me.d.cafe&&Me.d.cafe.d===ymd())?Me.d.cafe.k:null,cupd:(Me.d&&Me.d.cafe)?Me.d.cafe.d:null,ts:D.serverTimestamp()}).catch(e=>console.warn('주민 등록 실패',e&&e.code));},
+  async load(force){if(Net.online&&(force||Date.now()-this.at>60000)){try{const D=Net.fn;const v=(await D.get(D.ref(Net.db,'residents'))).val()||{};
+      this.list=Object.entries(v).filter(([u,r])=>u!==Net.uid&&r&&r.name).map(([u,r])=>({uid:u,name:String(r.name),h:r.h?1:0,ts:r.ts||0,day:r.day||0,open:r.open||0,v:r.v||'',err:r.err||null,cd:r.cd||null,cup:r.cup!=null?r.cup:null,cupd:r.cupd||null,ds:r.ds||null})).sort((a,b)=>a.name.localeCompare(b.name,'ko'));this.at=Date.now();}catch(e){console.warn('주민 목록 읽기 실패',e&&e.code);}}
     if(!this.list.length&&(Me.test||!Net.online))return [{uid:'H:demoH',name:'H',h:1},{uid:'demoHD',name:H_NAME},{uid:'demo1',name:'연습 이웃'},{uid:'demo2',name:'연습 이웃2'}].filter(r=>!me||r.name!==me.name);
     // H와 현디는 다른 사람(으로 보임). H에게 쓴 편지는 현디 계정으로 가되 'H에게'로 표시
     const iH=me&&me.name===H_NAME,hu=iH?(Me.d.asRes?Net.uid:null):(this.list.find(r=>r.name===H_NAME)||{}).uid;
@@ -3285,74 +3295,178 @@ const PUB_TALK=['여기 해가 안 지니까 해피아워가 끝나질 않아. �
 const PUB_RAND=[['💗','오늘은 달다','nod'],['❓','이게 무슨 맛이지','tilt'],['🫧','딸꾹','shiver'],['✨','…맛있다','up']];
 // ===================== 모카곰 카페 (12/5 오픈) =====================
 const CAFE_OPEN='2026-12-07',CAFE_PRICE=2;
-// 잔: [이름, 모카곰이 붙이는 한 줄]. 번호 = 오늘 어떤 날(0 바빴어 1 그냥저냥 2 좋았어)×3 + 마시는 법(0 뜨겁게 1 식혀서 2 달게)
-const CAFE_CUPS=[['손잡이 두꺼운 머그','오늘은 꽉 잡고 마셔. 놓치지 말고.'],['뚜껑 달린 잔','식는 동안 너도 좀 식어. 같이 기다려 줄게.'],['꿀 자국 있는 노란 잔','바쁜 날엔 단 게 이겨. 곰이 보증해.'],
- ['이가 살짝 나간 잔','좀 깨졌어. 그래도 제일 따뜻해.'],['무늬가 반쯤 지워진 잔','그냥저냥한 날이랑 잘 어울려. 칭찬이야.'],['딸기 그려진 잔','평범한 날엔 딸기 하나면 돼.'],
- ['금테 두른 잔','좋은 날은 금테로 받는 거야.'],['눈송이 무늬 잔','천천히 녹여 마셔. 좋은 날은 아껴야지.'],['분홍 리본 잔','이미 좋았는데 더 달게? 욕심쟁이. 마음에 들어.']];
-const CAFE_Q=[['오늘 어떤 날이었어?',['바빴어','그냥저냥','좋았어']],['커피는 어떻게 마셔?',['뜨거울 때 바로','식을 때까지 기다려','사실 단 게 좋아']]];
-const CAFE_FIX=[['☕','기본 모카','진한 커피에 초콜릿 한 숟갈. 꿀은 안 넣었대. 조금 넣었대.',0,['☕','…아, 따뜻해','nod']],['🌰','군밤 라테','군밤을 갈아 넣었어. 껍질은 곰이 다 깠대.',1,['🌰','고소해…','tilt']]];
-const CAFE_DAY=[['🍯','꿀 시나몬 라테','꿀이 들어간 건지 곰이 들어간 건지.',2,['🍯','달다…','nod']],['🍫','마시멜로 코코아','마시멜로가 녹기 전에 마셔. 녹아도 마셔.',3,['🍫','(입가에 거품)','tilt']],['🍵','눈꽃 말차','위에 쌓인 거품이 눈 같아. 녹아.',4,['❄️','시원한데 따뜻해','up']],
- ['🍊','유자차','시큼하고 달아. 오늘 같은 맛.',5,['🍊','으 셔… 좋아','tilt']],['🥛','달밤 우유','데운 우유에 바닐라 한 방울. 졸려져.',6,['😪','하암…','nod']],['🍮','푸딩 라테','숟가락이 같이 나와. 마시는 건지 먹는 건지.',7,['🍮','이건 먹는 거야','lean']],['🫖','사이펀 블렌드','보글보글 올라가는 거 다 보고 마셔야 맛있대.',8,['🫖','향 좋다…','up']]];
-const CAFE_TALK=['곰은 원래 겨울에 자. 근데 여기 시계가 5시 반에 멈춰서 언제 자야 할지 모르겠어.','찻잔은 손님 수보다 많아. 아직 안 온 사람 몫이야.','사이펀은 보는 맛이야. 마시는 건 덤.','손님이 잔을 두고 가면 내가 닦아서 이름표 달아 둬. 그게 제일 재밌어.','곧 연다고 한 지 꽤 됐지? 곰한테 곧은 원래 길어.','군밤은 도서관 벽난로에서 구워 와. 책다람이 반 먹어.','꿀은 안 넣었어. 조금 넣었어.'];
+// 무드 5개 × 잔 모양 4개 = 잔 20개. 질문 4개 답으로 무드, 음료로 모양이 정해짐
+const CAFE_MOOD=['포근','반짝','고요','엉뚱','그리움'];
+const CAFE_CUP={m:[['뜨개 옷 입은 머그','오늘은 잔도 니트 입혔어. 너만 따뜻하면 반칙이니까.','오늘 수고 많았어.'],['별 뿌린 남색 머그','별 붙은 잔이야. 오늘 너 반짝거리길래.','오늘 같은 날은 일기에 써.'],['손자국 남은 머그','누가 손으로 빚은 거야. 조용한 날엔 이게 잘 맞아.','아무것도 안 해도 되는 날도 있어.'],['손잡이 두 개 버섯 머그','손잡이가 두 개야. 어느 쪽으로 잡을지 고민해 봐. 오래.','정답은 없어. 둘 다 잡아.'],['이 빠진 법랑 머그','좀 깨졌어. 오래 같이 다닌 잔이라 그래.','생각난 그 사람한테 연락해 봐.']],
+ t:[['장미 찻잔','장미 잔이야. 오늘은 대접받아도 돼.','너 꽤 괜찮은 사람이야.'],['금테 유리 찻잔','빛 받으면 반짝여. 너처럼.','오늘 웃은 거 기억해 둬.'],['학 한 마리 백자 잔','학이 한 마리뿐이야. 혼자 있는 것도 나쁘지 않대.','조용한 것도 대답이야.'],['받침이 너무 큰 찻잔','받침이 좀 커. 쿠키는 서비스야. 묻지 마.','이상한 게 제일 오래 기억나.'],['짝 안 맞는 찻잔','잔이랑 받침이 원래 짝이 아니야. 그래도 잘 붙어 있지.','다시 만날 사람은 다시 만나.']],
+ s:[['도토리 뚜껑 잔','뚜껑 덮어 뒀어. 식지 말라고. 너도.','오늘은 일찍 자.'],['빨간 에나멜 잔','작은데 빨개. 작아도 눈에 띄는 날이야.','네가 있어서 오늘이 좀 밝았어.'],['안쪽에 별 뜬 검은 잔','겉은 까만데 안에 별이 있어. 마셔야 보여.','깊은 생각은 천천히 꺼내도 돼.'],['골무만 한 잔 두 개','두 잔이야. 하나는 너, 하나는… 아무튼 두 잔.','한 잔 더는 내일.'],['할머니 찬장 꽃무늬 잔','어디서 본 것 같은 잔이지? 다들 그래.','그때 그 맛, 아직 기억나지?']],
+ g:[['김 서린 유리 머그','김 서렸어. 너 오느라 추웠지.','손 녹을 때까지 있다 가.'],['크리스털 고블릿','제일 반짝이는 잔. 오늘 아껴 둔 거야.','축배는 혼자 들어도 돼.'],['얇은 유리컵','아무 무늬 없어. 오늘은 그게 편할 것 같았어.','투명한 날도 좋은 날이야.'],['목도리 한 눈사람 잔','눈사람이 목도리 했어. 춥대. 유리인데.','눈사람도 녹기 전엔 신났대.'],['레트로 소다 잔','옛날 킷사텐 잔이야. 이런 데서 누구랑 마셨었지?','그 시절 너한테 안부 전해 줘.']]};
+const CAFE_FORM={m:'머그',t:'찻잔',s:'작은 잔',g:'유리잔'};
+// 음료: [이모지, 이름, 설명, 잔 모양, 첫 모금 반응, 유리잔 음료 그림]
+const CAFE_FIX=[['🐻','모카곰 모카','진한 커피에 초콜릿 한 숟갈. 위에 코코아 가루로 발자국.','m',['☕','…아, 따뜻해','nod']],['🕠','다섯 시 반 블렌드','핸드드립. 시간이 안 가는 맛이래.','s',['🕠','…시간 멈췄다','up']],
+ ['🍫','마시멜로 코코아','마시멜로가 녹기 전에 마셔. 녹아도 마셔.','m',['🍫','(입가에 거품)','tilt']],['❄️','눈송이 밀크티','우유 거품을 눈처럼 올렸어. 녹아.','t',['❄️','부드러워…','nod']],['🍈','크림소다','초록 소다에 아이스크림 한 덩이. 킷사텐의 정석.','g',['🍈','톡 쏜다!','up'],'soda']];
+const CAFE_DAY=[['🍊','귤껍질 홍차','말린 귤껍질을 넣었어. 겨울 냄새.','t',['🍊','상큼해','tilt']],['🍪','진저브레드 라테','생강 쿠키를 마시는 맛. 진짜 쿠키는 안 들어갔어.','m',['🍪','쿠키 맛 나!','up']],
+ ['🌰','군밤 라테','군밤을 갈아 넣었어. 껍질은 곰이 다 깠대.','m',['🌰','고소해…','tilt']],['🍂','호지차 라테','볶은 찻잎 향. 구수해.','t',['🍂','구수하다','nod']],['🍷','무알콜 뱅쇼','와인 없는 뱅쇼. 계피랑 과일만 끓였어.','g',['🍷','몸이 데워진다','lean'],'vin'],
+ ['🍎','시나몬 사과차','사과 조각이 동동. 계피 한 줄.','t',['🍎','달큰해','nod']],['⚡','에스프레소 한 방울','용감한 애들만. 진짜 한 방울이야.','s',['⚡','으… 써!','shiver']],['🍦','아인슈페너','차가운 크림 아래 뜨거운 커피. 섞지 마.','g',['🍦','(크림 콧수염)','tilt'],'ein'],
+ ['🫚','꿀 생강차','목이 칼칼할 때. 꿀 많이.','m',['🫚','목이 풀린다','nod']],['🧊','얼죽아 아메리카노','이 날씨에? 존중해.','g',['🧊','이가 시려…','shiver'],'ice']];
+// 질문: [질문, [[답, 무드번호]...]]  0포근 1반짝 2고요 3엉뚱 4그리움
+const CAFE_QS={feel:[['오늘 하루를 날씨로 치면?',[['함박눈',0],['맑고 추움',1],['흐림',2],['진눈깨비',4]]],['지금 제일 하고 싶은 건?',[['이불 속에 눕기',0],['소리 한번 지르기',3],['아무것도 안 하기',2],['누구 만나기',4]]],
+  ['오늘 웃은 횟수는?',[['셀 수 없음',1],['한두 번',2],['기억 안 나',4],['지금부터 셀 거야',3]]],['오늘 들은 말 중에 남은 거 있어?',[['응, 좋은 말',0],['응, 별로인 말',4],['없어',2],['비밀',3]]],
+  ['지금 배는?',[['고파',3],['불러',0],['애매해',2],['마음이 고파',4]]],['지금 기분을 소리로 내면?',[['보글보글',1],['사각사각',2],['뽀득뽀득',3],['토독토독',0]]]],
+ look:[['오늘 머리 상태는?',[['완벽해',1],['모자 썼어',0],['묻지 마',3],['바람이 정했어',4]]],['오늘 입은 옷은 어느 쪽이야?',[['따뜻한 색',0],['차가운 색',2],['반짝이는 거',1],['아무거나 집었어',3]]],
+  ['거울 봤어?',[['봤고 만족해',1],['봤는데 못 본 척',2],['안 봤어',0],['거울이 날 봤어',3]]],['오늘 표정을 하나 고르면?',[['😊',1],['😶',2],['🥱',0],['🥲',4]]],['지금 손은 어때?',[['따뜻해',0],['꽁꽁 얼었어',4],['주머니 속',2],['뭘 만지작거리는 중',3]]]],
+ think:[['겨울에 제일 좋은 소리는?',[['눈 밟는 소리',3],['난로 타닥타닥',0],['창밖이 조용한 소리',2],['캐럴',1]]],['비밀 하나 숨길 곳을 고르면?',[['일기장',2],['주머니',3],['친구한테',0],['안 숨겨',1]]],
+  ['요즘 오래 못 본 사람 생각난 적 있어?',[['응, 자주',4],['가끔',2],['방금 났어',4],['다 자주 봐',1]]],['첫눈 오면 제일 먼저 뭐 해?',[['사진 찍기',1],['누구한테 연락',4],['밖으로 뛰쳐나가기',3],['창가에 앉기',2]]],
+  ['좋아하는 시간대는?',[['새벽',2],['한낮',1],['해질녘',4],['한밤',0]]],['좋아하는 냄새는?',[['갓 구운 빵',0],['비 온 뒤 흙',2],['새 책',4],['귤 껍질',1]]]],
+ odd:[['지금 주머니에 뭐 있어?',[['동전',1],['영수증',2],['먼지',3],['아무것도',4]]],['펭귄이랑 곰 중에 누가 커피 더 잘 탈 것 같아?',[['곰',0],['펭귄',3],['둘 다 못 타',2],['나',1]]],
+  ['이 카페 시계는 왜 안 갈까?',[['고장 나서',2],['곰이 멈춰서',3],['좋은 시간이라서',4],['원래 그런 거야',0]]],['눈사람한테 이름 붙이면?',[['눈덩이',3],['겨울이',0],['네 이름',1],['안 붙여, 녹으니까',4]]],
+  ['지금 곰이 안 보이는 거 이상하지 않아?',[['조금',2],['원래 안 보여?',3],['목소리면 충분해',0],['보고 싶어',4]]]]};
+// 오늘 입은 옷을 곰이 먼저 알아봄 (옷 번호 → [한마디, 무드])
+const CAFE_OUTFIT=[['이 날씨에 나시? 용감해.',3],['니트 입었네. 오늘은 포근한 쪽이구나.',0],['멜빵바지. 어디 놀러 가는 사람 같아.',1],['곰 귀 후드? 나 따라 하는 거야? 기분 좋네.',3],['잠옷 입고 왔어? 여기 집 아니야. 괜찮아.',0],['망토 휘날리면서 들어왔지. 다 봤어.',1]];
+const CAFE_MR=[['따뜻한 쪽이구나.','음, 이불 냄새 나는 대답이야.','좋아. 담요 하나 더 꺼낼게.'],['오, 눈이 반짝했어 방금.','좋은 날이네. 티 나.','그 대답 금박 붙여 줄게.'],['조용한 대답이네. 나 그런 거 좋아.','응. 천천히 해.','물 끓는 소리만 들리네, 지금.'],['…뭐라고? 좋아.','곰도 그런 생각 해 본 적 있어. 없어.','예상 못 했어. 메모해 둘게.'],['응. 그런 날 있지.','누가 생각나는구나.','괜찮아. 여기 5시 반이라 다 기다려 줘.']];
+// 디저트: [키, 이름, 설명, 하루 수량]
+const CAFE_DS=[['cake','딸기 쇼트케이크','딸기가 제일 위에 앉아 있어. 마지막에 먹을 거지?',5],['chz','치즈케이크','위가 살짝 탔어. 일부러야. 아마.',6],['mont','몽블랑','밤 크림을 국수처럼 짰어. 곰 앞발로.',4],['roll','롤케이크','두 조각. 하나는 나눠 먹으라고.',6],['pud','체리 푸딩','흔들면 떨어. 너처럼. 농담이야.',5],['parf','딸기 파르페','숟가락이 길어. 바닥까지 닿아.',3],['mad','마들렌 쿠키','조개 모양은 마들렌, 동그란 건 버터 쿠키.',8]];
+const CAFE_DS_PRICE=1;
+const CAFE_PAIR={'크림소다|pud':'크림소다에 푸딩. 킷사텐 정석이네.','다섯 시 반 블렌드|chz':'쓴 거랑 꾸덕한 거. 어른 조합이야.','눈송이 밀크티|cake':'하얀 거끼리 모였네. 눈 오는 날 같아.','군밤 라테|mont':'밤에 밤. 밤밤. 곰은 이런 거 좋아해.','귤껍질 홍차|mad':'홍차에 마들렌 적셔 먹어 봐. 기억이 돌아온대.','모카곰 모카|roll':'모카에 롤케이크. 곰 추천 조합이야.','에스프레소 한 방울|parf':'제일 쓴 거랑 제일 단 거. 균형 잡혔네.'};
+const CAFE_TALK=['곰은 원래 겨울에 자. 근데 여기 시계가 5시 반에 멈춰서 언제 자야 할지 모르겠어.','잔은 스무 개야. 그날 기분 보고 하나씩 꺼내.','사이펀은 보는 맛이야. 마시는 건 덤.','잔 바닥에 한 줄씩 써 놨어. 다 마셔야 보여. 반칙 금지.','곧 연다고 한 지 꽤 됐지? 곰한테 곧은 원래 길어.','군밤은 도서관 벽난로에서 구워 와. 책다람이 반 먹어.','케이크는 하루에 몇 조각만 구워. 곰도 퇴근은 해야지.','꿀은 안 넣었어. 조금 넣었어.'];
+// 테이크아웃 컵 이름 오타 (가끔)
+function cafeTypo(n){if(Math.random()>0.25||!n)return n;const A=[...n],i=Math.floor(Math.random()*A.length),c=A[i].charCodeAt(0)-0xAC00;if(c<0||c>11171)return n;const L=Math.floor(c/588),V=Math.floor(c%588/28),T=c%28;const sw={0:4,4:0,8:13,13:8,1:5,5:1,20:2};if(sw[V]==null)return A.length>1?A.slice(0,i).concat(A[i],A.slice(i)).join(''):n;A[i]=String.fromCharCode(0xAC00+L*588+sw[V]*28+T);return A.join('');}
 var Cafe={pending:null,mode:'main',
   on(){try{if(Me.test&&Me.d&&Me.d.unl)return true;if(Me.ready&&isHR())return true;}catch(e){}return ymd()>=CAFE_OPEN;},
   sync(){const b=PLACES.plaza.bld.find(x=>x.img==='cafe');if(!b)return;if(this.on()){b.act='enter';b.to='cafe';}else{delete b.act;delete b.to;}this.texts();},
-  // 문 열면 '곧 오픈' 문구들을 바꿈
   texts(){if(this._tx||!this.on())return;this._tx=1;
-    NEWS_SIDE[0]='☕ 모카곰 카페 개점. 손님마다 어울리는 잔을 곰이 골라 준대.';
+    NEWS_SIDE[0]='☕ 모카곰 카페 개점. 그날 기분 보고 잔을 곰이 골라 준대.';
     const ad=NEWS_ADS.find(a=>a[0].includes('모카곰'));if(ad)ad[1]='문 열었습니다. 잔은 곰이 골라 드려요. 거절은 받습니다.';
     const ba=BOARD_ADS.find(a=>a[0]==='a5');if(ba)ba[5]='<b class="hand">오픈!</b><span>물 다 끓었대</span><em>🐻 모카곰 카페</em>';
     const pd=PUB_DRINKS.find(d=>d[1]==='모카곰의 곧 오픈');if(pd){pd[1]='모카곰의 첫 오픈';pd[2]='드디어 열었대. 그래서 맛도 처음이야.';pd[4]=['👍','열긴 열었구나','nod'];PUB_SAY['모카곰의 첫 오픈']='곰한테 오픈 축하한다고 전해 줘. 화환은 내가 마셨어.';}
     const ti=PUB_TALK.findIndex(t=>t.includes('곧이래'));if(ti>=0)PUB_TALK[ti]='모카곰 카페 드디어 열었대. 곧이 생각보다 짧았어.';
     const b=PLACES.plaza.bld.find(x=>x.img==='cafe');if(b)b.msg='모카곰 카페. 문 열었어';},
-  cupI(){return Me.d&&Me.d.cup&&Me.d.cup.i!=null?Me.d.cup.i:null;},
-  img(i){return 'cafe/cup/c'+i+'.webp';},
-  menu(){const d=ymd(),h=[...d].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,11);return CAFE_FIX.concat([CAFE_DAY[h%CAFE_DAY.length]]);},
-  enter(){if(!document.getElementById('cafTip')){const b=document.createElement('div');b.id='cafTip';b.textContent=this.cupI()==null?'🔔 카운터 벨을 누르면 모카곰':'🫖 찻잔 벽을 누르면 다들 잔이 보여';document.body.appendChild(b);setTimeout(()=>b.classList.add('off'),4500);}},
-  leave(){this.pending=null;{const o=document.getElementById('cafOrd');if(o)o.remove();}const e=document.getElementById('cafp');if(e)e.classList.remove('on');const t=document.getElementById('cafTip');if(t)t.remove();},
-  el(){let el=document.getElementById('cafp');if(!el){el=document.createElement('div');el.id='cafp';document.body.appendChild(el);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('pointerup',e=>{e.stopPropagation();if(e.target===el)el.classList.remove('on');});}return el;},
-  open(){Snd.syn&&Snd.syn('tap');this.el();if(this.cupI()!=null)Errand.mark('cafecup');
-    if(me.sitting&&!Pub.cupM&&!this.pending){this.mode='menu';this.say=rnd(['뭐 마실래? 기본 두 개에 오늘의 음료 하나.','천천히 골라. 물은 계속 끓어.','오늘의 음료는 내일 바뀌어.']);}
-    else{this.mode='main';this.say=me.sitting?'다 마시면 또 불러.':rnd(['주문은 앉아서 해. 자리로 갈게. 곰은 걷는 게 취미야.','앉을 데 아무 데나 골라. 다 푹신해. 주문은 거기서.','오늘도 5시 반이야. 앉아. 주문은 자리에서 받아.']);}
+  hsh(s){return [...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,11);},
+  menu(){const h=this.hsh(ymd()),n=CAFE_DAY.length,a=h%n,b=(a+1+(h>>5)%(n-1))%n;return CAFE_FIX.concat([CAFE_DAY[a],CAFE_DAY[b]]);},
+  // 오늘 받은 잔 {d, k:'m2', dr, mood}
+  today(){const c=Me.d&&Me.d.cafe;return c&&c.d===ymd()?c:null;},
+  cupImg(k,gk){return k[0]==='g'?`cafe/cup/${k}${gk?'_'+gk:''}.webp`:`cafe/cup/${k}.webp`;},
+  cupOf(k){return CAFE_CUP[k[0]][+k[1]];},
+  enter(){if(!document.getElementById('cafTip')){const b=document.createElement('div');b.id='cafTip';b.textContent='🔔 앉아서 벨을 누르면 모카곰이 와';document.body.appendChild(b);setTimeout(()=>b.classList.add('off'),4500);}Hand.sync();},
+  leave(){this.pending=null;this.dsOff();{const o=document.getElementById('cafOrd');if(o)o.remove();}const e=document.getElementById('cafp');if(e)e.classList.remove('on');const t=document.getElementById('cafTip');if(t)t.remove();
+    if(Me.d&&Me.d.ds&&Me.d.ds.d===ymd())setTimeout(()=>think('접시는 카페에 두고 나왔다. 모카곰이 랩 씌워 둔대.'),900);Hand.sync();},
+  el(){let el=document.getElementById('cafp');if(!el){el=document.createElement('div');el.id='cafp';document.body.appendChild(el);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('pointerup',e=>{e.stopPropagation();if(e.target===el&&!/^q|^cup$/.test(this.mode))el.classList.remove('on');});}return el;},
+  open(){Snd.syn&&Snd.syn('tap');this.el();
+    if(me.sitting){this.mode='main';this.say=Pub.cupM?rnd(['천천히 마셔. 식어도 맛있게 만들었어.','더 필요한 거 있어?']):rnd(['왔어? 오늘은 뭐 할래.','벨 소리 들었어. 곰 귀는 밝아.','어서 와. 앉은 자리 괜찮지?']);}
+    else{this.mode='stand';this.say=rnd(['주문은 앉아서 해. 자리로 갈게. 곰은 걷는 게 취미야.','앉을 데 아무 데나 골라. 다 푹신해. 주문은 거기서.','오늘도 5시 반이야. 앉아. 주문은 자리에서 받아.']);}
     this.render();this.el().classList.add('on');},
-  render(){const el=this.el(),ci=this.cupI();let body='';
-    if(this.mode==='q0'||this.mode==='q1'){const q=CAFE_Q[this.mode==='q0'?0:1];body=`<p class="q">${esc(q[0])}</p><div class="qa">${q[1].map((t,i)=>`<button data-a="${i}">${esc(t)}</button>`).join('')}</div>`;}
-    else if(this.mode==='cup'){const c=CAFE_CUPS[ci];body=`<div class="myc"><img src="${this.img(ci)}" alt=""><b>${esc(c[0])}</b><span>“${esc(c[1])}”</span></div><button class="wide" data-serve>${this.pending?'그 잔에 담아 줘':'고마워'}</button>`;}
-    else if(this.mode==='menu'){body=`<div class="dl">${this.menu().map((m,i)=>`<button data-d="${i}"><i>${m[0]}</i><b>${esc(m[1])}${i===2?' <small>오늘의 음료</small>':''}</b><span>${esc(m[2])}</span><em>${CAFE_PRICE}초</em></button>`).join('')}</div><button class="bk" data-x>‹ 나중에</button>`;}
-    else if(this.mode==='how')body=`<div class="row2"><button data-how="in">☕ 먹고 갈래</button><button data-how="out">🥤 들고 갈래</button></div><button class="bk" data-m="menu">‹ 다시 고를래</button>`;
-    else body=`${ci!=null?`<div class="myc sm"><img src="${this.img(ci)}" alt=""><b>내 잔 · ${esc(CAFE_CUPS[ci][0])}</b></div>`:''}<div class="mb"><button data-talk>💬 모카곰이랑 수다</button><button data-wall>🫖 다른 사람 잔 구경</button></div>`;
-    el.innerHTML=`<div class="card"><div class="hd">🐻 모카곰 <small>카페 사장</small></div><p class="say">${esc(this.say)}</p>${body}</div>`;
-    el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const v=+b.dataset.a;Snd.syn&&Snd.syn('tap',0.3);if(this.mode==='q0'){this.a=v;this.mode='q1';this.say=['바쁜 날이었구나. 그럼…','그냥저냥. 그런 날이 제일 많지.','좋았구나. 표정에 다 써 있어.'][v];this.render();}else this.pick(this.a*3+v);});
-    el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{this.mode=b.dataset.m;if(this.mode==='menu')this.say='다시 골라. 곰은 기다리는 거 잘해.';this.render();});
-    const x=el.querySelector('[data-x]');if(x)x.onclick=()=>el.classList.remove('on');
-    el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{this.sel=this.menu()[+b.dataset.d];this.mode='how';this.say=`${this.sel[0]} ${this.sel[1]}, ${CAFE_PRICE}초. 여기서 마시고 갈래, 들고 갈래?`;this.render();});
-    el.querySelectorAll('[data-how]').forEach(b=>b.onclick=()=>this.order(this.sel,b.dataset.how));
-    const sv=el.querySelector('[data-serve]');if(sv)sv.onclick=()=>{el.classList.remove('on');if(this.pending)setTimeout(()=>this.bring(),700);};
-    const tk=el.querySelector('[data-talk]');if(tk)tk.onclick=()=>{Errand.mark('cafetalk');let i;do{i=Math.floor(Math.random()*CAFE_TALK.length);}while(i===this._ti);this._ti=i;this.say=CAFE_TALK[i];this.render();if(!this._tl){this._tl=1;Me.log('모카곰이랑 느릿느릿 이야기했다.','caftalk'+ymd());}};
-    const w=el.querySelector('[data-wall]');if(w)w.onclick=()=>{el.classList.remove('on');this.wall();};},
-  pick(i){this.mode='cup';this.say='음… 너는… 이 잔이네.';Me.d.cup={i,at:ymd()};Me.save();Errand.mark('cafecup');Snd.syn&&Snd.syn('ding',0.5);
-    Me.log(`모카곰이 내 잔을 골라 줬다. 「${CAFE_CUPS[i][0]}」. ${CAFE_CUPS[i][1]}`,'cafcup');
-    if(ONL()){try{const D=Net.fn;D.update(D.ref(Net.db,'residents/'+Net.uid),{cup:i}).catch(()=>{});Res.at=0;}catch(e){}}this.render();},
-  async order(m,how){if(!m)return;const ok=await Pay.fx(CAFE_PRICE);if(ok===false){this.mode='main';this.say=`${CAFE_PRICE}초도 없어? 물은 공짜야. 물 줄까?`;this.render();return;}Snd.syn&&Snd.syn('ding',0.4);
-    if(how==='out'){Me.d.bag.togo=(Me.d.bag.togo||0)+1;(Me.d.togo=Me.d.togo||[]).push(m[1]);Me.save();Me.log(`모카곰 카페에서 「${m[1]}」를 들고 나왔다.`,'togo'+Date.now());
-      this.mode='main';this.say='종이컵에 담았어. 뚜껑 꽉 닫았어. 가방에 넣어 놔. 아무 데서나 꺼내 마셔.';this.render();toast(`🥤 ${esc(m[1])} 테이크아웃 컵을 가방에 넣었어`,2200);return;}
-    this.pending=m;
-    if(this.cupI()==null){this.mode='q0';this.a=null;this.say='여기서 마시는구나. 그럼 잔부터 골라 줄게. 처음 보는 얼굴이니까. 질문 두 개만.';this.render();return;}
-    this.el().classList.remove('on');setTimeout(()=>this.bring(),900);},
-  // 앉아 있으면 머리 위에 '모카곰 부르기'
-  tick(){const on=placeKey==='cafe'&&me&&me.sitting&&!Pub.cupM&&!this.pending&&!document.querySelector('#cafp.on')&&Cafe.on();let b=document.getElementById('cafOrd');
-    if(!on){if(b)b.remove();return;}if(!b){b=document.createElement('button');b.id='cafOrd';b.textContent='🔔 모카곰 부르기';const stop=e=>e.stopPropagation();b.addEventListener('pointerdown',stop);b.addEventListener('pointerup',e=>{e.stopPropagation();Snd.syn&&Snd.syn('bell',0.5);this.open();});document.body.appendChild(b);}},
-  bring(){const m=this.pending;if(!m||placeKey!=='cafe'||!me.sitting||!me.seat)return;this.pending=null;try{csd.classList.remove('on');}catch(e){}const s=me.seat,c=s.cup||[s.x,s.y-5],ci=this.cupI();
-    Pub.serve(m,{x:c[0],y:c[1],img:this.img(ci),e:'☕',where:'모카곰 카페',cls:'cafCup'});Snd.syn&&Snd.syn('clink',0.25);
-    toast(`모카곰이 「${esc(CAFE_CUPS[ci][0])}」에 ${esc(m[1])}를 담아 자리로 가져왔다`,2600);},
-  // 찻잔 벽: 이름표 달린 잔들
-  async wall(){Snd.syn&&Snd.syn('tap');const el=this.el();el.innerHTML=`<div class="card"><div class="hd">🫖 찻잔 벽</div><p class="say">이름표 읽는 중…</p></div>`;el.classList.add('on');
-    let L=[];try{L=(await Res.load()).filter(r=>r.cup!=null&&!/^(H:|demo)/.test(String(r.uid)));}catch(e){}
-    const ci=this.cupI(),mine=ci!=null?[{name:me.name,cup:ci,me:1}]:[];const all=mine.concat(L);
-    const li=all.length?all.map(r=>`<div class="wc${r.me?' me':''}"><img src="${this.img(r.cup)}" alt=""><b>${esc(r.name)}의 잔</b><span>${esc(CAFE_CUPS[r.cup][0])}</span></div>`).join(''):'<p class="em">아직 이름표 붙은 잔이 없어. 첫 손님 해 볼래? 카운터 벨을 눌러.</p>';
-    el.innerHTML=`<div class="card"><div class="hd">🫖 찻잔 벽 <small>손님이 없는 동안 잔은 여기서 기다려</small></div><div class="wl">${li}</div><button class="bk" data-x>닫기</button></div>`;
+  // 질문 4개 뽑기: 기분 / 생김새(가끔 옷) / 생각 / 반반 엉뚱
+  pickQ(){const R=a=>a[Math.floor(Math.random()*a.length)],L=[];L.push(R(CAFE_QS.feel));
+    const cl=me&&me.look&&me.look.cl,ov=me&&me.look&&me.look.ov;if(Math.random()<0.5&&!ov&&cl!=null&&CAFE_OUTFIT[cl])L.push({out:CAFE_OUTFIT[cl]});else if(Math.random()<0.5&&ov&&OUT_SHOP[ov])L.push({out:[`${OUT_SHOP[ov].nm}? 새 옷이네. 잘 어울려.`,1]});else L.push(R(CAFE_QS.look));
+    L.push(R(CAFE_QS.think));let q;do{q=R(Math.random()<0.5?CAFE_QS.odd:CAFE_QS.feel.concat(CAFE_QS.think));}while(L.includes(q));L.push(q);return L;},
+  render(){const el=this.el(),T=this.today();let body='';const M=this.mode;
+    if(M==='main'){const c=T&&Pub.cupM&&this.cupOf(T.k);body=`<div class="mb"><button data-go="how">☕ 주문할게</button><button data-ds>🍰 디저트는?</button><button data-talk>💬 그냥 수다</button>${c?`<button data-mine>🫖 오늘 내 잔 이야기</button>`:`<button data-wall>🫖 찻잔장 구경</button>`}</div>`;}
+    else if(M==='stand')body=`<div class="mb"><button data-talk>💬 그냥 수다</button><button data-wall>🫖 찻잔장 구경</button></div>`;
+    else if(M==='how')body=`<div class="row2"><button data-how="in">☕ 먹고 갈래</button><button data-how="out">🥤 들고 갈래</button></div><button class="bk" data-go="main">‹ 다시</button>`;
+    else if(M[0]==='q'){const i=+M.slice(1),q=this.qs[i],dots=`<div class="qd">${[0,1,2,3,4].map(k=>`<i class="${k<i?'on':k===i?'cur':''}"></i>`).join('')}</div>`;
+      if(q.out)body=`${dots}<div class="qa"><button data-out>${rnd(['들켰다','ㅎㅎ 응','어떻게 알았어'])}</button></div>`;
+      else body=`${dots}<p class="q">${esc(q[0])}</p><div class="qa">${q[1].map((a,k)=>`<button data-a="${k}">${esc(a[0])}</button>`).join('')}</div>`;}
+    else if(M==='menu'){const L=this.menu();body=`${this.how==='in'?`<div class="qd">${[0,1,2,3,4].map(k=>`<i class="${k<4?'on':'cur'}"></i>`).join('')}</div><p class="q">마지막. 뭐 마실래?</p>`:''}<div class="dl">${L.map((m,i)=>`<button data-d="${i}"><i>${m[0]}</i><b>${esc(m[1])}${i>=CAFE_FIX.length?' <small>오늘의 음료</small>':''}</b><span>${esc(m[2])}</span><em>${CAFE_PRICE}초</em></button>`).join('')}</div>${this.how==='out'?'<button class="bk" data-go="how">‹ 다시</button>':''}`;}
+    else if(M==='cup'){const k=this.cupK,c=this.cupOf(k);body=`<div class="myc"><img src="${this.cupImg(k,this.sel[5])}" alt=""><b>${esc(c[0])}</b><small>${CAFE_MOOD[+k[1]]} · ${CAFE_FORM[k[0]]}</small><span>“${esc(c[1])}”</span></div><button class="wide" data-serve>그 잔에 담아 줘</button>`;}
+    else if(M==='mine'){const c=this.cupOf(T.k);body=`<div class="myc"><img src="${this.cupImg(T.k,T.gk)}" alt=""><b>${esc(c[0])}</b><small>${CAFE_MOOD[+T.k[1]]} · ${esc(T.dr)}</small><span>“${esc(c[1])}”</span></div><button class="bk" data-go="main">‹ 돌아가기</button>`;}
+    el.innerHTML=`<div class="card"><div class="hd">🐻 모카곰 <small>목소리만 들려</small></div><p class="say">${esc(this.say)}</p>${body}</div>`;
+    const on=(s,f)=>el.querySelectorAll(s).forEach(b=>b.onclick=()=>{Snd.syn&&Snd.syn('tap',0.3);f(b);});
+    on('[data-go]',b=>{this.mode=b.dataset.go;this.say=this.mode==='how'?'여기서 마시고 갈래, 들고 갈래?':'응. 다른 거?';this.render();});
+    on('[data-how]',b=>{this.how=b.dataset.how;this.ans=[0,0,0,0,0];if(this.how==='in'){this.qs=this.pickQ();this.mode='q0';this.say='여기서 마시는구나. 그럼 잔은 내가 골라. 질문 몇 개만.';}else{this.mode='menu';this.say='종이컵에 담아 줄게. 뭐 마실래?';}this.render();});
+    on('[data-a]',b=>{const i=+this.mode.slice(1),mo=this.qs[i][1][+b.dataset.a][1];this.next(i,mo);});
+    on('[data-out]',()=>{const i=+this.mode.slice(1);this.next(i,this.qs[i].out[1],true);});
+    on('[data-d]',b=>this.order(this.menu()[+b.dataset.d]));
+    on('[data-serve]',()=>{el.classList.remove('on');setTimeout(()=>this.bring(),700);});
+    on('[data-talk]',()=>{Errand.mark('cafetalk');let i;do{i=Math.floor(Math.random()*CAFE_TALK.length);}while(i===this._ti);this._ti=i;this.say=CAFE_TALK[i];this.render();if(!this._tl){this._tl=1;Me.log('모카곰이랑 느릿느릿 이야기했다.','caftalk'+ymd());}});
+    on('[data-ds]',()=>{this.say=Me.d.ds&&Me.d.ds.d===ymd()?'접시 벌써 있잖아. 다 먹고 또 골라.':'디저트는 쇼케이스에서 골라 와. 오늘 거는 오늘만 있어.';this.render();});
+    on('[data-mine]',()=>{this.mode='mine';this.say='오늘 네 잔 얘기? 다시 해 줄게.';this.render();});
+    on('[data-wall]',()=>{el.classList.remove('on');this.wall();});
+    // 질문 화면에 옷 이야기가 나오면 곰이 먼저 말함
+    if(M[0]==='q'&&this.qs[+M.slice(1)].out&&!this._said){this._said=1;}},
+  next(i,mo,outfit){this.ans[mo]++;const k=i+1;this.say=rnd(CAFE_MR[mo]);
+    if(k<4){this.mode='q'+k;const q=this.qs[k];if(q.out){this.say=q.out[0];}}else{this.mode='menu';this.say+=' 마지막. 뭐 마실래?';}this.render();},
+  mood(){const a=this.ans,mx=Math.max(...a),L=a.map((v,i)=>v===mx?i:-1).filter(i=>i>=0);return L[Math.floor(Math.random()*L.length)];},
+  async order(m){if(!m)return;const ok=await Pay.fx(CAFE_PRICE);if(ok===false){this.mode='main';this.say=`${CAFE_PRICE}초도 없어? 물은 공짜야. 물 줄까?`;this.render();return;}Snd.syn&&Snd.syn('ding',0.4);
+    if(this.how==='out'){Togo.give(m);this.mode='main';this.say='여기. 뚜껑 꽉 닫았어. 컵에 이름도 써 놨어. 맞게 썼나 몰라.';this.render();return;}
+    const mo=this.mood(),k=m[3]+mo;this.sel=m;this.cupK=k;this.pending=m;Me.d.cafe={d:ymd(),k,dr:m[1],gk:m[5]||null,mood:mo};Me.save();Errand.mark('cafecup');
+    if(ONL()){try{const D=Net.fn;D.update(D.ref(Net.db,'residents/'+Net.uid),{cup:k,cupd:ymd()}).catch(()=>{});Res.at=0;}catch(e){}}
+    const c=this.cupOf(k);Me.log(`모카곰 카페. 오늘은 「${c[0]}」에 ${m[1]}. ${c[1]}`,'cafcup'+ymd());
+    this.mode='cup';this.say=rnd(['음… 오늘 너는… 이 잔이네.','잠깐. 찾았다. 이거야.','오늘 대답 들으니까 이게 맞아.']);this.render();},
+  tick(){const on=placeKey==='cafe'&&me&&me.sitting&&!this.pending&&!document.querySelector('#cafp.on')&&Cafe.on();let b=document.getElementById('cafOrd');
+    if(!on){if(b)b.remove();}else if(!b){b=document.createElement('button');b.id='cafOrd';b.textContent='🔔 모카곰 부르기';const stop=e=>e.stopPropagation();b.addEventListener('pointerdown',stop);b.addEventListener('pointerup',e=>{e.stopPropagation();Snd.syn&&Snd.syn('bell',0.5);this.open();});document.body.appendChild(b);}
+    // 접시: 앉으면 자리에 내려놓음, 일어나면 다시 손에
+    const D=Me.d&&Me.d.ds;if(D&&D.d!==ymd()){delete Me.d.ds;Me.save();Hand.sync();}
+    if(placeKey==='cafe'&&D&&D.d===ymd()&&me.sitting&&me.seat){if(!this.plate)this.dsPut();}else if(this.plate)this.dsOff(true);},
+  bring(){const m=this.pending;if(!m||placeKey!=='cafe'||!me.sitting||!me.seat)return;this.pending=null;try{csd.classList.remove('on');}catch(e){}const s=me.seat,c=s.cup||[s.x,s.y-5],k=this.cupK,cp=this.cupOf(k);
+    Pub.serve(m,{x:c[0],y:c[1],img:this.cupImg(k,m[5]),e:m[0],where:'모카곰 카페',cls:'cafCup',hot:m[3]!=='g'&&m[1]!=='얼죽아 아메리카노',bottom:cp[2],bimg:this.cupImg(k,m[5])});Snd.syn&&Snd.syn('clink',0.25);
+    toast(`「${esc(cp[0])}」에 ${esc(m[1])}`,2400);const ds=Me.d.ds;if(ds&&ds.d===ymd()){const pr=CAFE_PAIR[m[1]+'|'+ds.k];if(pr)setTimeout(()=>Case.talk('🐻 모카곰',[pr]),2600);}},
+  // 다 마시면 잔 바닥 문장
+  bottom(t,img){const el=this.el();this.mode='btm';el.innerHTML=`<div class="card btm"><img src="${img}" alt=""><p>잔 바닥에 작게 뭐가 쓰여 있다.</p><b>「${esc(t)}」</b><button class="wide" data-x>잔 내려놓기</button></div>`;el.classList.add('on');Snd.syn&&Snd.syn('ding',0.3);
+    el.querySelector('[data-x]').onclick=()=>{el.classList.remove('on');this.mode='main';};Me.log(`다 마시고 잔 바닥을 봤다. 「${t}」`,'cafbtm'+ymd()+t.length);},
+  // ── 디저트 쇼케이스 ──
+  async dsCount(){let C={};try{const L=await Res.load(true);L.forEach(r=>{const d=r.ds&&r.ds[ymd()];if(d)Object.keys(d).forEach(k=>C[k]=(C[k]||0)+1);});}catch(e){}
+    const my=Me.d.dsLog&&Me.d.dsLog[ymd()];if(!ONL()&&my)Object.keys(my).forEach(k=>C[k]=(C[k]||0)+1);return C;},
+  async show(){Snd.syn&&Snd.syn('tap');const el=this.el();this.mode='show';el.innerHTML=`<div class="card"><div class="hd">🍰 쇼케이스</div><p class="say">유리 너머로 들여다보는 중…</p></div>`;el.classList.add('on');
+    const C=await this.dsCount(),has=Me.d.ds&&Me.d.ds.d===ymd();
+    el.innerHTML=`<div class="card"><div class="hd">🍰 쇼케이스 <small>오늘 구운 것만</small></div><p class="say">${has?'접시 하나 들고 있잖아. 그거 먼저 먹어.':'고르면 접시째 들고 자리로 가. 곰이 포크 꽂아 놨어.'}</p><div class="dsg">${CAFE_DS.map(([k,n,t,max])=>{const left=Math.max(0,max-(C[k]||0));return `<button data-k="${k}" ${left&&!has?'':'disabled'}><img src="cafe/ds/${k}0.webp" alt=""><b>${esc(n)}</b><span>${left?`오늘 ${left}개 남음`:'품절'}</span></button>`;}).join('')}</div><button class="bk" data-x>닫기</button></div>`;
     el.querySelector('[data-x]').onclick=()=>el.classList.remove('on');
-    Errand.mark('cupwall');if(!this._wl){this._wl=1;Me.log('카페 찻잔 벽에서 이름표들을 하나씩 읽어 봤다.','cafwall'+ymd());}}};
+    el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>this.dsBuy(b.dataset.k));},
+  async dsBuy(k){const d=CAFE_DS.find(x=>x[0]===k),el=this.el();const C=await this.dsCount();if((C[k]||0)>=d[3]){toast('방금 마지막 거 누가 가져갔어',1800);this.show();return;}
+    const ok=await Pay.fx(CAFE_DS_PRICE);if(ok===false){toast(`${CAFE_DS_PRICE}초가 모자라`,1600);return;}
+    Me.d.ds={d:ymd(),k,b:0};const L=Me.d.dsLog||(Me.d.dsLog={});Object.keys(L).forEach(x=>{if(x!==ymd())delete L[x];});(L[ymd()]=L[ymd()]||{})[k]=1;Me.save();
+    if(ONL()){try{const D=Net.fn,u={};u['ds/'+ymd()+'/'+k]=1;D.update(D.ref(Net.db,'residents/'+Net.uid),u).catch(()=>{});Res.at=0;}catch(e){}}
+    el.classList.remove('on');Snd.syn&&Snd.syn('clink',0.3);Hand.sync();Me.log(`쇼케이스에서 「${d[1]}」를 골랐다. ${d[2]}`,'ds'+ymd()+k);
+    setTimeout(()=>think(me.sitting?`${d[1]}. 바로 먹어야지.`:`${d[1]} 접시를 들었다. 앉을 데를 찾자.`),300);},
+  dsPut(){const D=Me.d.ds,s=me.seat;if(!D||!s)return;const c=s.cup||[s.x,s.y-5],x=c[0]+(c[0]>85?-4.2:4.2);const p=document.createElement('div');p.className='pubCup cafCup dsPl';p.style.left=x+'%';p.style.top=c[1]+'%';p.innerHTML=`<img src="cafe/ds/${D.k}${Math.min(2,D.b)}.webp" alt="" draggable="false">`;
+    document.getElementById('fxTop').appendChild(p);this.plate=p;Hand.sync();this.biteBtn();},
+  dsOff(keep){if(this.plate){this.plate.remove();this.plate=null;}const b=document.getElementById('biteBtn');if(b)b.remove();if(keep)Hand.sync();},
+  biteBtn(){let b=document.getElementById('biteBtn');if(!b){b=document.createElement('button');b.id='biteBtn';tagsEl.appendChild(b);const lp=()=>{if(!b.isConnected)return;if(me){const s=charH(me.y);b.style.left=(me.x/100*SW+(Pub.cupM?0:0))+'px';b.style.top=(me.y/100*SH-s*0.98-(me.bub?84:44)-((Pub.cupM||Togo.get())?30:0))+'px';}requestAnimationFrame(lp);};lp();
+      b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('pointerup',e=>{e.stopPropagation();this.bite();});}
+    const D=Me.d.ds;b.textContent=D&&D.b===1?'🍴 마지막 한 입':'🍴 한 입';b.style.display=D&&D.b<2?'block':'none';},
+  bite(last){const D=Me.d.ds;if(!D||!this.plate||this.biting)return;const d=CAFE_DS.find(x=>x[0]===D.k);
+    if(D.b===1&&!last){const nb=[...Net.peers.values()].filter(c=>c.sitting&&Math.hypot((c.x-me.x)*AR,c.y-me.y)<22);if(nb.length){const el=this.el();el.innerHTML=`<div class="card"><div class="hd">🍴 마지막 한 입</div><p class="say">옆에 ${esc(nb.map(c=>c.name).join(', '))}${nb.length>1?' 있어':'가 있어'}.</p><div class="qa"><button data-me>내가 먹을래</button>${nb.slice(0,3).map((c,i)=>`<button data-g="${i}">${esc(c.name)}한테 줄래</button>`).join('')}</div></div>`;el.classList.add('on');
+      el.querySelector('[data-me]').onclick=()=>{el.classList.remove('on');this.bite(1);};el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{el.classList.remove('on');this.bite(nb[+b.dataset.g].name);});return;}}
+    this.biting=1;Snd.syn&&Snd.syn('tap',0.3);me.rdW=0;say(me,'🍴');
+    setTimeout(()=>{this.biting=0;D.b++;Me.save();if(this.plate)this.plate.querySelector('img').src=`cafe/ds/${D.k}${Math.min(2,D.b)}.webp`;
+      if(D.b===1)say(me,rnd(['음…!','맛있다','🥹']));
+      else{if(typeof last==='string'){say(me,`${last}, 아 해 봐`);if(ONL())Net.chat(`🍴 ${last}, 마지막 한 입 줄게!`.slice(0,60));Me.log(`${d[1]} 마지막 한 입을 ${last}한테 줬다.`,'dsg'+ymd());}else{say(me,rnd(['다 먹었다','접시까지 핥을 뻔','행복해']));Me.log(`${d[1]}를 다 먹었다.`,'dse'+ymd()+D.k);}
+        Errand.mark('cafeds');setTimeout(()=>{if(this.plate){this.plate.classList.add('gone');setTimeout(()=>{delete Me.d.ds;Me.save();this.dsOff();Hand.sync();},500);}},2500);}
+      this.biteBtn();},700);},
+  // 찻잔장: 오늘 나간 잔은 빈 칸, 누가 들고 갔는지
+  async wall(){Snd.syn&&Snd.syn('tap');const el=this.el();this.mode='wall';el.innerHTML=`<div class="card"><div class="hd">🫖 찻잔장</div><p class="say">잔들 세는 중…</p></div>`;el.classList.add('on');
+    let L=[];try{L=(await Res.load()).filter(r=>r.cup&&r.cupd===ymd()&&!/^(H:|demo)/.test(String(r.uid)));}catch(e){}
+    const T=this.today(),who={};if(T)(who[T.k]=who[T.k]||[]).push(me.name+'(나)');L.forEach(r=>{if(typeof r.cup==='string')(who[r.cup]=who[r.cup]||[]).push(r.name);});
+    const rows=['m','t','s','g'].map(f=>`<div class="wr"><em>${CAFE_FORM[f]}</em>${[0,1,2,3,4].map(i=>{const k=f+i,w=who[k],c=CAFE_CUP[f][i];return `<div class="wc${w?' out':''}">${w?`<span class="nm">${esc(w.join(', '))}</span>`:`<img src="${this.cupImg(k)}" alt="">`}<b>${esc(c[0])}</b></div>`;}).join('')}</div>`).join('');
+    el.innerHTML=`<div class="card"><div class="hd">🫖 찻잔장 <small>빈 칸은 오늘 누가 쓰는 중</small></div><div class="wl2">${rows}</div><p class="em">기분 따라 잔이 바뀌어. 같은 날 같은 잔이면, 비슷한 하루였던 거야.</p><button class="bk" data-x>닫기</button></div>`;
+    el.querySelector('[data-x]').onclick=()=>el.classList.remove('on');
+    Errand.mark('cupwall');if(!this._wl){this._wl=1;Me.log('카페 찻잔장에서 오늘 나간 잔들을 세어 봤다.','cafwall'+ymd());}}};
+// ── 테이크아웃: 손에 들고 어디든. 네 모금이면 끝, 자정 지나면 사라짐 ──
+var Togo={
+  get(){const t=Me.d&&Me.d.tg;return t&&t.d===ymd()?t:null;},
+  give(m){Me.d.tg={d:ymd(),e:m[0],n:m[1],s:4,nm:cafeTypo(me.name),r:m[4]};Me.save();Errand.mark('cafetogo');Me.log(`모카곰 카페에서 「${m[1]}」를 들고 나왔다.`,'togo'+Date.now());Hand.sync();toast(`🥤 ${esc(m[1])}, 손에 들었어`,2000);},
+  tick(){const t=Me.d&&Me.d.tg;if(t&&t.d!==ymd()){delete Me.d.tg;Me.save();Hand.sync();setTimeout(()=>think('테이크아웃 컵, 어제 거였다. 버렸어.'),600);}
+    let b=document.getElementById('tgBtn');const show=!!this.get()&&me&&!Pub.cupM&&!(me.fo)&&!document.querySelector('#cafp.on');
+    if(!show){if(b)b.style.display='none';return;}
+    if(!b){b=document.createElement('button');b.id='tgBtn';tagsEl.appendChild(b);const lp=()=>{if(b.style.display!=='none'&&me){const s=charH(me.y);b.style.left=(me.x/100*SW)+'px';b.style.top=(me.y/100*SH-s*0.98-(me.bub?84:44))+'px';}requestAnimationFrame(lp);};lp();
+      b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('pointerup',e=>{e.stopPropagation();this.sip();});}
+    const g=this.get();b.textContent=`${g.e} 한 모금 · ${g.s}`;b.style.display='block';},
+  sip(){const g=this.get();if(!g||this.busy)return;this.busy=1;Hand.lift=performance.now();Snd.syn&&Snd.syn('tap',0.3);
+    setTimeout(()=>{this.busy=0;g.s--;
+      if(g.s===3){const r=g.r||['☕','따뜻해','nod'];say(me,r[0]+' '+r[1]);}else if(g.s>0)say(me,rnd(['…','후','음',`${PLACES[placeKey].label}에서 마시니까 또 다른 맛`]));
+      if(g.s<=0){delete Me.d.tg;Me.save();Hand.sync();setTimeout(()=>think(rnd([`${g.n}, 다 마셨다. 컵은 잘 버렸어.`,`${g.n} 끝. 컵에 적힌 「${g.nm}」, 좀 틀렸는데 정들었다.`])),500);Me.log(`${PLACES[placeKey].label}에서 테이크아웃 「${g.n}」를 다 마셨다.`,'togod'+Date.now());}else Me.save();this.tick();},1300);}};
+// ── 손에 든 것 (테이크아웃 컵, 디저트 접시). 친구들 화면에도 보임 ──
+var Hand={els:new Map(),lift:0,
+  mine(){const t=Togo.get(),d=Me.d&&Me.d.ds&&Me.d.ds.d===ymd()&&placeKey==='cafe'&&!Cafe.plate?Me.d.ds.k:null;return t||d?{tg:t?t.nm:null,ds:d}:null;},
+  sync(){if(!me)return;const h=this.mine(),s=JSON.stringify(h);if(s!==this._s){this._s=s;me.hd=h;try{Net.write({tx:+me.x.toFixed(2),ty:+me.y.toFixed(2),seat:me.seat?P.seats.indexOf(me.seat):-1});}catch(e){}}},
+  item(c,key,html){const id=c.name+'|'+key;let e=this.els.get(id);if(!e||!e.isConnected){e=document.createElement('div');e.className='hdIt '+key;e.innerHTML=html;document.getElementById('fxTop').appendChild(e);this.els.set(id,e);}e._seen=1;return e;},
+  frame(){if(!me||!SW)return;const L=[me].concat(typeof Net!=='undefined'&&Net.peers?[...Net.peers.values()]:[]),v=new THREE.Vector3();this.els.forEach(e=>e._seen=0);
+    L.forEach(c=>{const h=c===me?this.mine():c.hd;if(!h||!c.bn)return;const s=charH(c.y);
+      if(h.tg){const e=this.item(c,'tg',`<img src="cafe/togo.webp" alt=""><span></span>`);e.querySelector('span').textContent=h.tg;c.bn.RightHand.getWorldPosition(v);let x=v.x,y=-v.y,rot=0;
+        if(c===me&&this.lift){const u=(performance.now()-this.lift)/1300;if(u>=1)this.lift=0;else{const k=Math.sin(Math.min(1,u)*Math.PI);y-=s*0.22*k;x-=s*0.05*k;rot=-30*k;}}
+        e.style.left=(x/SW*100)+'%';e.style.top=(y/SH*100)+'%';e.style.height=(s*0.32)+'px';e.style.fontSize=(s*0.32*Math.min(0.15,0.62/Math.max(3,h.tg.length)))+'px';e.style.transform=`translate(-50%,-72%) rotate(${rot}deg)`;}
+      if(h.ds){const e=this.item(c,'ds'+h.ds,`<img src="cafe/ds/${h.ds}0.webp" alt="">`);const a=c.bn.LeftHand.getWorldPosition(new THREE.Vector3());e.style.left=(a.x/SW*100)+'%';e.style.top=(-a.y/SH*100)+'%';e.style.width=(s*0.4)+'px';}});
+    this.els.forEach((e,id)=>{if(!e._seen){e.remove();this.els.delete(id);}});}};
+(function hl(){try{Hand.frame();}catch(e){}requestAnimationFrame(hl);})();
 // ===================== 마을 심부름 (12/5부터, 6일차 끝난 사람) =====================
 // 아침에 편지새 쪽지 → 그날 NPC에게 ❗ → 말 걸면 심부름 5개(가게 일 3 + 다른 곳 2)를 수첩에 적음 → 자정 지나면 사라짐 → 다 하면 오너먼트
 const ERR_START='2026-12-05',ERR_EACH=3;
@@ -3360,7 +3474,7 @@ const ERR_T={mallow:['🍡','모닥불에 마시멜로 구워 먹기','마시멜
  coin:['🪙','광장 분수에 동전 던지고 소원 빌기','동전은 가판대 동구리가 1초에 팔아.'],pick3:['🐚','해변에서 바다 물건 3개 줍기','오늘 이미 주운 것도 쳐 줘.'],
  letter:['✉️','친구에게 편지 부치기','우체국 책상에서 쓰고 카운터에서 우표 붙여 부쳐. H 말고 다른 주민한테.'],stamp:['📮','우체국에서 우표 사기','카운터 벨 → 우표 사기.'],parcel:['📦','친구에게 소포 보내기','우체국 책상에서 소포를 싸서 카운터에서 부쳐.'],
  puzzle:['✏️','오늘 낱말퍼즐 풀어서 동구리에게 가져가기','가판대에서 3초. 다 풀면 10초 돌려받아.'],bul:['🔥','모닥불 앞에서 불멍하기','모닥불 가까이 앉아 🔥 → 불멍.'],
- cafecup:['☕','모카곰 카페에서 내 찻잔 받기','카운터 벨 → 질문 두 개. 이미 받았으면 벨만 눌러도 돼.'],cafedrink:['🫖','카페에서 한 잔 다 마시기','주문하고 앉으면 가져다줘. 한 모금 세 번.'],cupwall:['🍵','카페 찻잔 벽 구경하기','카페 뒤쪽 찻잔 선반을 눌러.'],
+ cafecup:['☕','모카곰 카페에서 오늘의 잔 받기','앉아서 벨 → 주문 → 먹고 갈래 → 질문에 답하면 잔이 나와.'],cafedrink:['🫖','카페에서 한 잔 다 마시기','주문하고 앉으면 가져다줘. 한 모금 세 번.'],cupwall:['🍵','카페 찻잔장 구경하기','카페 왼쪽 위 찻잔장을 눌러.'],
  visit:['⛺','친구 텐트에 놀러 가기','절벽 위 들판에서 친구 텐트를 눌러.'],paper:['📰','오늘 신문 사기','가판대 돈 접시 → 신문.'],npold:['🗞️','지난 신문 한 부 읽기','가판대 → 지난 신문·퍼즐. 산 것도 다시 펼치면 돼.'],pzold:['📝','지난 낱말퍼즐 하나 사기','가판대 → 지난 신문·퍼즐.'],
  penpal:['💌','펜팔 편지 띄우기','우체국 창가에서 펜팔 우표를 붙여 날려.'],pubdrink:['🍹','비치펍에서 한 잔 다 마시기','바에 앉아 주문하고 한 모금 세 번.'],
  sell:['🔮','만물상에 주운 물건 팔기','달무리 벨 → 팔기.'],outfit:['👗','옷 갈아입기','옷장에서 갈아입어. 만물상 오늘의 옷을 사도 돼.'],newlook:['✨','만물상 신상 구경하기','신상 딱지 붙은 물건을 눌러 봐.'],cafetalk:['🐻','모카곰이랑 수다 떨기','카페 벨 → 모카곰이랑 수다.'],
@@ -3406,7 +3520,7 @@ const Errand={
     else{const own=(Quest.q(true).orn||[]).some(o=>o.k===n.orn)||(Me.d.errOrn||[]).includes(n.orn);body=`<div class="hd">${esc(n.who)}</div>${n.done.map(p=>`<p>${esc(p)}</p>`).join('')}${own?`<p class="dl">(이 오너먼트는 이미 있지? 그럼 대신 10초.)</p>`:`<div class="orn"><img src="orn/${n.orn}.webp" alt=""><b>${esc(ORN_NAME[n.orn]||'')}</b><i>이브의 언덕 트리에 달 수 있어</i></div>`}`;btn=own?'10초 받기':'고마워';}
     el.innerHTML=`<div class="card">${body}<button class="go">${btn}</button></div>`;el.classList.add('on');Snd.syn&&Snd.syn(mode==='note'?'flap':'page',0.5);
     el.querySelector('.go').onclick=()=>{el.classList.remove('on');
-      if(mode==='acc'){s.acc=Date.now();Me.save();toast(`📒 ${n.w}의 심부름을 수첩에 적었어`,2200);Me.log(`${n.w}에게 심부름 다섯 개를 받았다.`,'erracc'+s.d);if(pickedToday()>=3)this.mark('pick3');if(n.id==='bear'&&Cafe.cupI()!=null)this.mark('cafecup');}
+      if(mode==='acc'){s.acc=Date.now();Me.save();toast(`📒 ${n.w}의 심부름을 수첩에 적었어`,2200);Me.log(`${n.w}에게 심부름 다섯 개를 받았다.`,'erracc'+s.d);if(pickedToday()>=3)this.mark('pick3');if(n.id==='bear'&&Cafe.today())this.mark('cafecup');}
       if(mode==='rw'){s.rw=Date.now();const own=(Quest.q(true).orn||[]).some(o=>o.k===n.orn)||(Me.d.errOrn||[]).includes(n.orn);if(own){Me.addSec(10);toast('+10초',1600);}else{(Me.d.errOrn=Me.d.errOrn||[]).push(n.orn);toast(`🎀 ${ORN_NAME[n.orn]} 오너먼트를 받았어`,2400);setTimeout(()=>think('이브의 언덕 트리에 달러 가야지.'),1800);}Me.save();Me.log(`${n.w}의 심부름을 다 해 주고 ${own?'10초':ORN_NAME[n.orn]+' 오너먼트'}를 받았다.`,'errrw'+s.d);}
       if(mode==='note'){s.told=1;Me.save();}
       this.marks();if(Note.on)Note.render();if(after)setTimeout(after,250);};},
@@ -3425,7 +3539,7 @@ const Errand={
     const c=n.ks.filter(k=>s.done[k]).length;
     return `<div class="scr qcard"><div class="st">${esc(n.who)} · 심부름 ${c}/5</div>${n.ks.map(k=>{const T=this.T(k),ok=s.done[k];return `<div class="qi${ok?' ok':''}"><span class="cb">${ok?'✓':''}</span><div><b>${T[0]} ${esc(T[1])}</b>${ok?'':`<i>${esc(T[2])}</i>`}</div></div>`;}).join('')}
       ${s.rw?'<div class="hear">🎀 다 해 주고 선물을 받았어.</div>':this.all()?`<div class="hear">🎁 다 했어! ${esc(n.w)}에게 가서 말해 봐.</div>`:`<div class="sub" style="margin-top:8px">하나에 ${ERR_EACH}초 · 다섯 개 다 하면 ${esc(n.w)}의 선물<br>⏳ 오늘 자정이 지나면 사라져</div>`}</div>`;}};
-setInterval(()=>{try{Errand.check();}catch(e){}},6000);setInterval(()=>{try{Cafe.tick();}catch(e){}},400);
+setInterval(()=>{try{Errand.check();}catch(e){}},6000);setInterval(()=>{try{Cafe.tick();}catch(e){}try{Togo.tick();}catch(e){}},400);
 const PUB_PRICE=3,WORRY_PRICE=2,MALLOW_PRICE=2;
 ITEMS.togo={name:'테이크아웃 컵',sec:0,w:0,nosell:true,txt:'모카곰 카페 종이컵. 뚜껑이 꽉 닫혀 있어. 아무 데서나 꺼내 마시면 돼.'};
 ITEMS.mallow={name:'마시멜로',sec:0,w:0,nosell:true,txt:'노을범이 파는 마시멜로. 해변 모닥불 바로 옆에서 구울 수 있어.'};
@@ -3479,7 +3593,7 @@ const Pub={on:false,song:null,yt:null,small:0,reqs:[],off:0,
     else this.reqs.unshift({name:me.name,text:t.slice(0,40)});
     Errand.mark('songreq');Me.log(`비치펍에 신청곡 쪽지를 냈다. "${t.slice(0,40)}"`,'req'+Date.now());this.mode='main';this.say='받았어. 틀어 줄지는… 분위기 봐서.';this.render();},
   // 주문한 잔이 바 위로 스윽 밀려 나옴 (내 자리 앞)
-  serve(m,o){this.clearCup();o=o||{};this.cupO=o;this.cupY=o.y||76;const x=o.x!=null?o.x:(me.sitting&&me.seat?me.seat.x:me.x),d=document.createElement('div');d.className='pubCup'+(o.cls?' '+o.cls:'');d.style.left=x+'%';d.style.top=this.cupY+'%';d.innerHTML=`<img src="${o.img||'pub/dk/d'+m[3]+'.webp'}" alt="" draggable="false">`;
+  serve(m,o){this.clearCup();o=o||{};this.cupO=o;this.cupY=o.y||76;const x=o.x!=null?o.x:(me.sitting&&me.seat?me.seat.x:me.x),d=document.createElement('div');d.className='pubCup'+(o.cls?' '+o.cls:'');d.style.left=x+'%';d.style.top=this.cupY+'%';d.innerHTML=`<img src="${o.img||'pub/dk/d'+m[3]+'.webp'}" alt="" draggable="false">${o.hot?'<i class="stm"></i><i class="stm"></i><i class="stm"></i>':''}`;
     document.getElementById('fxTop').appendChild(d);this.cup=d;this.cupM=m;this.cupX=x;this.sips=0;Snd.syn&&Snd.syn('tap');this.sipBtn();},
   clearCup(){if(this.cup){this.cup.remove();this.cup=null;}this.cupM=null;this.cupO=null;this.pose=null;const b=document.getElementById('sipBtn');if(b)b.style.display='none';},
   sipBtn(){let b=document.getElementById('sipBtn');if(!b){b=document.createElement('button');b.id='sipBtn';tagsEl.appendChild(b);const lp=()=>{if(b.style.display!=='none'&&me){const s=charH(me.y);b.style.left=(me.x/100*SW)+'px';b.style.top=(me.y/100*SH-s*0.98-(me.bub?84:44))+'px';}requestAnimationFrame(lp);};lp();b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('pointerup',e=>{e.stopPropagation();this.sip();});}
@@ -3491,7 +3605,8 @@ const Pub={on:false,song:null,yt:null,small:0,reqs:[],off:0,
       cup.style.left=(bx+(hx-bx)*e)+'%';cup.style.top=(Y+(hy-Y)*e)+'%';cup.style.transform=`translate(-50%,-100%) rotate(${-38*Math.max(0,Math.min(1,(u-0.3)/0.15))*(u<0.7?1:Math.max(0,1-(u-0.7)/0.08))}deg) scale(${1-0.15*e})`;
       if(u<1)requestAnimationFrame(loop);else{cup.style.left=bx+'%';cup.style.top=Y+'%';cup.style.transform='';cup.classList.remove('lift');this.pose=null;this.after(m);}};loop();Snd.syn&&Snd.syn('tap',0.3);},
   after(m){this.sips++;if(this.sips===1)this.react(m);else say(me,rnd(['…','후','음','꿀꺽']));
-    if(this.sips>=3){const W=(this.cupO&&this.cupO.where)||'비치펍';Me.log(`${W}에서 「${m[1]}」을 마셨다. ${m[2]}`,'pub_'+m[1]+ymd());setTimeout(()=>{if(this.cup){this.cup.classList.add('gone');setTimeout(()=>this.clearCup(),500);}think(`${m[1]}, 다 마셨다. ${m[2]}`);},500);}
+    if(this.sips>=2&&this.cup)this.cup.classList.add('cool');
+    if(this.sips>=3){const O=this.cupO||{},W=O.where||'비치펍';Me.log(`${W}에서 「${m[1]}」을 마셨다. ${m[2]}`,'pub_'+m[1]+ymd());setTimeout(()=>{if(this.cup){this.cup.classList.add('gone');setTimeout(()=>this.clearCup(),500);}if(O.bottom)Cafe.bottom(O.bottom,O.bimg);else think(`${m[1]}, 다 마셨다. ${m[2]}`);},500);}
     this.sipBtn();},
   react(m){const r=m[4]||rnd(PUB_RAND);say(me,r[0]+' '+r[1]);this.rx={k:r[2],t0:performance.now()};this.pose='rx';setTimeout(()=>{if(this.pose==='rx')this.pose=null;},1800);
     const t=me.tag.getBoundingClientRect(),cx=t.left+t.width/2,cy=t.top;for(let i=0;i<5;i++){const e=document.createElement('i');e.className='rxEmo';e.textContent=r[0];e.style.left=cx+(Math.random()-.5)*50+'px';e.style.top=cy+'px';document.body.appendChild(e);
@@ -3629,7 +3744,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1206d';
+const APP_V='v1206e';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
@@ -3653,7 +3768,7 @@ document.getElementById('view').addEventListener('pointerup',e=>{if(!me||switchi
   me.onArrive=null;
   // 시계탑 아래 분수 물가만 (시계탑 몸통은 기존처럼 시계 메시지)
   if(placeKey==='plaza'&&nx>27.5&&nx<42.5&&ny>51.5&&ny<61.5&&!(nx>32.2&&nx<37.8&&ny<56)){goTo(me,35,64);Net.move(35,64,-1);me.onArrive=()=>Wish.tap();return;}
-  if(P.acts){const a=P.acts.find(a=>nx>a.r[0]&&nx<a.r[2]&&ny>a.r[1]&&ny<a.r[3]);if(a){goTo(me,a.to[0],a.to[1]);Net.move(a.to[0],a.to[1],-1);const go=f=>{me.onArrive=()=>{ringBell(a);setTimeout(()=>{if(!Errand.meet(a.act,f))f();},550);};};if(a.act==='shop')go(()=>Shop.open());else if(a.act==='owl')me.onArrive=()=>Owl.say(a.say);else if(a.act==='post')go(()=>Post.open(a.say));else if(a.act==='lib')go(()=>Libr.open());else if(a.act==='relay')me.onArrive=()=>Relay.open();else if(a.act==='cafe')go(()=>Cafe.open());else if(a.act==='cupwall')me.onArrive=()=>Cafe.wall();else if(a.act==='dessert')me.onArrive=()=>think(rnd(['딸기 쇼트케이크가 반짝반짝.\n디저트는 곧 메뉴에 올린대.','푸딩 위 체리가 나를 보고 있다.','케이크 진열장 유리에 코가 닿을 뻔했다.']));return;}}
+  if(P.acts){const a=P.acts.find(a=>nx>a.r[0]&&nx<a.r[2]&&ny>a.r[1]&&ny<a.r[3]);if(a){goTo(me,a.to[0],a.to[1]);Net.move(a.to[0],a.to[1],-1);const go=f=>{me.onArrive=()=>{ringBell(a);setTimeout(()=>{if(!Errand.meet(a.act,f))f();},550);};};if(a.act==='shop')go(()=>Shop.open());else if(a.act==='owl')me.onArrive=()=>Owl.say(a.say);else if(a.act==='post')go(()=>Post.open(a.say));else if(a.act==='lib')go(()=>Libr.open());else if(a.act==='relay')me.onArrive=()=>Relay.open();else if(a.act==='cafe')go(()=>Cafe.open());else if(a.act==='cupwall')me.onArrive=()=>Cafe.wall();else if(a.act==='dessert')me.onArrive=()=>Cafe.show();return;}}
   if(P.bld){let hit=null;for(const b of [...P.bld].sort((a,b)=>b.by-a.by)){const hw=b.w/2,top=b.by-(b._h||b.w*AR);if(nx>b.cx-hw&&nx<b.cx+hw&&ny>top&&ny<b.by&&bldAlpha(b,b.flip?1-(nx-(b.cx-hw))/b.w:(nx-(b.cx-hw))/b.w,(ny-top)/(b.by-top))){hit=b;break;}}
     // 들판 텐트는 그림 판정이 빗나가도 근처만 누르면 잡히게
     if(!hit&&placeKey==='camp'){let bd=1e9;for(const b of P.bld){if(b.tent==null)continue;const top=b.by-(b._h||b.w*AR),cx=b.cx,cy=(top+b.by)/2,d=Math.hypot((nx-cx)*AR,ny-cy);if(d<Math.max(4,b.w*AR*0.6)&&d<bd){bd=d;hit=b;}}}
