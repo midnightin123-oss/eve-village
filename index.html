@@ -783,7 +783,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1206f</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1206g</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -1548,9 +1548,9 @@ const Shop={tray:{},line:'',mode:'sell',
 const PRICE={n:10,p:30,c:20};
 const postD=()=>{const P=Me.d.post||(Me.d.post={});P.st=P.st||{n:0,p:0};P.dr=P.dr||[];P.sent=P.sent||[];if(P.pen==null)P.pen='';return P;};
 const Res={list:[],at:0,
-  reg(){if(!Net.online||!me)return;const D=Net.fn;D.update(D.ref(Net.db,'residents/'+Net.uid),{name:me.name,day:(Quest.cur&&Quest.cur())||0,open:(Quest.open_&&Quest.open_().length)||0,v:APP_V,h:me.name===H_NAME?1:null,cup:(Me.d&&Me.d.cafe&&Me.d.cafe.d===ymd())?Me.d.cafe.k:null,cupd:(Me.d&&Me.d.cafe)?Me.d.cafe.d:null,ts:D.serverTimestamp()}).catch(e=>console.warn('주민 등록 실패',e&&e.code));},
+  reg(){if(!Net.online||!me)return;const D=Net.fn;D.update(D.ref(Net.db,'residents/'+Net.uid),{name:me.name,day:(Quest.cur&&Quest.cur())||0,open:(Quest.open_&&Quest.open_().length)||0,v:APP_V,h:me.name===H_NAME?1:null,cup:(Me.d&&Me.d.cafe&&Me.d.cafe.d===ymd())?Me.d.cafe.k:null,cupd:(Me.d&&Me.d.cafe)?Me.d.cafe.d:null,ornL:(()=>{try{return ornLeft();}catch(e){return null;}})(),ts:D.serverTimestamp()}).catch(e=>console.warn('주민 등록 실패',e&&e.code));},
   async load(force){if(Net.online&&(force||Date.now()-this.at>60000)){try{const D=Net.fn;const v=(await D.get(D.ref(Net.db,'residents'))).val()||{};
-      this.list=Object.entries(v).filter(([u,r])=>u!==Net.uid&&r&&r.name).map(([u,r])=>({uid:u,name:String(r.name),h:r.h?1:0,ts:r.ts||0,day:r.day||0,open:r.open||0,v:r.v||'',err:r.err||null,cd:r.cd||null,cup:r.cup!=null?r.cup:null,cupd:r.cupd||null,ds:r.ds||null})).sort((a,b)=>a.name.localeCompare(b.name,'ko'));this.at=Date.now();}catch(e){console.warn('주민 목록 읽기 실패',e&&e.code);}}
+      this.list=Object.entries(v).filter(([u,r])=>u!==Net.uid&&r&&r.name).map(([u,r])=>({uid:u,name:String(r.name),h:r.h?1:0,ts:r.ts||0,day:r.day||0,open:r.open||0,v:r.v||'',err:r.err||null,cd:r.cd||null,cup:r.cup!=null?r.cup:null,cupd:r.cupd||null,ds:r.ds||null,ornL:r.ornL!=null?r.ornL:null})).sort((a,b)=>a.name.localeCompare(b.name,'ko'));this.at=Date.now();}catch(e){console.warn('주민 목록 읽기 실패',e&&e.code);}}
     if(!this.list.length&&(Me.test||!Net.online))return [{uid:'H:demoH',name:'H',h:1},{uid:'demoHD',name:H_NAME},{uid:'demo1',name:'연습 이웃'},{uid:'demo2',name:'연습 이웃2'}].filter(r=>!me||r.name!==me.name);
     // H와 현디는 다른 사람(으로 보임). H에게 쓴 편지는 현디 계정으로 가되 'H에게'로 표시
     const iH=me&&me.name===H_NAME,hu=iH?(Me.d.asRes?Net.uid:null):(this.list.find(r=>r.name===H_NAME)||{}).uid;
@@ -2030,7 +2030,8 @@ const Stock={
   // 모든 주민의 날짜별 구매 기록 모으기 (어제까지만 계산에 써서 모두 같은 결과)
   async load(force){if(!Net.online||Me.test){this._ld=1;return;}if(this._ld&&!force&&Date.now()-this._at<600000)return;this._at=Date.now();
     try{const D=Net.fn,s=await D.get(D.ref(Net.db,'residents'));const B={};Object.values(s.val()||{}).forEach(r=>{const b=r&&r.buy;if(!b)return;for(const d in b)for(const k in b[d]){const kk=k.replace('__',':');((B[d]||(B[d]={}))[kk])=(B[d][kk]||0)+(+b[d][k]||0);}});this.buys=B;this._ld=1;this._c=null;}catch(e){this._ld=1;reportErr(e,'stock.load');}},
-  log(k){try{const t=Quest.today(),B=this.buys;((B[t]||(B[t]={}))[k])=(B[t][k]||0)+1;this._c=null;if(!Net.online||Me.test)return;const D=Net.fn,key=k.replace(':','__');D.runTransaction(D.ref(Net.db,'residents/'+Net.uid+'/buy/'+t+'/'+key),v=>(v||0)+1).catch(()=>{});}catch(e){}},
+  // 밤 9시 마감: 9시 넘어 팔린 건 다음 날 몫으로 (그래야 9시에 내일 진열 확정)
+  log(k){try{const t=new Date(Date.now()+9*3600000).getUTCHours()>=21?this.addD(Quest.today(),1):Quest.today(),B=this.buys;((B[t]||(B[t]={}))[k])=(B[t][k]||0)+1;this._c=null;if(!Net.online||Me.test)return;const D=Net.fn,key=k.replace(':','__');D.runTransaction(D.ref(Net.db,'residents/'+Net.uid+'/buy/'+t+'/'+key),v=>(v||0)+1).catch(()=>{});}catch(e){}},
   sold(k,before){let n=0;for(const d in this.buys)if(d<before)n+=this.buys[d][k]||0;return n;},
   cmpLast(L,a,b){const x=L[a]||'',y=L[b]||'';return x<y?-1:x>y?1:0;},
   // 첫날부터 오늘까지 차례로 계산 (같은 기록이면 누구나 같은 진열)
@@ -2515,6 +2516,10 @@ function placeOpen(k){const n=UNLOCK[k];if(!n||!Me.ready||!me)return true;if(Me.
 // 현디 계정이 관리자처럼 다 열린 상태인지 (일반 주민처럼 해보기 중이면 false)
 function isHR(){return !!me&&me.name===H_NAME&&!Me.test&&!(Me.d&&Me.d.asRes);}
 function lockSay(k){const L=LOCK_L[k];if(!L)return;Snd.syn&&Snd.syn('tap');Case.talk(L[0],[L[1]]);}
+// 심부름 보상: 그 NPC 오너먼트가 없으면 그거, 있으면 아직 없는 다른 것. 다 있으면 null(→10초, 관리자 목록에 표시)
+function ornOwned(){const S=new Set((Me.d&&Me.d.errOrn)||[]);try{(Quest.q(true).orn||[]).forEach(o=>S.add(o.k));}catch(e){}return S;}
+function ornPick(n){const own=ornOwned(),P=[n.orn].concat(ERR_NPC.map(x=>x.orn),Object.keys(ORN_NAME)).filter(k=>k!=='tag');return P.find(k=>!own.has(k))||null;}
+function ornLeft(){const own=ornOwned();return Object.keys(ORN_NAME).filter(k=>k!=='tag'&&!own.has(k)).length;}
 const ORN_DAY={1:'tag',2:'bell',3:'book',4:'letter',5:'clock',6:'ribbon'};
 const ORN_NAME={tag:'내 이름 이름표',ball_r:'빨간 유리공',ball_g:'금빛 유리공',star:'별',pine:'솔방울',bell:'금빛 종',snow:'눈송이',ginger:'진저브레드',cane:'사탕지팡이',shell:'분홍 조개',letter:'편지봉투',book:'작은 책',tent:'작은 텐트',clock:'멈춘 시계',ribbon:'빨간 리본'};
 const Quest={
@@ -2653,7 +2658,7 @@ const Admin={
       bar.querySelectorAll('[data-st]').forEach(x=>x.onclick=()=>{this.stab=+x.dataset.st;bar.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));admBody.querySelectorAll('.stb').forEach(s=>s.style.display=+s.dataset.si===this.stab?'':'none');x.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});const on0=bar.querySelector('.on');if(on0)bar.scrollLeft=on0.offsetLeft-bar.offsetWidth/2+on0.offsetWidth/2;}
     {const el=admBody.querySelector('#stockList');if(el){Stock.load(true).then(()=>{const c=Stock.sim(),t=Quest.today(),nm=k=>{const kk=k.split(':')[0];return kk==='win'?Bench.nm(k):FURN[kk]?FURN[kk].n:DECO[k]?DECO[k][0]:k;},rt=(k,sh)=>`${Stock.sold(k,'9999')}개/${sh[k]||0}일`;
       el.innerHTML=`<b>오늘 가구</b> ${c.disp.map(k=>esc(nm(k))+(c.newF.includes(k)?'🆕':'')).join(', ')}<br><b>오늘 소품</b> ${[c.r3,c.r4].filter(Boolean).map(k=>esc(nm(k))+(c.newD===k?'🆕':'')).join(', ')}<br><small>12/1부터 새 가구 들어오는 날 판매율 낮은 가구가 빠져</small><br><b>판매(팔린 수/진열된 날)</b><br>${c.pool.map(k=>esc(nm(k))+' '+rt(k,c.shown)).join(' · ')}<br>${c.dpool.map(k=>esc(nm(k))+' '+rt(k,c.ds)).join(' · ')}${c.out.length||c.dout.length?`<br><b>창고로 간 것</b> ${c.out.concat(c.dout).map(o=>esc(nm(o.k))+'('+o.d.slice(5)+')').join(', ')}`:''}<br><small>예정: 가구 ${NEW_FURN.filter(x=>x.on>t).length}개 · 소품 ${NEW_DECO.filter(x=>x.on>t).length}개</small>`;});}}
-    {const el=admBody.querySelector('#resList');if(el){Res.at=0;Res.load().then(()=>{const L=Res.list.filter(r=>r.name!==H_NAME).sort((a,b)=>(b.day||0)-(a.day||0));el.innerHTML=`<b>${L.length}명</b> (현디 빼고)<br>`+(L.map(r=>`${esc(r.name)} · ${r.day?r.day+'일차':'도착 전'}${r.open>1?` <small>(못 한 날 ${r.open-1}개 쌓임)</small>`:''}${r.v?` <small style="opacity:.6">${esc(r.v)}</small>`:''}${r.cd?` <small>⛺${r.cd.ok?r.cd.n+'개 보임':'못 불러옴'}${r.cd.mine!=null?'·내텐트 '+r.cd.mine:''}</small>`:''}${r.err?`<br><small style="color:#c55">⚠ ${esc(r.err.w)}: ${esc(r.err.m)} (${esc(r.err.v||'')})</small>`:''}`).join('<br>')||'아직 없어');}).catch(()=>{el.textContent='불러오기 실패 · 온라인일 때만 돼';});}}
+    {const el=admBody.querySelector('#resList');if(el){Res.at=0;Res.load().then(()=>{const L=Res.list.filter(r=>r.name!==H_NAME).sort((a,b)=>(b.day||0)-(a.day||0));el.innerHTML=`<b>${L.length}명</b> (현디 빼고)<br>`+(L.map(r=>`${esc(r.name)} · ${r.day?r.day+'일차':'도착 전'}${r.open>1?` <small>(못 한 날 ${r.open-1}개 쌓임)</small>`:''}${r.v?` <small style="opacity:.6">${esc(r.v)}</small>`:''}${r.ornL!=null?` <small${r.ornL<=1?' style="color:#c55"':''}>🎀남은 오너먼트 ${r.ornL}</small>`:''}${r.cd?` <small>⛺${r.cd.ok?r.cd.n+'개 보임':'못 불러옴'}${r.cd.mine!=null?'·내텐트 '+r.cd.mine:''}</small>`:''}${r.err?`<br><small style="color:#c55">⚠ ${esc(r.err.w)}: ${esc(r.err.m)} (${esc(r.err.v||'')})</small>`:''}`).join('<br>')||'아직 없어');}).catch(()=>{el.textContent='불러오기 실패 · 온라인일 때만 돼';});}}
     admBody.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>this.click(x.dataset.k));
     admBody.querySelectorAll('[data-hm]').forEach(x=>x.onclick=()=>{const m=hm[+x.dataset.hm];if(!m)return;const RP=Me.d.hRep||(Me.d.hRep={}),done=RP[m.id];admEl.classList.remove('on');
       Case.open(`<div class="hlet"><div class="lt">${esc(m.fromName||'이웃')} → H</div><p style="white-space:pre-wrap">${esc(m.text||'')}</p>
@@ -3517,11 +3522,11 @@ const Errand={
   show(n,mode,after){const el=this.el(),s=this.st();let body='',btn='';
     if(mode==='note'){body=`<div class="nt">🐦 편지새가 쪽지를 떨구고 갔어</div><p class="ltr">오늘은 <b>${esc(n.w)}</b>${josa(n.w,'이','가').slice(-1)} 심부름 시킬 거래.<br>${esc(n.where)}에 가서 말 걸어 봐. ❗가 떠 있을 거야.<br><small>심부름은 오늘 안에 못 하면 사라진대.</small></p>`;btn='알겠어';}
     else if(mode==='acc'){body=`<div class="hd">${esc(n.who)}</div>${n.hi.map(p=>`<p>${esc(p)}</p>`).join('')}${this.list(n)}<p class="dl">⏳ 오늘 안에 못 하면 없던 걸로 할게. 다섯 개 다 하면 선물 있어.</p>`;btn='📒 수첩에 적기';}
-    else{const own=(Quest.q(true).orn||[]).some(o=>o.k===n.orn)||(Me.d.errOrn||[]).includes(n.orn);body=`<div class="hd">${esc(n.who)}</div>${n.done.map(p=>`<p>${esc(p)}</p>`).join('')}${own?`<p class="dl">(이 오너먼트는 이미 있지? 그럼 대신 10초.)</p>`:`<div class="orn"><img src="orn/${n.orn}.webp" alt=""><b>${esc(ORN_NAME[n.orn]||'')}</b><i>이브의 언덕 트리에 달 수 있어</i></div>`}`;btn=own?'10초 받기':'고마워';}
+    else{const ok=s.orn||(s.orn=ornPick(n)),own=!ok;body=`<div class="hd">${esc(n.who)}</div>${n.done.map(p=>`<p>${esc(p)}</p>`).join('')}${own?`<p class="dl">(오너먼트를 벌써 다 모았구나. 새 거 들어올 때까지 대신 10초.)</p>`:`<div class="orn"><img src="orn/${ok}.webp" alt=""><b>${esc(ORN_NAME[ok]||'')}</b><i>이브의 언덕 트리에 달 수 있어</i></div>`}`;btn=own?'10초 받기':'고마워';}
     el.innerHTML=`<div class="card">${body}<button class="go">${btn}</button></div>`;el.classList.add('on');Snd.syn&&Snd.syn(mode==='note'?'flap':'page',0.5);
     el.querySelector('.go').onclick=()=>{el.classList.remove('on');
       if(mode==='acc'){s.acc=Date.now();Me.save();toast(`📒 ${n.w}의 심부름을 수첩에 적었어`,2200);Me.log(`${n.w}에게 심부름 다섯 개를 받았다.`,'erracc'+s.d);if(pickedToday()>=3)this.mark('pick3');if(n.id==='bear'&&Cafe.today())this.mark('cafecup');}
-      if(mode==='rw'){s.rw=Date.now();const own=(Quest.q(true).orn||[]).some(o=>o.k===n.orn)||(Me.d.errOrn||[]).includes(n.orn);if(own){Me.addSec(10);toast('+10초',1600);}else{(Me.d.errOrn=Me.d.errOrn||[]).push(n.orn);toast(`🎀 ${ORN_NAME[n.orn]} 오너먼트를 받았어`,2400);setTimeout(()=>think('이브의 언덕 트리에 달러 가야지.'),1800);}Me.save();Me.log(`${n.w}의 심부름을 다 해 주고 ${own?'10초':ORN_NAME[n.orn]+' 오너먼트'}를 받았다.`,'errrw'+s.d);}
+      if(mode==='rw'){s.rw=Date.now();const ok=s.orn!==undefined?s.orn:ornPick(n),own=!ok;if(own){Me.addSec(10);toast('+10초',1600);}else{(Me.d.errOrn=Me.d.errOrn||[]).push(ok);toast(`🎀 ${ORN_NAME[ok]} 오너먼트를 받았어`,2400);setTimeout(()=>think('이브의 언덕 트리에 달러 가야지.'),1800);}Me.save();Me.log(`${n.w}의 심부름을 다 해 주고 ${own?'10초':ORN_NAME[ok]+' 오너먼트'}를 받았다.`,'errrw'+s.d);try{Res.reg();}catch(e){}}
       if(mode==='note'){s.told=1;Me.save();}
       this.marks();if(Note.on)Note.render();if(after)setTimeout(after,250);};},
   // 아침 쪽지 (그날 처음 들어왔을 때)
@@ -3744,7 +3749,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1206f';
+const APP_V='v1206g';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
