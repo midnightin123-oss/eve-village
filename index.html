@@ -783,7 +783,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1206e</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1206f</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -3014,7 +3014,7 @@ const Relay={
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-old]');if(b&&Relay.vols){const v=Relay.vols.find(o=>o.v===+b.dataset.old);if(v)Relay.show(v,true);}});
 // ---- 이브 빌리지 타임스: 가판대에서 5초에 사는 신문 (내용은 날마다 코드로 채움) ----
 // 특정 날짜 호외 대신 '그날의 신문'. NEWS_DAYS['2026-11-26']={head,sub,body:[..],side:[..]} 처럼 넣으면 그날 그 기사가 1면에 실림.
-const NEWS_DAYS={};
+const NEWS_DAYS={'2026-12-07':{head:'모카곰 카페 드디어 개점… "곧"이 끝났다',sub:'잔은 곰이 골라 줘… 질문 네 개에 답하면 그날 기분에 맞는 잔 한 개',body:['광장 모카곰 카페가 오늘 문을 열었다. "곧 오픈" 안내문이 붙은 지 꽤 지났지만, 사장 모카곰 씨는 "곰한테 곧은 원래 길다"며 사과하지 않았다.','이 카페에는 내 잔이 따로 없다. 자리에 앉아 벨을 누르면 모카곰 씨가 기분과 생김새에 대해 몇 가지를 묻고, 찻잔장에 있는 스무 개 가운데 하나를 꺼내 준다. 같은 날 같은 잔을 받은 두 주민은 "비슷한 하루였던 것"이라고 한다. 잔 바닥에는 한 줄씩 무언가 적혀 있는데, 다 마셔야 보인다. 미리 들여다보는 건 반칙이다.','오늘 구운 디저트는 쇼케이스에서 직접 고른다. 하루에 몇 조각만 굽기 때문에 늦으면 품절 쪽지만 볼 수 있다. 바쁜 주민을 위해 종이컵 테이크아웃도 된다. 다만 컵에 적힌 이름이 맞는지는 보장하지 않는다.','기자가 모카곰 씨의 얼굴을 보려고 카운터 안쪽을 기웃거렸으나 목소리만 들렸다. "곰은 원래 잘 안 보여. 커피 맛으로 알아봐."']}};
 // 가판대 여는 날(4일차)이 제1호. 호수별 1면 — 그 뒤로는 평소 기사 돌려쓰기
 const NEWS_NO={1:{head:'이브 가판대 오늘 문 열어… "어제 신문은 반값"',sub:'주인 동구리 씨 "신문은 읽으라고 파는 것. 깔고 앉지 말 것"',body:['광장 왼쪽 가판대가 오늘 문을 열었다. 주인 동구리 씨는 첫 손님에게 "오늘 신문 5초, 어제 신문 반값"이라고 안내했다. 어제 신문과 오늘 신문이 같은 날도 있다는 질문에는 대답하지 않았다.','가판대 한편에는 잡동사니 교환 상자도 생겼다. 물건 하나와 쪽지 한 장을 넣으면, 남이 넣어 둔 물건을 하나 꺼낼 수 있다. 동구리 씨는 "쓰레기를 넣으면 쓰레기가 나온다"고 경고했다.']},
  2:{head:'만물상에 천 덮인 신상품… 달무리 "아직 안 판다"',sub:'정체 묻는 주민들에 "들추지 마라"만 반복',body:['만물상 오른쪽 진열대 맨 앞에 천으로 덮인 물건 하나가 새로 올라왔다. 크기는 고양이만 하고, 모양은 아무도 모른다.','주인 달무리 씨는 기자의 질문에 "그건 아직 안 파는 거야"라고만 답했다. 몇몇 주민은 천 밑에서 무언가 째깍거리는 소리를 들었다고 주장했지만, 달무리 씨는 "그건 내 무릎 소리"라고 일축했다.']},
@@ -3744,7 +3744,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1206e';
+const APP_V='v1206f';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
