@@ -792,7 +792,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1206i</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1206j</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -3373,9 +3373,9 @@ var Cafe={pending:null,mode:'main',
   today(){const c=Me.d&&Me.d.cafe;return c&&c.d===ymd()?c:null;},
   cupImg(k,gk){return k[0]==='g'?`cafe/cup/${k}${gk?'_'+gk:''}.webp`:`cafe/cup/${k}.webp`;},
   cupOf(k){return CAFE_CUP[k[0]][+k[1]];},
-  enter(){if(!document.getElementById('cafTip')){const b=document.createElement('div');b.id='cafTip';b.textContent='🔔 앉아서 벨을 누르면 모카곰이 와';document.body.appendChild(b);setTimeout(()=>b.classList.add('off'),4500);}Hand.sync();},
+  enter(){if(!document.getElementById('cafTip')){const b=document.createElement('div');b.id='cafTip';b.textContent='🔔 앉아서 벨을 누르면 모카곰이 와';document.body.appendChild(b);setTimeout(()=>b.classList.add('off'),4500);}this._in=1;Hand.sync();},
   leave(){this.pending=null;this.dsOff();{const o=document.getElementById('cafOrd');if(o)o.remove();}const e=document.getElementById('cafp');if(e)e.classList.remove('on');const t=document.getElementById('cafTip');if(t)t.remove();
-    if(Me.d&&Me.d.ds&&Me.d.ds.d===ymd())setTimeout(()=>think('접시는 카페에 두고 나왔다. 모카곰이 랩 씌워 둔대.'),900);Hand.sync();},
+    const D=Me.d&&Me.d.ds;if(this._in&&D&&D.d===ymd()&&D.b<2&&!D.wr){D.wr=1;Me.save();setTimeout(()=>think('접시는 카페에 두고 나왔다. 모카곰이 랩 씌워 둔대.'),900);}this._in=0;Hand.sync();},
   el(){let el=document.getElementById('cafp');if(!el){el=document.createElement('div');el.id='cafp';document.body.appendChild(el);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('pointerup',e=>{e.stopPropagation();if(e.target===el&&!/^q|^cup$/.test(this.mode))el.classList.remove('on');});}return el;},
   open(){Snd.syn&&Snd.syn('tap');this.el();
     if(me.sitting){this.mode='main';this.say=Pub.cupM?rnd(['천천히 마셔. 식어도 맛있게 만들었어.','더 필요한 거 있어?']):rnd(['왔어? 오늘은 뭐 할래.','벨 소리 들었어. 곰 귀는 밝아.','어서 와. 앉은 자리 괜찮지?']);}
@@ -3421,8 +3421,8 @@ var Cafe={pending:null,mode:'main',
   tick(){const on=placeKey==='cafe'&&me&&me.sitting&&!this.pending&&!document.querySelector('#cafp.on')&&Cafe.on();let b=document.getElementById('cafOrd');
     if(!on){if(b)b.remove();}else if(!b){b=document.createElement('button');b.id='cafOrd';b.textContent='🔔 모카곰 부르기';const stop=e=>e.stopPropagation();b.addEventListener('pointerdown',stop);b.addEventListener('pointerup',e=>{e.stopPropagation();Snd.syn&&Snd.syn('bell',0.5);this.open();});document.body.appendChild(b);}
     // 접시: 앉으면 자리에 내려놓음, 일어나면 다시 손에
-    const D=Me.d&&Me.d.ds;if(D&&D.d!==ymd()){delete Me.d.ds;Me.save();Hand.sync();}
-    if(placeKey==='cafe'&&D&&D.d===ymd()&&me.sitting&&me.seat){if(!this.plate)this.dsPut();}else if(this.plate)this.dsOff(true);},
+    const D=Me.d&&Me.d.ds;if(D&&(D.d!==ymd()||D.b>=2)){delete Me.d.ds;Me.save();Hand.sync();}
+    if(placeKey==='cafe'&&D&&D.d===ymd()&&D.b<2&&Cafe.on()&&me.sitting&&me.seat){if(!this.plate)this.dsPut();}else if(this.plate)this.dsOff(true);},
   bring(){const m=this.pending;if(!m||placeKey!=='cafe'||!me.sitting||!me.seat)return;this.pending=null;try{csd.classList.remove('on');}catch(e){}const s=me.seat,c=s.cup||[s.x,s.y-5],k=this.cupK,cp=this.cupOf(k);
     Pub.serve(m,{x:c[0],y:c[1],hold:1,img:this.cupImg(k,m[5]),e:m[0],where:'모카곰 카페',cls:'cafCup',hot:m[3]!=='g'&&m[1]!=='얼죽아 아메리카노',bottom:cp[2],bimg:this.cupImg(k,m[5])});Snd.syn&&Snd.syn('clink',0.25);
     toast(`「${esc(cp[0])}」에 ${esc(m[1])}`,2400);const ds=Me.d.ds;if(ds&&ds.d===ymd()){const pr=CAFE_PAIR[m[1]+'|'+ds.k];if(pr)setTimeout(()=>Case.talk('🐻 모카곰',[pr]),2600);}},
@@ -3456,7 +3456,7 @@ var Cafe={pending:null,mode:'main',
     setTimeout(()=>{this.biting=0;D.b++;Me.save();if(this.plate)this.plate.querySelector('img').src=`cafe/ds/${D.k}${Math.min(2,D.b)}.webp`;
       if(D.b===1)say(me,rnd(['음…!','맛있다','🥹']));
       else{if(typeof last==='string'){say(me,`${last}, 아 해 봐`);if(ONL())Net.chat(`🍴 ${last}, 마지막 한 입 줄게!`.slice(0,60));Me.log(`${d[1]} 마지막 한 입을 ${last}한테 줬다.`,'dsg'+ymd());}else{say(me,rnd(['다 먹었다','접시까지 핥을 뻔','행복해']));Me.log(`${d[1]}를 다 먹었다.`,'dse'+ymd()+D.k);}
-        Errand.mark('cafeds');setTimeout(()=>{if(this.plate){this.plate.classList.add('gone');setTimeout(()=>{delete Me.d.ds;Me.save();this.dsOff();Hand.sync();},500);}},2500);}
+        Errand.mark('cafeds');delete Me.d.ds;Me.save();const pl=this.plate;setTimeout(()=>{if(pl&&pl===this.plate){pl.classList.add('gone');setTimeout(()=>{if(pl===this.plate)this.dsOff();Hand.sync();},500);}},2500);}
       this.biteBtn();},700);},
   // 찻잔장: 오늘 나간 잔은 빈 칸, 누가 들고 갔는지
   async wall(){Snd.syn&&Snd.syn('tap');const el=this.el();this.mode='wall';el.innerHTML=`<div class="card"><div class="hd">🫖 찻잔장</div><p class="say">잔들 세는 중…</p></div>`;el.classList.add('on');
@@ -3469,7 +3469,7 @@ var Cafe={pending:null,mode:'main',
     Errand.mark('cupwall');if(!this._wl){this._wl=1;Me.log('카페 찻잔장에서 오늘 나간 잔들을 세어 봤다.','cafwall'+ymd());}}};
 // ── 테이크아웃: 손에 들고 어디든. 네 모금이면 끝, 자정 지나면 사라짐 ──
 var Togo={
-  get(){const t=Me.d&&Me.d.tg;return t&&t.d===ymd()?t:null;},
+  get(){const t=Me.d&&Me.d.tg;return t&&t.d===ymd()&&Cafe.on()?t:null;},
   give(m){Me.d.tg={d:ymd(),e:m[0],n:m[1],s:4,nm:cafeTypo(me.name),r:m[4]};Me.save();Errand.mark('cafetogo');Me.log(`모카곰 카페에서 「${m[1]}」를 들고 나왔다.`,'togo'+Date.now());Hand.sync();toast(`🥤 ${esc(m[1])}, 손에 들었어`,2000);},
   tick(){const t=Me.d&&Me.d.tg;if(t&&t.d!==ymd()){delete Me.d.tg;Me.save();Hand.sync();setTimeout(()=>think('테이크아웃 컵, 어제 거였다. 버렸어.'),600);}
     let b=document.getElementById('tgBtn');const show=!!this.get()&&me&&!Pub.cupM&&!(me.fo)&&!document.querySelector('#cafp.on');
@@ -3483,7 +3483,7 @@ var Togo={
       if(g.s<=0){delete Me.d.tg;Me.save();Hand.sync();setTimeout(()=>think(rnd([`${g.n}, 다 마셨다. 컵은 잘 버렸어.`,`${g.n} 끝. 컵에 적힌 「${g.nm}」, 좀 틀렸는데 정들었다.`])),500);Me.log(`${PLACES[placeKey].label}에서 테이크아웃 「${g.n}」를 다 마셨다.`,'togod'+Date.now());}else Me.save();this.tick();},1300);}};
 // ── 손에 든 것 (테이크아웃 컵, 디저트 접시). 친구들 화면에도 보임 ──
 var Hand={els:new Map(),lift:0,
-  mine(){const t=Togo.get(),d=Me.d&&Me.d.ds&&Me.d.ds.d===ymd()&&placeKey==='cafe'&&!Cafe.plate?Me.d.ds.k:null;return t||d?{tg:t?t.nm:null,ds:d}:null;},
+  mine(){const t=Togo.get(),d=Me.d&&Me.d.ds&&Me.d.ds.d===ymd()&&Me.d.ds.b<2&&Cafe.on()&&placeKey==='cafe'&&!Cafe.plate?Me.d.ds.k:null;return t||d?{tg:t?t.nm:null,ds:d}:null;},
   sync(){if(!me)return;const h=this.mine(),s=JSON.stringify(h);if(s!==this._s){this._s=s;me.hd=h;try{Net.write({tx:+me.x.toFixed(2),ty:+me.y.toFixed(2),seat:me.seat?P.seats.indexOf(me.seat):-1});}catch(e){}}},
   item(c,key,html){const id=c.name+'|'+key;let e=this.els.get(id);if(!e||!e.isConnected){e=document.createElement('div');e.className='hdIt '+key;e.innerHTML=html;document.getElementById('fxTop').appendChild(e);this.els.set(id,e);}e._seen=1;return e;},
   frame(){if(!me||!SW)return;const L=[me].concat(typeof Net!=='undefined'&&Net.peers?[...Net.peers.values()]:[]),v=new THREE.Vector3();this.els.forEach(e=>e._seen=0);
@@ -3776,7 +3776,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1206i';
+const APP_V='v1206j';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
