@@ -809,7 +809,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1206r</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1207a</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -3218,6 +3218,32 @@ const PUZZLES=[
  {key:'도토리',kc:'책다람이 책갈피로 쓰면 안 되는 것',rows:[['도서관',0,'책다람이 일하는 곳'],['토요일',0,'일요일 하루 전'],['너구리',2,'가판대 주인 동구리는 어떤 동물?']]},
  {key:'시계탑',kc:'광장 한가운데, 다섯 시 반에 멈춘 것',rows:[['시집',0,'바람이 쓴 책은 이 종류'],['계단',0,'도서관 2층으로 올라가는 것'],['탑승',0,'배에 올라타는 것. 배 ○○']]},
  {key:'노을범',kc:'비치펍 주인 물범의 이름',rows:[['노래',0,'비치펍 스피커에서 흘러나오는 것'],['가을',1,'여름 다음 계절'],['범인',0,'시계탑 태엽을 가져간 사람을 부르는 말']]}];
+const PUZZLES2=[{key:'찻잔장',kc:'모카곰 카페 왼쪽 위, 잔 스무 개가 사는 곳',rows:[['찻집',0,'차를 파는 가게'],['술잔',1,'노을범이 칵테일을 따르는 그릇, 술○'],['장갑',0,'손이 시릴 때 끼는 것']]},
+ {key:'눈사람',kc:'안 녹는 건 만물상에서 판다',rows:[['눈썹',0,'눈 위에 가지런히 난 털'],['사진',0,'찍으면 남는 것'],['바람',1,'절벽 위 들판지기의 이름']]},
+ {key:'루돌프',kc:'코가 빨간 순록',rows:[['루비',0,'빨간 보석'],['돌멩이',0,'해변에 굴러다니는 작은 돌'],['프라이팬',0,'달걀 굽는 둥근 판']]},
+ {key:'목도리',kc:'목에 둘둘 감는 겨울 옷',rows:[['목요일',0,'수요일 다음 날'],['도토리',0,'다람쥐 간식'],['리본',0,'선물 상자에 묶는 것']]},
+ {key:'벽난로',kc:'불 앞에 앉아 손을 녹이는 곳',rows:[['벽시계',0,'5시 반에 멈춘 채 걸려 있는 것'],['장난감',1,'꼬마 기차 같은 것'],['로봇',0,'사람처럼 움직이는 기계']]},
+ {key:'오르골',kc:'태엽을 감으면 노래가 나오는 상자',rows:[['오리',0,'꽥꽥 우는 물새'],['오르막',1,'올라가는 길'],['골목',0,'집 사이 좁은 길']]},
+ {key:'편지지',kc:'편지 쓰는 종이',rows:[['편의점',0,'밤에도 여는 작은 가게'],['지도',0,'길이 그려진 종이'],['지붕',0,'집 맨 위를 덮는 것']]},
+ {key:'우체국',kc:'솔부엉이 일하는 곳',rows:[['우산',0,'비 올 때 쓰는 것'],['체리',0,'푸딩 위에 올라간 빨간 열매'],['국수',0,'길쭉한 면 요리']]},
+ {key:'마들렌',kc:'조개 모양 구움 과자',rows:[['마차',0,'말이 끄는 수레'],['들판',0,'바람이 지키는 곳'],['렌즈',0,'안경에 끼우는 알']]},
+ {key:'눈송이',kc:'하늘에서 하나씩 내려오는 것',rows:[['눈물',0,'울 때 흐르는 것'],['송편',0,'추석에 빚는 떡'],['이불',0,'덮고 자는 것']]},
+ {key:'갈매기',kc:'바다 위를 끼룩끼룩 나는 새',rows:[['갈비',0,'구워 먹는 뼈 붙은 고기'],['매일',0,'날마다'],['기차',0,'칙칙폭폭']]},
+ {key:'조약돌',kc:'파도에 깎여 동글동글해진 돌',rows:[['조개',0,'해변에서 줍는 것'],['약속',0,'꼭 지키자고 하는 것'],['돌다리',0,'두드려 보고 건너라는 것']]},
+ {key:'책갈피',kc:'읽던 쪽에 끼워 두는 것',rows:[['책상',0,'앉아서 공부하는 가구'],['갈대',0,'물가에서 바람에 흔들리는 풀'],['피아노',0,'건반 악기']]},
+ {key:'초승달',kc:'손톱처럼 가느다란 달',rows:[['초대장',0,'H가 보낸 것'],['승차',0,'버스나 기차에 타는 것'],['달무리',0,'만물상 주인의 이름']]},
+ {key:'테이블',kc:'카페 부스 앞에 놓인 것',rows:[['테니스',0,'라켓으로 공을 넘기는 운동'],['이름표',0,'트리에 처음 다는 오너먼트'],['블루베리',0,'파랗고 작은 열매']]},
+ {key:'털모자',kc:'머리를 따뜻하게 덮는 것',rows:[['털실',0,'뜨개질하는 실'],['모래',0,'해변 바닥'],['자전거',0,'두 바퀴로 굴러가는 것']]},
+ {key:'별자리',kc:'별을 이어 그린 그림',rows:[['별빛',0,'별이 내는 빛'],['자석',0,'쇠를 끌어당기는 돌'],['다리',1,'강을 건너는 길']]},
+ {key:'손난로',kc:'주머니 속 작은 난로',rows:[['손뼉',0,'박수 칠 때 마주치는 것'],['장난',1,'놀리려고 하는 짓'],['로마',0,'이탈리아의 수도']]},
+ {key:'겨울잠',kc:'곰이 봄까지 자는 잠',rows:[['겨자',0,'노랗고 매운 소스'],['울타리',0,'집 둘레를 막은 것'],['잠옷',0,'잘 때 입는 옷']]},
+ {key:'붕어빵',kc:'겨울 길거리 생선 모양 빵',rows:[['붕대',0,'다친 곳을 감는 천'],['어부',0,'물고기 잡는 사람'],['빵집',0,'빵 파는 가게']]},
+ {key:'고구마',kc:'군밤 옆에서 같이 구워지는 것',rows:[['고양이',0,'야옹'],['구름',0,'하늘에 떠 있는 것'],['마법',0,'텐트 안이 넓은 비밀']]},
+ {key:'모래성',kc:'해변에 쌓는 성',rows:[['모자',0,'머리에 쓰는 것'],['미래',1,'앞으로 올 날'],['성탄절',0,'12월 25일']]},
+ {key:'소라게',kc:'남의 껍데기를 집으로 쓰는 게',rows:[['소포',0,'우체국에서 부치는 상자'],['라면',0,'꼬불꼬불 면'],['게시판',0,'광장에 선 코르크판']]},
+ {key:'일기장',kc:'하루를 적어 두는 공책',rows:[['일요일',0,'토요일 다음 날'],['기러기',0,'겨울이면 날아오는 새'],['장미',0,'가시 있는 꽃']]},
+ {key:'함박눈',kc:'송이가 크게 펑펑 내리는 눈',rows:[['함께',0,'같이'],['박수',0,'손뼉을 치는 것'],['눈꽃',0,'나뭇가지에 핀 눈']]}];
+const PZ_NEW='2026-12-07';
 // ── 오늘의 할 일 (6일차 다음 날부터, 매일 모두에게 같은 3개, 자정 지나면 사라짐) ──
 const DAILY={
   newlook:{t:'만물상에서 오늘 들어온 신상 구경하기',ic:'🔮'},
@@ -3253,7 +3279,7 @@ const Wish={
 const Puzzle={t:null,
   T(){return this.t||Quest.today();},
   idx(t){return Paper.dated(t)?Paper.dIdx(t):Paper.no(t);},
-  P(t){const i=this.idx(t||this.T());return PUZZLES[((i%PUZZLES.length)+PUZZLES.length)%PUZZLES.length];},
+  P(t){t=t||this.T();if(Paper.dated(t)&&t>=PZ_NEW){const L=PUZZLES2.concat(PUZZLES),i=Paper.dIdx(t)-Paper.dIdx(PZ_NEW);return L[((i%L.length)+L.length)%L.length];}const i=this.idx(t);return PUZZLES[((i%PUZZLES.length)+PUZZLES.length)%PUZZLES.length];},
   all(){const d=Me.d;if(d.pz&&d.pz.d){d.pzs=d.pzs||{};if(!d.pzs[d.pz.d])d.pzs[d.pz.d]={r:d.pz.r||{},c:d.pz.c||0};delete d.pz;}return d.pzs||(d.pzs={});},
   // 인자 없으면 오늘 것
   S(t){const s=this.all()[t||Quest.today()];if(s&&!s.r)s.r={};return s||null;},
@@ -3824,7 +3850,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1206r';
+const APP_V='v1207a';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
