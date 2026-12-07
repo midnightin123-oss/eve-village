@@ -809,7 +809,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1208a</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1208b</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -1105,25 +1105,26 @@ function boneRot(c,n,ax,a){const b=c.bn&&c.bn[n];if(!b||!a)return;c.body.getWorl
 // 모닥불: 걱정 던지기(팔 뒤로 → 휙) · 마시멜로 꼬치 들기
 function poseFire(c,w,t){if(!c.bn)return;const on=w>0.002;if(!on&&!c._fp)return;for(const k in c.bn)c.bn[k].quaternion.copy(c.bn[k].userData.r0);c._fp=on;if(!on){c.body.updateMatrixWorld(true);return;}
   if(placeKey==='cafe'){poseCafe(c,w,t);return;}
-  if(placeKey==='pub'&&Pub.pose){const ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
-    if(Pub.pose==='sip'){const u=(performance.now()-Pub.t0)/2300,k=ss(u/0.25)*(1-ss((u-0.75)/0.25)),tip=ss((u-0.3)/0.15)*(1-ss((u-0.7)/0.08));
+  const S=DK.st(c);if(placeKey==='pub'&&S.pose){const ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+    if(S.pose==='sip'){const u=(performance.now()-S.t0)/2300,k=ss(u/0.25)*(1-ss((u-0.75)/0.25)),tip=ss((u-0.3)/0.15)*(1-ss((u-0.7)/0.08));
       boneRot(c,'RightArm',AXZ,1.55*k*w);boneRot(c,'RightArm',AXX,0.45*k*w);boneRot(c,'RightForeArm',AXZ,1.35*k*w);boneRot(c,'Head',AXZ,0.32*tip*w);boneRot(c,'Spine',AXZ,0.06*tip*w);}
-    else{const R=Pub.rx||{},u=(performance.now()-(R.t0||0))/1000,f=Math.max(0,1-u/1.8)*w;
+    else{const R=S.rx||{},u=(performance.now()-(R.t0||0))/1000,f=Math.max(0,1-u/1.8)*w;
       if(R.k==='shiver')boneRot(c,'Spine',AXX,Math.sin(u*55)*0.08*f);else if(R.k==='nod')boneRot(c,'Head',AXZ,-Math.abs(Math.sin(u*7))*0.3*f);
       else if(R.k==='tilt')boneRot(c,'Head',AXX,0.35*ss(u/0.3)*f);else if(R.k==='lean')boneRot(c,'Spine',AXZ,0.18*ss(u/0.3)*f);else boneRot(c,'Head',AXZ,0.4*ss(u/0.3)*f);}
     return;}
+  if(c!==me)return;
   if(Fire.k==='burn'){const u=(performance.now()-Fire.t0)/1000,ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);const up=ss(u/0.85)*(1-ss((u-0.85)/0.25)),fw=ss((u-0.85)/0.25)*(1-ss((u-1.6)/0.6));
     boneRot(c,'RightArm',AXZ,(2.5*up+1.1*fw)*w);boneRot(c,'RightForeArm',AXZ,(0.6*up)*w);boneRot(c,'Spine',AXZ,(-0.12*up+0.14*fw)*w);boneRot(c,'Head',AXZ,0.1*fw*w);}
   else{const b=Math.sin(t*1.4)*0.05;boneRot(c,'RightArm',AXZ,(1.15+b)*w);boneRot(c,'RightForeArm',AXZ,0.25*w);boneRot(c,'LeftArm',AXZ,0.35*w);boneRot(c,'Head',AXZ,-0.12*w);}}
 const CAFE_MOUTH=[-0.07,-0.06];
 // 카페: 오른손에 잔(한 모금이면 입으로), 왼손에 디저트 접시
-function poseCafe(c,w,t){const ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);let k=0,tip=0;
-  if(Pub.pose==='sip'){const u=(performance.now()-Pub.t0)/2300;k=ss(u/0.25)*(1-ss((u-0.75)/0.25));tip=ss((u-0.3)/0.15)*(1-ss((u-0.7)/0.08));}
-  let bk=0;if(Cafe.biteT){const u=(performance.now()-Cafe.biteT)/900;if(u>=1)Cafe.biteT=0;else bk=Math.sin(u*Math.PI);}
-  if(Pub.cupM||bk){const h=Pub.cupM?1:0;boneRot(c,'RightArm',AXZ,(0.95*h*(1-k)+1.55*k+0.9*bk*(1-h))*w);boneRot(c,'RightArm',AXX,0.45*w*Math.max(h,k,bk));boneRot(c,'RightForeArm',AXZ,(1.1*h*(1-k)+1.35*k+1.3*bk*(1-h))*w);}
-  if(Cafe.plate){boneRot(c,'LeftArm',AXZ,0.85*w);boneRot(c,'LeftArm',AXX,-0.5*w);boneRot(c,'LeftForeArm',AXZ,0.9*w);}
+function poseCafe(c,w,t){const ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);let k=0,tip=0;const S=DK.st(c);
+  if(S.pose==='sip'){const u=(performance.now()-S.t0)/2300;k=ss(u/0.25)*(1-ss((u-0.75)/0.25));tip=ss((u-0.3)/0.15)*(1-ss((u-0.7)/0.08));}
+  let bk=0;if(S.biteT){const u=(performance.now()-S.biteT)/900;if(u<1)bk=Math.sin(u*Math.PI);else if(c===me)Cafe.biteT=0;}
+  if(S.cup||bk){const h=S.cup?1:0;boneRot(c,'RightArm',AXZ,(0.95*h*(1-k)+1.55*k+0.9*bk*(1-h))*w);boneRot(c,'RightArm',AXX,0.45*w*Math.max(h,k,bk));boneRot(c,'RightForeArm',AXZ,(1.1*h*(1-k)+1.35*k+1.3*bk*(1-h))*w);}
+  if(S.plate){boneRot(c,'LeftArm',AXZ,0.85*w);boneRot(c,'LeftArm',AXX,-0.5*w);boneRot(c,'LeftForeArm',AXZ,0.9*w);}
   boneRot(c,'Head',AXZ,(0.32*tip-0.12*bk)*w);boneRot(c,'Spine',AXZ,0.06*tip*w);
-  if(Pub.pose==='rx'){const R=Pub.rx||{},u=(performance.now()-(R.t0||0))/1000,f=Math.max(0,1-u/1.8)*w;
+  if(S.pose==='rx'){const R=S.rx||{},u=(performance.now()-(R.t0||0))/1000,f=Math.max(0,1-u/1.8)*w;
     if(R.k==='shiver')boneRot(c,'Spine',AXX,Math.sin(u*55)*0.08*f);else if(R.k==='nod')boneRot(c,'Head',AXZ,-Math.abs(Math.sin(u*7))*0.3*f);
     else if(R.k==='tilt')boneRot(c,'Head',AXX,0.35*ss(u/0.3)*f);else if(R.k==='lean')boneRot(c,'Spine',AXZ,0.18*ss(u/0.3)*f);else boneRot(c,'Head',AXZ,0.4*ss(u/0.3)*f);}}
 // 책 읽기: 두 팔로 책상 위 책을 잡고 고개 숙임, fl(0~1)일 때 오른손이 책장을 넘김
@@ -1165,7 +1166,7 @@ function place(c,t){{const tl=c.g.children[0];if(tl){const pt=(P&&P.pitch)||PITC
   // 책 읽기: 팔을 앞으로 모으고 고개를 살짝 숙임 · 책장 넘길 때 오른팔이 한 번 휙
   {const rdOn=c.sitting&&c.fo&&c.fo.e>Date.now()&&placeKey==='library'?1:0;c.rdW=(c.rdW||0)+(rdOn-(c.rdW||0))*Math.min(1,dt*4);
    let fl=0;if(c._flip!=null){const u=(performance.now()-c._flip)/900;if(u>=1)c._flip=null;else fl=Math.sin(u*Math.PI);}
-   const fzOn=c===me&&c.sitting&&(Fire.k==='burn'||Fire.k==='mallow'||(placeKey==='pub'&&Pub.pose)||(placeKey==='cafe'&&(Pub.cupM||Cafe.plate)))?1:0;c.fzW=(c.fzW||0)+(fzOn-(c.fzW||0))*Math.min(1,dt*6);
+   const fzOn=(c===me&&c.sitting&&(Fire.k==='burn'||Fire.k==='mallow'||(placeKey==='pub'&&Pub.pose)||(placeKey==='cafe'&&(Pub.cupM||Cafe.plate))))||(c!==me&&c.sitting&&DK.busy(c))?1:0;c.fzW=(c.fzW||0)+(fzOn-(c.fzW||0))*Math.min(1,dt*6);
    if(c.bn&&c.bn.RightArm){c.u.uArm.value=P.hipSeat?pc*0.5*(1-c.rdW):0;c.u.uArmR.value=0;c.u.uHead.value=0;if(c.rdW>0.002||c._bp)poseRead(c,c.rdW,fl,t);else poseFire(c,c.fzW,t);}
    else{c.u.uArm.value=Math.max(c.rdW*0.78,P.hipSeat?pc*0.5:0);c.u.uArmR.value=fl*c.rdW;c.u.uHead.value=c.rdW*(0.75+Math.sin(t*0.7+c.x)*0.08);}}
   let d=c.face-c.turn.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));c.turn.rotation.y+=d*0.2;
@@ -1315,14 +1316,14 @@ const Net={online:false,uid:null,db:null,fn:null,all:new Map(),peers:new Map(),c
       D.onChildRemoved(pres,s=>{this.all.delete(s.key);this.dropPeer(s.key);updateWho();});
       return {ok:true};}catch(e){console.warn('firebase 연결 실패',e);return {ok:false,msg:'서버에 연결하지 못했어'};}},
   write(extra){if(!this.online||!me)return;const D=this.fn;
-    D.set(D.ref(this.db,'presence/'+this.uid),Object.assign({name:me.name,sid:this.sid,look:me.look||{},place:netPlace(),x:+me.x.toFixed(2),y:+me.y.toFixed(2),tx:+me.x.toFixed(2),ty:+me.y.toFixed(2),seat:-1,fo:me.fo||null,hd:me.hd||null,t:D.serverTimestamp()},extra||{}));},
+    D.set(D.ref(this.db,'presence/'+this.uid),Object.assign({name:me.name,sid:this.sid,look:me.look||{},place:netPlace(),x:+me.x.toFixed(2),y:+me.y.toFixed(2),tx:+me.x.toFixed(2),ty:+me.y.toFixed(2),seat:-1,fo:me.fo||null,hd:me.hd||null,dk:me.dk||null,t:D.serverTimestamp()},extra||{}));},
   move(tx,ty,seatIdx){this.write({tx:+tx.toFixed(2),ty:+ty.toFixed(2),seat:seatIdx??-1});this.lastSync=performance.now();},
   tick(){if(!this.online||!me)return;const moving=me.path&&me.path.length;if(moving&&performance.now()-this.lastSync>2500){const d=me.path[me.path.length-1];this.move(d[0],d[1],me.seat?P.seats.indexOf(me.seat):-1);}},
   ghost(d){return !d||!d.t||(Date.now()+(this.off||0)-d.t)>600000;},
   onPeer(uid,d){if(!d)return;this.all.set(uid,d);if(uid===this.uid)return;if(this.ghost(d)){this.dropPeer(uid);updateWho();return;}this.applyPeer(uid,d);updateWho();},
   applyPeer(uid,d){if(d.place!==netPlace()){this.dropPeer(uid);return;}let c=this.peers.get(uid);
     if(!c){c=makeChar(d.name||'이웃',d.x,d.y,false);this.peers.set(uid,c);}
-    c.tag.textContent=d.name||'이웃';c.name=d.name||'이웃';c.fo=d.fo||null;c.hd=d.hd||null;if(JSON.stringify(c.look)!==JSON.stringify(d.look||{}))setLook(c,d.look);
+    c.tag.textContent=d.name||'이웃';c.name=d.name||'이웃';c.fo=d.fo||null;c.hd=d.hd||null;DK.peer(c,d.dk||null);if(JSON.stringify(c.look)!==JSON.stringify(d.look||{}))setLook(c,d.look);
     if(Math.hypot((c.x-d.x)*AR,c.y-d.y)>10){c.x=d.x;c.y=d.y;}
     const seat=d.seat>=0?P.seats[d.seat]:null;goTo(c,seat?seat.x:d.tx,seat?seat.y:d.ty,seat);},
   dropPeer(uid){const c=this.peers.get(uid);if(c){removeChar(c);this.peers.delete(uid);}},
@@ -2613,10 +2614,11 @@ const Quest={
     // 하루 하나가 기본. 단, 날짜로는 더 와 있어야 하는데 늦게 온 사람(며칠 못 들어온 사람)은 그날 부탁을 다 끝내면 다음 쪽지를 바로 받아 따라잡음
     if(this._wait)return;this._wait=1;setTimeout(()=>{this._wait=0;if(this.cur()!==n)return;Tut.bird(n+1);},1500);},
   // H 답장은 다음 날 우체통에 도착 (날짜 넘기기 반영)
-  replyText(){const n=me.name;const text=H_REPLY[n]?H_REPLY[n]+'\n\n— H':`${voc(n)}, 편지 잘 받았어!\n와 줘서 정말 고마워. 네가 이 마을에 있다고 생각하니까 벌써 든든해.\n\n우리 처음 만났던 날 기억나? 그때부터 지금까지 곁에 있어 줘서 고마워.\n\n오늘은 천천히 마을 구경하고 푹 쉬어. 다음 쪽지도 편지새가 곧 가져갈 거야.\n\n— H`;return text;},
+  // H 답장: 모두에게 같은 틀로 자동 (편지 보내고 1분쯤 뒤 도착)
+  replyText(){const n=me.name;return `${voc(n)}, 편지 잘 받았어!\n와 줘서 정말 고마워. 네가 이 마을에 왔다고 생각하니까 벌써 든든해.\n\n우리 처음 만났던 날 기억나? 나는 아직도 가끔 그날 생각을 해. 그때부터 지금까지 곁에 있어 줘서 고마워.\n\n여기 있는 사람들은 서로 잘 모르지만, 다 내가 아끼는 사람들이야. 천천히 친해져 봐. 네가 좋아할 거야.\n\n오늘은 천천히 마을 구경하고 푹 쉬어. 다음 쪽지도 편지새가 곧 가져갈 거야.\n\n— H`;},
   // 기본 답장은 안 보냄: H(현디)가 관리자 메뉴에서 직접 써서 보냄. 미리 써 둔 맞춤 답장(H_REPLY)만 자동으로
-  reply(){if(!H_REPLY[me.name])return;Me.d.hrPend={text:this.replyText(),day:this.today(),c:1};Me.save();},
-  async replyGo(){const P=Me.d.hrPend;if(P&&!P.c){delete Me.d.hrPend;Me.save();return;}if(!P||this.today()<=P.day||this._rg)return;if((Camp._all||[]).some(m=>m.fromH&&m.from!==Net.uid)){delete Me.d.hrPend;Me.save();return;}
+  reply(){if(Me.d.hrDone)return;Me.d.hrPend={text:this.replyText(),at:Date.now()+60000,c:1};Me.save();},
+  async replyGo(){const P=Me.d.hrPend;if(P&&!P.c){delete Me.d.hrPend;Me.save();return;}if(!P||this._rg||(P.at?Date.now()<P.at:this.today()<=P.day))return;if((Camp._all||[]).some(m=>m.fromH&&m.from!==Net.uid)){delete Me.d.hrPend;Me.save();return;}
     this._rg=1;const text=P.text;
     if(Me.test||!Net.online){const ib=Me.d.inbox||(Me.d.inbox=[]);ib.push({id:'h'+Date.now(),k:'l',from:'H',fromH:true,fromName:'H',text,ts:Date.now()});if(ib.length>30)ib.shift();Camp.local();}
     else{try{const D=Net.fn;await D.push(D.ref(Net.db,'mail/'+Net.uid),{k:'l',from:Net.uid,fromH:true,fromName:'H',text,ts:D.serverTimestamp()});}catch(e){console.warn('H 답장 실패',e&&e.code);this._rg=0;return;}}
@@ -3532,7 +3534,7 @@ var Cafe={pending:null,mode:'main',
     this.biting=1;this.biteT=performance.now();Snd.syn&&Snd.syn('tap',0.3);say(me,D.b===2?'🥄':'🍴');
     setTimeout(()=>{this.biting=0;D.b++;Me.save();if(this.plate)this.plate.querySelector('img').src=`cafe/ds/${D.k}${Math.min(2,D.b)}.webp`;
       if(D.b===1)say(me,rnd(['음…!','맛있다','🥹']));
-      else if(D.b===2){if(typeof last==='string'){say(me,`${last}, 아 해 봐`);if(ONL())Net.chat(`🍴 ${last}, 마지막 한 입 줄게!`.slice(0,60));Me.log(`${d[1]} 마지막 한 입을 ${last}한테 줬다.`,'dsg'+ymd());}else say(me,rnd(['아 끝났다…','벌써?','마지막 한 입 꿀꺽']));}
+      else if(D.b===2){if(typeof last==='string'){say(me,`${last}, 아 해 봐`);DK.give(last,D.k);Me.log(`${d[1]} 마지막 한 입을 ${last}한테 줬다.`,'dsg'+ymd());}else say(me,rnd(['아 끝났다…','벌써?','마지막 한 입 꿀꺽']));}
       else{say(me,rnd(['싹싹. 접시 반짝반짝해졌다','크림까지 다 긁었다','곰이 설거지 안 해도 되겠다']));Me.log(`${d[1]}를 접시까지 싹싹 긁어 먹었다.`,'dse'+ymd()+D.k);
         Errand.mark('cafeds');delete Me.d.ds;Me.save();const pl=this.plate;setTimeout(()=>{if(pl&&pl===this.plate){pl.classList.add('gone');setTimeout(()=>{if(pl===this.plate)this.dsOff();Hand.sync();},500);}},1500);}
       this.biteBtn();},700);},
@@ -3559,6 +3561,23 @@ var Togo={
     setTimeout(()=>{this.busy=0;g.s--;
       if(g.s===3){const r=g.r||['☕','따뜻해','nod'];say(me,r[0]+' '+r[1]);}else if(g.s>0)say(me,rnd(['…','후','음',`${PLACES[placeKey].label}에서 마시니까 또 다른 맛`]));
       if(g.s<=0){delete Me.d.tg;Me.save();Hand.sync();setTimeout(()=>think(rnd([`${g.n}, 다 마셨다. 컵은 잘 버렸어.`,`${g.n} 끝. 컵에 적힌 「${g.nm}」, 좀 틀렸는데 정들었다.`])),500);Me.log(`${PLACES[placeKey].label}에서 테이크아웃 「${g.n}」를 다 마셨다.`,'togod'+Date.now());}else Me.save();this.tick();},1300);}};
+// ── 먹고 마시는 모습 같이 보기: 내 상태를 접속 정보로 보내고, 친구 것은 받아서 그림 ──
+var DK={
+  st(c){if(c===me)return {pose:Pub.pose,t0:Pub.t0,rx:Pub.rx,cup:!!(Pub.cupM&&Pub.cupO&&Pub.cupO.hold),plate:!!Cafe.plate,biteT:Cafe.biteT};
+    const d=c.dk||{},n=performance.now(),sip=c._sipT&&n-c._sipT<2300,rx=c._rxT&&n-c._rxT<1800;
+    return {pose:sip?'sip':rx?'rx':null,t0:c._sipT,rx:{k:d.rk,t0:c._rxT},cup:!!(d.i&&d.h),plate:!!d.pl,biteT:c._biteT&&n-c._biteT<900?c._biteT:0};},
+  busy(c){const d=c.dk;if(!d||(placeKey!=='pub'&&placeKey!=='cafe'))return false;const S=this.st(c);return placeKey==='cafe'?!!(S.cup||S.plate||S.biteT):!!S.pose;},
+  mine(){if(!me||!me.sitting||(placeKey!=='pub'&&placeKey!=='cafe'))return null;const o=Pub.cupO||{},D=Me.d&&Me.d.ds;const pl=placeKey==='cafe'&&Cafe.plate&&D?D.k:null;
+    const i=Pub.cup&&Pub.cupM?(o.img||('pub/dk/d'+Pub.cupM[3]+'.webp')):null;if(!i&&!pl&&!this.gv)return null;
+    return {i,h:o.hold?1:0,cx:o.x!=null?o.x:(me.seat?me.seat.x:me.x),cy:Pub.cupY||76,s:Pub.sips||0,rk:Pub.rx&&Pub.rx.k||null,rt:Pub.rx&&Pub.rx.t0?Math.round(Pub.rx.t0):0,pl,pb:D?D.b:0,bt:Cafe.biteT?Math.round(Cafe.biteT):0,gv:this.gv||null};},
+  sync(){const v=this.mine(),j=JSON.stringify(v);if(j===this._j)return;this._j=j;me.dk=v;try{Net.write({tx:+me.x.toFixed(2),ty:+me.y.toFixed(2),seat:me.seat?P.seats.indexOf(me.seat):-1});}catch(e){}},
+  peer(c,d){const o=c.dk||{},n=performance.now();if(d){if(d.i&&d.s>(o.s||0))c._sipT=n;if(d.rt&&d.rt!==o.rt)c._rxT=n;if(d.bt&&d.bt!==o.bt)c._biteT=n;
+      if(d.gv&&(!o.gv||o.gv.t!==d.gv.t)&&me&&d.gv.n===me.name)this.got(c,d.gv);}c.dk=d;},
+  // 친구가 마지막 한 입을 줬을 때 (내 화면)
+  got(c,g){const ds=CAFE_DS.find(x=>x[0]===g.k);Cafe.biteT=performance.now();Snd.syn&&Snd.syn('tap',0.4);say(me,'냠');setTimeout(()=>think(`${c.name}가 ${ds?ds[1]:'디저트'} 마지막 한 입을 줬다.\n…맛있다.`),900);
+    Me.log(`${c.name}가 ${ds?ds[1]:'디저트'} 마지막 한 입을 나눠 줬다.`,'dsgot'+g.t);try{const e=[...Net.peers.entries()].find(([u,x])=>x===c);if(e)Friends.add(e[0],c.name,'cafe');}catch(e){}},
+  give(name,k){this.gv={n:name,k,t:Date.now()};this.sync();setTimeout(()=>{this.gv=null;this.sync();},6000);}};
+setInterval(()=>{try{DK.sync();}catch(e){}},300);
 // ── 손에 든 것 (테이크아웃 컵, 디저트 접시). 친구들 화면에도 보임 ──
 var Hand={els:new Map(),lift:0,
   mine(){const t=Togo.get(),d=Me.d&&Me.d.ds&&Me.d.ds.d===ymd()&&Me.d.ds.b<3&&Cafe.on()&&placeKey==='cafe'&&!Cafe.plate?Me.d.ds.k:null;return t||d?{tg:t?t.nm:null,ds:d}:null;},
@@ -3570,6 +3589,15 @@ var Hand={els:new Map(),lift:0,
         if(c===me&&this.lift){const u=(performance.now()-this.lift)/1300;if(u>=1)this.lift=0;else{const k=Math.sin(Math.min(1,u)*Math.PI);y-=s*0.22*k;x-=s*0.05*k;rot=-30*k;}}
         e.style.left=(x/SW*100)+'%';e.style.top=(y/SH*100)+'%';e.style.height=(s*0.32)+'px';e.style.fontSize=(s*0.32*Math.min(0.15,0.62/Math.max(3,h.tg.length)))+'px';e.style.transform=`translate(-50%,-72%) rotate(${rot}deg)`;}
       if(h.ds){const e=this.item(c,'ds'+h.ds,`<img src="cafe/ds/${h.ds}0.webp" alt="">`);const a=c.bn.LeftHand.getWorldPosition(new THREE.Vector3());e.style.left=(a.x/SW*100)+'%';e.style.top=(-a.y/SH*100)+'%';e.style.width=(s*0.4)+'px';}});
+    if((placeKey==='pub'||placeKey==='cafe')&&Net.peers)Net.peers.forEach(c=>{const d=c.dk;if(!d||!c.bn||!c.sitting)return;const s=charH(c.y),S=DK.st(c),nw=performance.now();
+      if(d.i){const e=this.item(c,'dk'+d.i,`<img src="${d.i}" alt="" draggable="false">`);e.className='hdIt pubCup'+(placeKey==='cafe'?' cafCup':'');let k=0,tip=0;
+        if(S.pose==='sip'){const u=(nw-S.t0)/2300,ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);k=ss(u/0.25)*(1-ss((u-0.75)/0.25));tip=ss((u-0.3)/0.15)*(1-ss((u-0.7)/0.08));}
+        const hn=c.bn.RightHand.getWorldPosition(new THREE.Vector3());let x,y;
+        if(d.h){const hd=c.bn.Head.getWorldPosition(new THREE.Vector3()),mx=hd.x+s*CAFE_MOUTH[0],my=-hd.y+s*CAFE_MOUTH[1],by=-hn.y+s*0.06;x=hn.x+(mx-hn.x)*k;y=by+(my-by)*k;e.style.height=(s*0.2)+'px';e.style.transform=`translate(-50%,-55%) rotate(${30*tip}deg)`;}
+        else{const bx=(d.cx!=null?d.cx:c.x)/100*SW,byy=(d.cy||76)/100*SH;x=bx+(hn.x-bx)*k;y=byy+(-hn.y+SH*0.03-byy)*k;e.style.height='';e.style.transform=`translate(-50%,-100%) rotate(${-30*tip}deg)`;}
+        e.style.left=(x/SW*100)+'%';e.style.top=(y/SH*100)+'%';}
+      if(d.pl){const e=this.item(c,'pl'+d.pl+Math.min(2,d.pb||0),`<img src="cafe/ds/${d.pl}${Math.min(2,d.pb||0)}.webp" alt="">`);e.className='hdIt pubCup cafCup dsPl';const a=c.bn.LeftHand.getWorldPosition(new THREE.Vector3());
+        e.style.left=(a.x/SW*100)+'%';e.style.top=((-a.y+s*0.07)/SH*100)+'%';e.style.height=(s*0.17)+'px';e.style.transform='translate(-50%,-70%)';}});
     if(placeKey==='cafe'&&me.bn&&me.sitting){const s=charH(me.y),P2=(el,bone,dx,dy,rot)=>{const a=me.bn[bone].getWorldPosition(new THREE.Vector3());el.style.left=(a.x/SW*100+dx)+'%';el.style.top=(-a.y/SH*100+dy)+'%';el.style.transform=`translate(-50%,-70%) rotate(${rot}deg)`;};
       if(Pub.cup&&Pub.cupO&&Pub.cupO.hold){let tip=0,k=0;if(Pub.pose==='sip'){const u=(performance.now()-Pub.t0)/2300,ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);k=ss(u/0.25)*(1-ss((u-0.75)/0.25));tip=ss((u-0.3)/0.15)*(1-ss((u-0.7)/0.08));}
         const hd=me.bn.Head.getWorldPosition(new THREE.Vector3()),hn=me.bn.RightHand.getWorldPosition(new THREE.Vector3()),mx=hd.x+s*CAFE_MOUTH[0],my=-hd.y+s*CAFE_MOUTH[1],x=hn.x+(mx-hn.x)*k,y=-hn.y+s*0.06+(my-(-hn.y+s*0.06))*k;
@@ -3854,13 +3882,13 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1208a';
+const APP_V='v1208b';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
 // 맞춤 답장이 나중에 생긴 경우: 이미 H에게 편지를 보낸 사람에게 한 번 더 보내 줌
 setInterval(()=>{try{const A=Camp._all;if(!A)return;const vis=A.filter(m=>m.k!=='w'&&m.k!=='rn'&&!m.toH&&!(m.showAt&&m.showAt>Date.now()));if(vis.length!==(Camp.inbox||[]).length){Camp.inbox=vis.sort((a,b)=>(b.ts||0)-(a.ts||0));Camp.count();Camp.hAlert();}}catch(e){}},60000); // 내일 아침에 도착하는 H 답장
-setInterval(()=>{try{if(!Me.ready||!me)return;if(!Me.test&&H_REPLY[me.name]&&!Me.d.hrDone&&!Me.d.hrPend&&Quest.q()&&Quest.q().ev&&Quest.q().ev.mail)Me.d.hrPend={text:Quest.replyText(),day:'0',c:1};Quest.replyGo();}catch(e){}},5000);
+setInterval(()=>{try{if(!Me.ready||!me)return;if(!Me.d.hrDone&&!Me.d.hrPend&&Quest.q()&&Quest.q().ev&&Quest.q().ev.mail)Me.d.hrPend={text:Quest.replyText(),at:Date.now()+60000,c:1};Quest.replyGo();}catch(e){}},5000);
 const BELLS={},CLK={};function bellSpam(k){const t=BELLS[k]||[];return t.length>=3;}
 function ringBell(a){if(!a.bell)return;{const k=a.act||'x',n=performance.now(),t=(BELLS[k]||[]).filter(v=>n-v<9000);t.push(n);BELLS[k]=t;}Snd.syn&&Snd.syn('ding',0.8);const d=document.createElement('div');d.className='bellRing';d.style.left=a.bell[0]+'%';d.style.top=a.bell[1]+'%';d.innerHTML='<i></i>';tagsEl.appendChild(d);setTimeout(()=>d.remove(),1300);}
 function bellHints(){document.querySelectorAll('.bellHint').forEach(e=>e.remove());(P.acts||[]).forEach(a=>{if(!a.bell)return;const d=document.createElement('div');d.className='bellHint';d.style.left=a.bell[0]+'%';d.style.top=a.bell[1]+'%';tagsEl.appendChild(d);});}
