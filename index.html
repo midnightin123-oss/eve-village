@@ -809,7 +809,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1208d</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1208e</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -1454,7 +1454,7 @@ noteEl.querySelector('.x').addEventListener('click',()=>Note.close());noteEl.add
 const bagEl=document.getElementById('bagUI'),bagBtn=document.getElementById('bagBtn'),pocketsEl=document.getElementById('pockets'),bagInfo=document.getElementById('bagInfo');
 const Bag={on:false,page:0,sel:null,
   open(){this.on=true;this.sel=null;bagEl.classList.add('on');this.render();},close(){this.on=false;bagEl.classList.remove('on');},
-  render(){const ids=Object.keys(Me.d.bag).filter(id=>Me.d.bag[id]>0&&ITEMS[id]).concat(postD().dr.map((d,i)=>'@'+i)).concat(['n','p'].filter(k=>postD().st[k]>0).map(k=>'#'+k)).concat(Camp.inBag().map(m=>'!'+m.id)).concat((Me.d.notes||[]).map((n,i)=>'%'+i)).concat(Puzzle.bought()?['&pz']:[]);const per=12,pages=Math.max(1,Math.ceil(ids.length/per));this.page=Math.min(this.page,pages-1);
+  render(){const ids=Object.keys(Me.d.bag).filter(id=>Me.d.bag[id]>0&&ITEMS[id]).concat(postD().dr.map((d,i)=>'@'+i)).concat(['n','p'].filter(k=>postD().st[k]>0).map(k=>'#'+k)).concat(Camp.inBag().map(m=>'!'+m.id)).concat((Me.d.notes||[]).map((n,i)=>'%'+i)).concat(Puzzle.bought()&&!(Puzzle.S()||{}).c?['&pz']:[]);const per=12,pages=Math.max(1,Math.ceil(ids.length/per));this.page=Math.min(this.page,pages-1);
     const show=ids.slice(this.page*per,this.page*per+per);let s='';
     for(let i=0;i<per;i++){const id=show[i];const rm=id&&id[0]==='!'?Camp.inbox.find(m=>m.id===id.slice(1)):null;s+=!id?'<div class="cell"></div>':id==='&pz'?`<button class="cell${this.sel===id?' sel':''}" data-id="${id}"><span class="pzic">✏️</span>${Puzzle.done()?'<em class="dot"></em>':''}</button>`:id[0]==='%'?`<button class="cell${this.sel===id?' sel':''}" data-id="${id}"><span class="crum"></span></button>`:rm?`<button class="cell rcv${this.sel===id?' sel':''}" data-id="${id}">${icImg(rm.k||'l',96)}${rm.read?'':'<em class="dot"></em>'}</button>`:id[0]==='#'?`<button class="cell${this.sel===id?' sel':''}" data-id="${id}">${icImg(id==='#p'?'sp':'n',96)}<i>${postD().st[id[1]]}</i></button>`:id[0]==='@'?`<button class="cell${this.sel===id?' sel':''}" data-id="${id}">${icImg(postD().dr[+id.slice(1)].k,96)}</button>`:`<button class="cell${this.sel===id?' sel':''}" data-id="${id}">${itemImg(id,96)}<i>${Me.d.bag[id]}</i></button>`;}
     pocketsEl.innerHTML=s;
@@ -3157,7 +3157,7 @@ const Board={
   async load(){let a=[];
     if(ONL()){try{const D=Net.fn;const s=await D.get(D.query(D.ref(Net.db,'chat/board'),D.limitToLast(40)));s.forEach(x=>{const v=x.val();if(v&&v.text&&World.ok(v))a.push(Object.assign({key:x.key},v));});}catch(e){}}
     else{a=(Me.d.bdLocal||[]).slice();if((Me.test||DEMO)&&this.coop())CS_FAKE.forEach((p,i)=>{if(p.nm===me.name)return;const c=CASES[1];const tx=[p.h.length?`${c.nm} 실마리 ${p.h.join(',')}/3 있어요!`:'',p.w.length?`${p.w.join(',')}/3 구해요 ㅠㅠ`:''].filter(Boolean).join(' ');a.unshift({key:'fk'+i,uid:'demo'+i,name:p.nm,text:tx||'안녕! 반가워',kind:p.h.length?'have':'want',ts:Date.now()-(i+1)*3600000,fake:i});});}
-    const lim=Date.now()-3*86400000;return a.filter(p=>(p.ts||0)>lim).sort((x,y)=>(y.ts||0)-(x.ts||0));},
+    return a.sort((x,y)=>(y.ts||0)-(x.ts||0));},
   async open(){let el=document.getElementById('bd');if(!el){el=document.createElement('div');el.id='bd';document.body.appendChild(el);}
     this.el=el;el.classList.add('on');el.innerHTML='<div class="cork"><div class="ld">게시판 보는 중…</div></div>';Snd.syn&&Snd.syn('tap');this.posts=await this.load();this.render();},
   close(){if(this.el)this.el.classList.remove('on');},
@@ -3883,7 +3883,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1208d';
+const APP_V='v1208e';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
