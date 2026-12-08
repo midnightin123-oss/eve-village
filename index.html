@@ -809,7 +809,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1208f</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1208g</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -1587,7 +1587,7 @@ const Shop={tray:{},line:'',mode:'sell',
 const PRICE={n:10,p:30,c:20};
 const postD=()=>{const P=Me.d.post||(Me.d.post={});P.st=P.st||{n:0,p:0};P.dr=P.dr||[];P.sent=P.sent||[];if(P.pen==null)P.pen='';return P;};
 const Res={list:[],at:0,
-  reg(){if(!Net.online||!me)return;const D=Net.fn;D.update(D.ref(Net.db,'residents/'+Net.uid),{name:me.name,day:(Quest.cur&&Quest.cur())||0,open:(Quest.open_&&Quest.open_().length)||0,v:APP_V,h:me.name===H_NAME?1:null,cup:(Me.d&&Me.d.cafe&&Me.d.cafe.d===ymd())?Me.d.cafe.k:null,cupd:(Me.d&&Me.d.cafe)?Me.d.cafe.d:null,cs1:(()=>{const c=Me.d&&Me.d.cs;return c&&c.done&&c.done[1]?'done':c&&c.st==='open'?'open':null;})(),ornL:(()=>{try{return ornLeft();}catch(e){return null;}})(),ts:D.serverTimestamp()}).catch(e=>console.warn('주민 등록 실패',e&&e.code));},
+  reg(){if(!Net.online||!me)return;const D=Net.fn;D.update(D.ref(Net.db,'residents/'+Net.uid),{name:me.name,day:(Quest.cur&&Quest.cur())||0,open:(Quest.open_&&Quest.open_().length)||0,v:APP_V,h:me.name===H_NAME?1:null,cup:(Me.d&&Me.d.cafe&&Me.d.cafe.d===ymd())?Me.d.cafe.k:null,cupd:(Me.d&&Me.d.cafe)?Me.d.cafe.d:null,tut:(()=>{try{if(Quest.post6())return 'g';const n=Quest.cur();return n?n+(Quest.done(n)?'d':''):'0';}catch(e){return null;}})(),cs1:(()=>{const c=Me.d&&Me.d.cs;return c&&c.done&&c.done[1]?'done':c&&c.st==='open'?'open':null;})(),ornL:(()=>{try{return ornLeft();}catch(e){return null;}})(),ts:D.serverTimestamp()}).catch(e=>console.warn('주민 등록 실패',e&&e.code));},
   async load(force){if(Net.online&&(force||Date.now()-this.at>60000)){try{const D=Net.fn;const v=(await D.get(D.ref(Net.db,'residents'))).val()||{};
       this.list=Object.entries(v).filter(([u,r])=>u!==Net.uid&&r&&r.name).map(([u,r])=>({uid:u,name:String(r.name),h:r.h?1:0,ts:r.ts||0,day:r.day||0,open:r.open||0,v:r.v||'',err:r.err||null,cd:r.cd||null,cup:r.cup!=null?r.cup:null,cupd:r.cupd||null,ds:r.ds||null,cs1:r.cs1||null,ornL:r.ornL!=null?r.ornL:null})).sort((a,b)=>a.name.localeCompare(b.name,'ko'));this.at=Date.now();}catch(e){console.warn('주민 목록 읽기 실패',e&&e.code);}}
     if(!this.list.length&&(Me.test||!Net.online))return [{uid:'H:demoH',name:'H',h:1},{uid:'demoHD',name:H_NAME},{uid:'demo1',name:'연습 이웃'},{uid:'demo2',name:'연습 이웃2'}].filter(r=>!me||r.name!==me.name);
@@ -2669,6 +2669,14 @@ function toggleFps(){if(window._fps){window._fps.el.remove();cancelAnimationFram
 /* ===================== 관리자 (현디 전용) ===================== */
 const ADMIN_NAMES=['현디'];
 const admEl=document.getElementById('adm'),admBody=document.getElementById('admBody'),admBtn=document.getElementById('admBtn'),admTag=document.getElementById('admTag');
+const ORD=['첫','두','세','네','다섯','여섯'];
+function resRank(r){const t=r.tut;if(t==null)return r.cs1==='done'?99:(r.day||0);if(t==='g')return 99;return parseInt(t)*2+(String(t).endsWith('d')?1:0);}
+function resTut(r){const t=r.tut;
+  if(t==null){if(r.cs1==='done')return '🌙 마을 생활 중';if(!r.day)return '도착 전';const o='<small style="opacity:.6">(새로고침 전)</small>';if(r.cs1==='open')return '🔍 소문 1 푸는 중 '+o;return `📜 ${ORD[Math.min(r.day,6)-1]} 번째 부탁쯤 `+o;}
+  if(t==='g')return '🌙 마을 생활 중';if(t==='0')return '도착 전';
+  const n=parseInt(t),d=String(t).endsWith('d');
+  if(n>=6&&d)return '🔍 튜토리얼 마지막 · 소문 1 푸는 중';
+  return d?`📜 ${ORD[n-1]} 번째 부탁 끝 · 다음 쪽지 기다리는 중`:`📜 ${ORD[n-1]} 번째 부탁 하는 중`;}
 const Admin={
   isMe(){return me&&ADMIN_NAMES.includes(me.name);},
   init(){if(!this.isMe())return;admBtn.style.display='block';},
@@ -2708,7 +2716,6 @@ const Admin={
       ${P?`<div class="st">지금은 일반 주민처럼 하는 중이야. 테스트 버튼은 H 관리자 모드에 다 있어.</div>`
       :`<div class="st">모든 장소가 열려 있고 부탁은 건너뛰어. 마을 전체에 영향을 주는 건 여기서 해.</div>
       ${sec('👥 가입한 주민',`<div class="st" id="resList">불러오는 중…</div>`)}
-      ${sec('🏪 만물상 진열·판매',`<div class="st" id="stockList">불러오는 중…</div>`)}
       ${sec('🪪 주민 진짜 이름',`<div class="st">${(Camp.rn||[]).map(m=>`${esc(m.fromName||'?')} = <b>${esc(m.text||'')}</b>`).join('<br>')||'아직 없어'}</div>`)}
       ${sec('📮 H에게 온 편지',`<div class="st">${hm.map((m,i)=>`<a data-hm="${i}" style="text-decoration:underline">${esc(m.fromName||'?')}</a> ${(Me.d.hRep||{})[m.id]?'✅ 답장함':H_REPLY[m.fromName]?'✅ 맞춤답장':'⬜ 아직'} · ${new Date(m.ts||0).toLocaleDateString()}`).join('<br>')||'아직 없어'}</div>`)}
       ${sec('🔥 태운 걱정 (이름 없음)','<div class="st" id="wlist">불러오는 중…</div>')}
@@ -2717,7 +2724,7 @@ const Admin={
       bar.querySelectorAll('[data-st]').forEach(x=>x.onclick=()=>{this.stab=+x.dataset.st;bar.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));admBody.querySelectorAll('.stb').forEach(s=>s.style.display=+s.dataset.si===this.stab?'':'none');x.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});const on0=bar.querySelector('.on');if(on0)bar.scrollLeft=on0.offsetLeft-bar.offsetWidth/2+on0.offsetWidth/2;}
     {const el=admBody.querySelector('#stockList');if(el){Stock.load(true).then(()=>{const c=Stock.sim(),t=Quest.today(),nm=k=>{const kk=k.split(':')[0];return kk==='win'?Bench.nm(k):FURN[kk]?FURN[kk].n:DECO[k]?DECO[k][0]:k;},rt=(k,sh)=>`${Stock.sold(k,'9999')}개/${sh[k]||0}일`;
       el.innerHTML=`<b>오늘 가구</b> ${c.disp.map(k=>esc(nm(k))+(c.newF.includes(k)?'🆕':'')).join(', ')}<br><b>오늘 소품</b> ${[c.r3,c.r4].filter(Boolean).map(k=>esc(nm(k))+(c.newD===k?'🆕':'')).join(', ')}<br><small>12/1부터 새 가구 들어오는 날 판매율 낮은 가구가 빠져</small><br><b>판매(팔린 수/진열된 날)</b><br>${c.pool.map(k=>esc(nm(k))+' '+rt(k,c.shown)).join(' · ')}<br>${c.dpool.map(k=>esc(nm(k))+' '+rt(k,c.ds)).join(' · ')}${c.out.length||c.dout.length?`<br><b>창고로 간 것</b> ${c.out.concat(c.dout).map(o=>esc(nm(o.k))+'('+o.d.slice(5)+')').join(', ')}`:''}<br><small>예정: 가구 ${NEW_FURN.filter(x=>x.on>t).length}개 · 소품 ${NEW_DECO.filter(x=>x.on>t).length}개</small>`;});}}
-    {const el=admBody.querySelector('#resList');if(el){Res.at=0;Res.load().then(()=>{const L=Res.list.filter(r=>r.name!==H_NAME).sort((a,b)=>(b.day||0)-(a.day||0));el.innerHTML=`<b>${L.length}명</b> (현디 빼고)<br>`+(L.map(r=>`${esc(r.name)} · ${r.day?r.day+'일차':'도착 전'}${r.open>1?` <small>(못 한 날 ${r.open-1}개 쌓임)</small>`:''}${r.v?` <small style="opacity:.6">${esc(r.v)}</small>`:''}${r.ornL!=null?` <small${r.ornL<=1?' style="color:#c55"':''}>🎀남은 오너먼트 ${r.ornL}</small>`:''}${r.cs1?` <small>${r.cs1==='done'?'🔍소문1 ✓':'🔍소문1 푸는 중'}</small>`:''}${r.cd?` <small>⛺${r.cd.ok?r.cd.n+'개 보임':'못 불러옴'}${r.cd.mine!=null?'·내텐트 '+r.cd.mine:''}</small>`:''}${r.err?`<br><small style="color:#c55">⚠ ${esc(r.err.w)}: ${esc(r.err.m)} (${esc(r.err.v||'')})</small>`:''}`).join('<br>')||'아직 없어');}).catch(()=>{el.textContent='불러오기 실패 · 온라인일 때만 돼';});}}
+    {const el=admBody.querySelector('#resList');if(el){Res.at=0;Res.load().then(()=>{const L=Res.list.filter(r=>r.name!==H_NAME).sort((a,b)=>resRank(b)-resRank(a));el.innerHTML=`<b>${L.length}명</b> (현디 빼고)<br>`+(L.map(r=>`${esc(r.name)} · ${resTut(r)}${r.v?` <small style="opacity:.6">${esc(r.v)}</small>`:''}${r.ornL!=null?` <small${r.ornL<=1?' style="color:#c55"':''}>🎀남은 오너먼트 ${r.ornL}</small>`:''}${r.err?`<br><small style="color:#c55">⚠ ${esc(r.err.w)}: ${esc(r.err.m)} (${esc(r.err.v||'')})</small>`:''}`).join('<br>')||'아직 없어');}).catch(()=>{el.textContent='불러오기 실패 · 온라인일 때만 돼';});}}
     admBody.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>this.click(x.dataset.k));
     admBody.querySelectorAll('[data-hm]').forEach(x=>x.onclick=()=>{const m=hm[+x.dataset.hm];if(!m)return;const RP=Me.d.hRep||(Me.d.hRep={}),done=RP[m.id];admEl.classList.remove('on');
       Case.open(`<div class="hlet"><div class="lt">${esc(m.fromName||'이웃')} → H</div><p style="white-space:pre-wrap">${esc(m.text||'')}</p>
@@ -3879,7 +3886,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1208f';
+const APP_V='v1208g';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
