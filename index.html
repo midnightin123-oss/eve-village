@@ -566,7 +566,7 @@
   #fishUI .reel .wh i:after{content:'';position:absolute;left:50%;top:6%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#6b4a33;box-shadow:0 2px 4px rgba(0,0,0,.4);}
   #fishUI .reel span{font-size:12px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);}
   #fishUI .top .zn{position:relative;z-index:1;}
-  .seaFoam{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,255,255,0) 52%,rgba(255,255,255,.38) 62%,rgba(255,255,255,0) 74%);animation:seaFoam 2.4s ease-in-out infinite;}
+  .seaFoam{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,255,255,0) 55%,rgba(255,255,255,.16) 64%,rgba(255,255,255,0) 74%);filter:blur(2px);animation:seaFoam 2.4s ease-in-out infinite;}
   @keyframes seaFoam{50%{transform:translate(-50%,-50%) scale(1.06,1.12);opacity:.7}}
   .seaWake{position:absolute;height:3px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,0));transform-origin:0 50%;transform:translate(0,-50%) rotate(var(--r));animation:seaWk 1.8s ease-out forwards;}
   @keyframes seaWk{0%{opacity:.9;width:10%}100%{opacity:0}}
@@ -906,7 +906,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1209j</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1209k</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -4126,7 +4126,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1209j';
+const APP_V='v1209k';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
@@ -4195,7 +4195,7 @@ const Sea={pos:null,zn:'open',M:new Map(),G:null,dom:new Map(),
       o.ref.scale.set(w*fl,-h*0.7,1);o.ref.position.set(cx,-(cy+h*0.5+h*0.3),(py-SH*0.02)*ZK);
       const S=this.sail(c),T=this.hex(S.c),pi=SAIL_P.findIndex(p=>p[0]===S.p);o.mats.forEach(m=>{m.uniforms.uT.value.set(...T);m.uniforms.uP.value=Math.max(0,pi);m.uniforms.uTime.value=t;});
       if(!fish)this.foam(c,cx,cy+h*0.3,w,fish);
-      if(!fish){const rowing=o.mv>0.0015;this.oars(c,o,px,py,w,h,fl,rowing,t);if(rowing&&t-o.rip>0.32){o.rip=t;this.wake(cx+w*0.38*o.dir*-1,cy+h*0.28,w,o.dir);}
+      if(!fish){const rowing=o.mv>0.0015;this.oars(c,o,px,py,w,h,fl,rowing,t);
         const fs=c===me?null:c.sea&&c.sea.fs;this.fsTag(c,fs?px+w*0.55*(o.dir>0?1:-1):null,py+h*0.1,s);}});
     this.M.forEach((o,c)=>{if(!seen.has(c)){[o.back,o.front,o.ref].forEach(m=>this.G.remove(m));this.M.delete(c);this.dropDom(c);}});},
   el(c,k,cls){const id=(c.name||'?')+'|'+k;let e=this.dom.get(id);if(!e||!e.isConnected){e=document.createElement('div');e.className=cls;document.getElementById('fxTop').appendChild(e);this.dom.set(id,e);}return e;},
@@ -4239,14 +4239,19 @@ const Sea={pos:null,zn:'open',M:new Map(),G:null,dom:new Map(),
   back(){if(switching)return;this.stopFx();const p=this.pos||[40,74];travel(null,null,()=>{enter('sea',p,[p[0]+5,p[1]-5]);this.F=null;this.net();},500);},
   // ---- 물고기 그림자 ----
   pick(){const lv=(Me.d.rod||1),L=FISH_TMP.filter(f=>f.z.includes(this.zn)&&(!f.rare||lv>=2));let tot=0;const W=L.map(f=>{const w=f.w*(f.rare||f.big?1+(lv-1)*0.5:1);tot+=w;return w;});let r=Math.random()*tot;for(let i=0;i<L.length;i++){r-=W[i];if(r<=0)return L[i];}return L[0];},
-  onBoat(x,y){return x<64&&y>58-Math.max(0,x-40)*0.25;},
+  bA:null,
+  boatAlpha(){if(this.bA)return this.bA;const img=rtex('b_boatc').image;if(!img||!img.width)return null;const W=96,H=Math.round(96*img.height/img.width),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(img,0,0,W,H);
+    try{const d=g.getImageData(0,0,W,H).data;this.bA={W,H,a:d};}catch(e){return null;}return this.bA;},
+  onBoat(x,y){if(y<38)return true;const o=me&&this.M.get(me),A=this.boatAlpha();if(!o||!A)return x<62&&y>50;const {w,h,bx,by,fl}=this.geo(me,o),px=me.x/100*SW,py=me.y/100*SH,cx=px+(0.5-bx)*w*fl,cy=py+(0.5-by)*h;
+    for(const [ox,oy] of [[0,0],[3,0],[-3,0],[0,2],[0,-2]]){const X=(x+ox)/100*SW,Y=(y+oy)/100*SH,u=0.5+(X-cx)/(w*fl),v=0.5+(Y-cy)/h;if(u<0||u>1||v<0||v>1)continue;const i=(Math.floor(v*A.H)*A.W+Math.floor(u*A.W))*4+3;if(A.a[i]>40)return true;}
+    // 돛·돛대 (배 그림 위쪽)
+    return false;},
   spawnShadows(){const n=2+Math.floor(Math.random()*3);this.SH=[];for(let i=0;i<n;i++)this.SH.push(this.newSh());},
-  newSh(){const f=this.pick();let x,y;do{x=8+Math.random()*84;y=37+Math.random()*48;}while(Sea.onBoat(x,y));return {f,x,y,a:Math.random()*6.28,v:0.6+Math.random()*0.6,st:'swim',t0:performance.now(),op:0};},
+  newSh(){const f=this.pick();let x,y,k=0;do{x=8+Math.random()*84;y=41+Math.random()*46;k++;}while(Sea.onBoat(x,y)&&k<60);return {f,x,y,a:Math.random()*6.28,v:0.6+Math.random()*0.6,st:'swim',t0:performance.now(),op:0};},
   moveSh(dt){const F=this.F;(this.SH||[]).forEach((S,i)=>{S.op=Math.min(1,S.op+dt*0.8);
-      if(S.st==='swim'){S.a+=(Math.random()-0.5)*dt*1.6;S.x+=Math.cos(S.a)*S.v*dt*2.2;S.y+=Math.sin(S.a)*S.v*dt*1.1;if(S.x<6||S.x>94||S.y<36||S.y>88||this.onBoat(S.x,S.y)){S.a+=Math.PI*0.9;S.x=Math.max(6,Math.min(94,S.x));S.y=Math.max(36,Math.min(88,S.y));if(this.onBoat(S.x,S.y)){S.x+=Math.cos(S.a)*2;S.y+=Math.sin(S.a)*1;}}}
-      else if(S.st==='go'||S.st==='nib'){const b=F&&F.bob;if(b){const tx=b[0]-Math.cos(S.ang)*2.2,ty=b[1]-Math.sin(S.ang)*1.1,dx=tx-S.x,dy=ty-S.y,d=Math.hypot(dx,dy);if(d>0.15){S.x+=dx/d*Math.min(d,dt*4);S.y+=dy/d*Math.min(d,dt*2.2);}S.a=Math.atan2(b[1]-S.y,b[0]-S.x);}}
-      else if(S.st==='flee'){S.x+=Math.cos(S.a)*dt*16;S.y+=Math.sin(S.a)*dt*8;S.op-=dt*1.4;if(S.op<=0)S.dead=1;}
-      else if(S.st==='leave'){S.x+=Math.cos(S.a)*dt*3;S.y+=Math.sin(S.a)*dt*1.5;S.op-=dt*0.5;if(S.op<=0)S.dead=1;}});
+      if(S.st==='swim'){S.a+=(Math.random()-0.5)*dt*1.6;{const nx=S.x+Math.cos(S.a)*S.v*dt*2.2,ny=S.y+Math.sin(S.a)*S.v*dt*1.1;if(nx<6||nx>94||ny<40||ny>88||this.onBoat(nx,ny)){S.a+=Math.PI*(0.6+Math.random()*0.6);}else{S.x=nx;S.y=ny;}}}
+      else if(S.st==='go'||S.st==='nib'){const b=F&&F.bob;if(b){const tx=b[0]-Math.cos(S.ang)*2.2,ty=b[1]-Math.sin(S.ang)*1.1,dx=tx-S.x,dy=ty-S.y,d=Math.hypot(dx,dy);if(d>0.15){const nx=S.x+dx/d*Math.min(d,dt*4),ny=S.y+dy/d*Math.min(d,dt*2.2);if(!this.onBoat(nx,ny)){S.x=nx;S.y=ny;}}S.a=Math.atan2(b[1]-S.y,b[0]-S.x);}}
+      else if(S.st==='flee'||S.st==='leave'){const sp=S.st==='flee'?16:3,nx=S.x+Math.cos(S.a)*dt*sp,ny=S.y+Math.sin(S.a)*dt*sp*0.5;if(this.onBoat(nx,ny)||nx<4||nx>96||ny>92){S.a+=Math.PI*0.5;}else{S.x=nx;S.y=ny;}S.op-=dt*(S.st==='flee'?1.4:0.5);if(S.op<=0)S.dead=1;}});
     if(this.SH){const n0=this.SH.length;this.SH=this.SH.filter(S=>!S.dead);if(this.SH.length<n0||(this.SH.length<2&&Math.random()<dt*0.3))setTimeout(()=>{if(placeKey==='fish'&&this.SH&&this.SH.length<4)this.SH.push(this.newSh());},2500+Math.random()*3000);}},
   // ---- 낚시 미니게임 ----
   ui(){let u=document.getElementById('fishUI');if(placeKey!=='fish'){if(u)u.remove();return;}
@@ -4275,7 +4280,7 @@ const Sea={pos:null,zn:'open',M:new Map(),G:null,dom:new Map(),
     if(dx<4){this.me('배 안에 던지면 안 되지.');this.paint();return;}if(p==null)p=0.87;const good=p>=0.72&&p<=0.97;let k=good?1:p<0.72?Math.max(0.25,p/0.85):1.12;
     dx*=k;dy*=k;if(!good){const j=(Math.random()-0.5)*6;dx+=j;dy-=j*0.5;}const d2=Math.hypot(dx,dy);if(d2>R.reach){dx*=R.reach/d2;dy*=R.reach/d2;if(d>R.reach&&good)setTimeout(()=>this.me('낚싯대가 거기까진 안 닿아.'),900);}
     if(!Me.d.fsH){Me.d.fsH=1;Me.save();}if(good)setTimeout(()=>{if(this.F===F)this.me(rnd(['딱 좋아!','오, 원하는 데 떨어졌다.']));},950);else if(p<0.72)setTimeout(()=>{if(this.F===F)this.me('힘이 좀 모자랐네.');},950);else setTimeout(()=>{if(this.F===F)this.me('앗, 너무 셌다.');},950);
-    F.tgt=[st.x+dx,st.y+dy/1.6];F.st='cast';F.tc=performance.now();F.tg=null;Snd.syn&&Snd.syn('swish',0.5);this.paint();this.net();
+    F.tgt=[st.x+dx,Math.max(40,st.y+dy/1.6)];if(this.onBoat(...F.tgt)){this.me('배에 걸릴 뻔했다. 바다 쪽으로 던지자.');this.paint();return;}F.st='cast';F.tc=performance.now();F.tg=null;Snd.syn&&Snd.syn('swish',0.5);this.paint();this.net();
     setTimeout(()=>{if(this.F!==F||F.st!=='cast')return;F.st='wait';F.bob=F.tgt.slice();F.tw=performance.now();Snd.syn&&Snd.syn('plop',0.5);this.ring(F.bob);this.paint();this.notice();},900);},
   ring(b){F_RING.push({x:b[0],y:b[1],t:performance.now()});},
   // 그림자가 찌를 알아챔 → 다가옴 → 툭툭 → 물거나 그냥 감
@@ -4428,6 +4433,7 @@ const Snd={ctx:null,on:true,L:{},B:{},
     else if(n==='tap')nz(0.06,1400,1.2,0.7);
     else if(n==='thud'){const s=C.createOscillator(),g=C.createGain();s.frequency.setValueAtTime(140,t);s.frequency.exponentialRampToValueAtTime(55,t+0.18);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.25);s.connect(g).connect(o);s.start(t);s.stop(t+0.3);nz(0.08,900,0.8,0.6);}
     else if(n==='ding'){[[2093,1],[2637,0.5],[4186,0.25]].forEach(([f,a])=>{const s=C.createOscillator(),g=C.createGain();s.type='sine';s.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5*a,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+1.5);s.connect(g).connect(o);s.start(t);s.stop(t+1.6);});}
+    else if(n==='oar'){[0,0.55].forEach((d0,k)=>{const dur=0.6,b=C.createBuffer(1,Math.ceil(C.sampleRate*dur),C.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++){const u=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*Math.min(1,u*1.6)),2)*(1-u)*0.8;}const s=C.createBufferSource();s.buffer=b;const f=C.createBiquadFilter();f.type='lowpass';f.Q.value=0.7;f.frequency.setValueAtTime(900,t+d0);f.frequency.exponentialRampToValueAtTime(260,t+d0+dur);const g=C.createGain();g.gain.value=k?0.6:1;s.connect(f).connect(g).connect(o);s.start(t+d0);});}
     else if(n==='swish'){const dur=0.35,b=C.createBuffer(1,Math.ceil(C.sampleRate*dur),C.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++){const u=i/d.length;d[i]=(Math.random()*2-1)*Math.sin(Math.PI*u)*0.9;}const s=C.createBufferSource();s.buffer=b;const f=C.createBiquadFilter();f.type='bandpass';f.Q.value=1.4;f.frequency.setValueAtTime(600,t);f.frequency.exponentialRampToValueAtTime(3200,t+dur);s.connect(f).connect(o);s.start(t);}
     else if(n==='splash'){nz(0.45,700,0.6,1.1);nz(0.25,2200,0.8,0.5,0.03);const s=C.createOscillator(),g=C.createGain();s.type='sine';s.frequency.setValueAtTime(500,t);s.frequency.exponentialRampToValueAtTime(140,t+0.2);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.45,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);s.connect(g).connect(o);s.start(t);s.stop(t+0.32);}
     else if(n==='reel'){nz(0.025,4200,6,0.45);nz(0.02,2600,5,0.25,0.012);}
@@ -4483,7 +4489,7 @@ const Snd={ctx:null,on:true,L:{},B:{},
     else if(placeKey==='cafe'){m={waves:[0,500],fire:[0,3000],wind:[0.04,600],trees:[0,1000],crickets:[0,3000],music:[Pub.cupM?0.26:0.32,5200,0.24]};
       this._clk=(this._clk||4)-dt;if(this._clk<0){this._clk=5+Math.random()*10;this.syn(Math.random()<0.6?'clink':'tap',0.06+Math.random()*0.07);}}
     else if(placeKey==='home')m={waves:[0.03,500],fire:[(Me.d.room&&Me.d.room.items.some(o=>o.k==='stove'))?0.16:0,1600],wind:[0.05,700],trees:[0.03,800],crickets:[0.05,1200]};
-    else if(placeKey==='sea'||placeKey==='fish'){m={waves:[placeKey==='fish'?1.15:1.0,placeKey==='fish'?16000:11000],fire:[0,18000],wind:[0.28,5000],trees:[0,1000],crickets:[0,1000]};this._ck=(this._ck||5)-dt;if(this._ck<0){this._ck=7+Math.random()*10;try{Snd.sfx('creak');}catch(e){}}}
+    else if(placeKey==='sea'||placeKey==='fish'){m={waves:[placeKey==='fish'?1.15:1.0,placeKey==='fish'?16000:11000],fire:[0,18000],wind:[0.28,5000],trees:[0,1000],crickets:[0,1000]};this._ck=(this._ck||5)-dt;if(this._ck<0){this._ck=7+Math.random()*10;try{Snd.syn&&Snd.syn('oar',0.5);}catch(e){}}}
     else if(placeKey==='camp')m={waves:[0.12,900],fire:[0,18000],wind:[0.34,900],trees:[0.2,1200],crickets:[0.3,1400]};
     else if(placeKey==='post')m={waves:[0.04,380],fire:[0,18000],wind:[0.1,1100],trees:[0.14,1600],crickets:[0.03,2000]};
     else if(placeKey==='curio')m={waves:[0.05,380],fire:[0,18000],wind:[0.06,900],trees:[0.12,1400],crickets:[0.03,2000]};
