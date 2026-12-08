@@ -527,6 +527,31 @@
   #csBody{max-height:84vh;overflow:auto;border-radius:16px;}
   #bagBtn.newc:after{content:'🔍';position:absolute;top:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:#e0574a;font-size:12px;line-height:22px;text-align:center;animation:nbP 1.4s ease-in-out infinite;} #bagBtn{position:fixed;}
   @keyframes nbP{50%{transform:scale(1.18)}}
+  #cs .mg{background:#2e2333;color:#f6ecdf;border-radius:16px;padding:14px;text-align:center;}
+  #cs .mg .hd{font-weight:700;font-size:15px;margin-bottom:8px;}
+  #cs .mgsay{background:#fff6e6;color:#5a3a2b;border-radius:12px;padding:9px 11px;margin-bottom:10px;min-height:38px;font-size:13.5px;line-height:1.45;}
+  #cs .mgdots{display:flex;align-items:center;gap:6px;justify-content:center;font-size:11px;opacity:.85;margin-bottom:8px;} #cs .mgdots i{width:9px;height:9px;border-radius:50%;background:#5c4a60;} #cs .mgdots i.on{background:#ffd27a;} #cs .mgdots i.ok{background:#8fd18f;} #cs .mgdots .mis{min-width:40px;}
+  #cs .mgdone{font-size:12px;opacity:.75;margin:2px 0;}
+  #cs .mgline{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:10px 0 12px;min-height:30px;} #cs .mgline b{background:#ffd27a;color:#4a2e1f;border-radius:8px;padding:5px 8px;font-weight:600;} #cs .mgline u{display:inline-block;width:46px;height:28px;border-bottom:2px dashed #ffd27a;text-decoration:none;}
+  #cs .mgcards{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;} #cs .mgcards button{border:0;border-radius:10px;background:#fff4e2;color:#5a3a2b;padding:9px 11px;font:inherit;font-size:14px;box-shadow:0 2px 0 #c9a57a;} #cs .mgcards button.bad{animation:mgShake .35s;background:#ffc9c0;}
+  @keyframes mgShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  #cs .mghint{font-size:11.5px;opacity:.7;margin-top:10px;line-height:1.4;}
+  #cs .mgstage{position:relative;width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;touch-action:none;user-select:none;}
+  #cs .mgbg{position:absolute;inset:0;background:url(post/post.jpg) center 92%/150% auto no-repeat;}
+  #cs .mgdark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),rgba(0,0,0,0) 0,rgba(0,0,0,0) 34px,rgba(8,5,12,.93) 64px);transition:opacity .8s;}
+  #cs .mgstage.lit .mgdark{opacity:.25;}
+  #cs .mgI{position:absolute;transform:translate(-50%,-50%);border:0;padding:0;pointer-events:none;}
+  #cs .mgI.dust{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff 0,#dfe6ff 30%,rgba(200,210,255,.5) 55%,transparent 72%);box-shadow:8px 5px 0 -8px #fff,-6px 7px 0 -8px #fff;animation:mgTw 1.1s ease-in-out infinite;}
+  #cs .mgI.btn{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0a46a,#8a5a30);box-shadow:0 0 6px rgba(255,230,180,.8);}
+  #cs .mgI.stp{width:13px;height:15px;background:#e46b5a;outline:2px dashed #fff3e0;outline-offset:-2px;box-shadow:0 0 6px rgba(255,220,200,.8);transform:translate(-50%,-50%) rotate(14deg);}
+  #cs .mgI.snd{width:4px;height:4px;border-radius:50%;background:#f0d9a0;box-shadow:6px 3px 0 #f0d9a0,-5px 4px 0 #e9cf90,2px -5px 0 #f3e0b0,0 0 8px #fff3c0;}
+  #cs .mgI.seen{filter:brightness(1.4);}
+  @keyframes mgTw{50%{transform:translate(-50%,-50%) scale(1.25);opacity:.7}}
+  #cs .mgboard{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;aspect-ratio:4/3;background:#3d2f42;border-radius:10px;padding:4px;margin-bottom:10px;transition:gap .6s,background .6s;}
+  #cs .mgboard.ok{gap:0;background:#f6edd8;}
+  #cs .mgslot{border:2px dashed #6a5870;border-radius:6px;background:transparent;padding:0;overflow:hidden;} #cs .mgboard.ok .mgslot{border-color:transparent;}
+  #cs .mgslot img,#cs .mgpc img{width:100%;height:100%;display:block;transition:transform .25s;}
+  #cs .mgtray{display:flex;gap:8px;justify-content:center;min-height:56px;} #cs .mgpc{width:76px;aspect-ratio:4/3;border:2px solid transparent;border-radius:6px;background:#463a4a;padding:0;} #cs .mgpc.on{border-color:#ffd27a;transform:translateY(-4px);}
   #cs .clueC{background:#2e2333;color:#f6ecdf;border-radius:16px;padding:14px;text-align:center;} #cs .clueC .tp{font-size:12px;opacity:.8;margin-bottom:10px;}
   #cs .clueC .pol{display:inline-block;background:#fffaf0;color:#3a2a22;padding:10px 10px 12px;width:62%;transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.4);position:relative;}
   #cs .clueC .pol:before{content:'';position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:rgba(255,230,160,.75);transform:rotate(4deg);}
@@ -809,7 +834,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1208h</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1209a</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -1660,7 +1685,7 @@ const Pay={async fx(n,toEl){const from=Me.d.sec||0;if(from<n)return false;const 
     for(let i=1;i<=steps;i++){await new Promise(r=>setTimeout(r,90));num.textContent=Math.round(from+n*i/steps).toLocaleString();Snd.syn('tick');}
     Snd.syn&&Snd.syn('ding',0.4);setTimeout(()=>{w.classList.add('out');setTimeout(()=>w.remove(),400);},900);return true;}};
 const Post={mode:'counter',tab:'l',line:'',box:{},draft:{},cur:-1,
-  async open(m){this.mode=m;this.box={};this.cur=-1;this.line=rnd(OWLP[m]);if(m==='desk'){const T=Camp.toReply();this.reTo=null;if(T.length){this.tab='r';this.reTo=T[0].id;this.draft={};this.line='답장할 편지로구나. 천천히 적어 보렴.';}}this.res=await Res.load();pstEl.classList.toggle('w',m==='window');pstEl.classList.add('on');this.render();Mail.flush().then(()=>{if(pstEl.classList.contains('on'))this.render();});},
+  async open(m){this.mode=m;this.box={};this.cur=-1;this.line=rnd(OWLP[m]);if(m==='counter'){const af=Case.after('post');if(af)this.line=af;}if(m==='desk'){const T=Camp.toReply();this.reTo=null;if(T.length){this.tab='r';this.reTo=T[0].id;this.draft={};this.line='답장할 편지로구나. 천천히 적어 보렴.';}}this.res=await Res.load();pstEl.classList.toggle('w',m==='window');pstEl.classList.add('on');this.render();Mail.flush().then(()=>{if(pstEl.classList.contains('on'))this.render();});},
   close(){this.box={};pstEl.classList.remove('on');},
   say(t){this.line=t;const e=pstBody.querySelector('.say');if(e)e.innerHTML='<b>🦉 솔부엉</b>'+esc(t);else this.render();},
   tray(filter,stamps){const P=postD(),dr=P.dr;const L=dr.map((d,i)=>[d,i]).filter(([d])=>!filter||filter(d));
@@ -2374,12 +2399,110 @@ const CASES={1:{id:1,solo:true,kind:'소문',npc:'🔮 달무리',nm:'달무리'
      '시계가 멈춘 것이 정말 누군가의 짓인지, 아니면 그저 오래된 시계의 고장인지는 아직 알 수 없다. 다만 기자가 시계탑 아래를 살폈을 때, 바닥에는 누군가 급하게 찢어 버린 듯한 종이 조각이 흩어져 있었다.',
      '본지는 주민 여러분의 제보를 기다린다. 그날 밤 무엇을 보고 들었는지, 광장 게시판이나 까치 기자에게 알려 주길 바란다.']},
   pic:'story/m1.webp',
-  res:'달무리 아저씨의 "별 보러 갔다"는 말은 사실이 아니었다. 하지만 태엽과 관련이 있는지는 아직 아무도 모른다.'}};// 수첩에 보이는 수수께끼 줄 (id 있는 것만 진짜, 나머지는 그림자 예고)
-const CS_LINE=[{id:1,no:'소문 1',ic:'🔮'},{no:'소문 2',ic:'🦉'},{no:'소문 3',ic:'🍃'},{no:'수수께끼 4',ic:'❔'},{no:'수수께끼 5',ic:'❔'},{no:'수수께끼 6',ic:'❔'}];
+  res:'달무리 아저씨의 "별 보러 갔다"는 말은 사실이 아니었다. 하지만 태엽과 관련이 있는지는 아직 아무도 모른다.',
+  no:'소문 1',sus:{pl:'curio',mk:[41.5,56.5],at:[42,72]},alLog:'달무리 아저씨가 그날 밤엔 별을 보러 갔다며 억울해했다. 근데 왠지 내 눈을 피했다.',
+  tipEnd:['실마리는 세 개래. 광장, 만물상, 절벽 위 들판… 잘 뒤져 봐!']},
+ 2:{id:2,no:'소문 2',solo:true,kind:'소문',npc:'🦉 솔부엉',nm:'솔부엉',ttl:'주소 없는 금빛 소포',
+  sus:{pl:'post',mk:[50,47],at:[46.5,68.5]},door:{pl:'plaza',mk:[79,44],at:[73.5,58]},gate:1,
+  alibi:['그날 밤? 아홉 시면 불 끄고 잔단다, 부엉.','금빛 소포? 처음 듣는구나.','…손님 소포 이야기는 우체국 규칙상 못 한단다.'],
+  alLog:'솔부엉 아저씨가 아무것도 모른다고 했다. 근데 대답이 너무 빨랐다.',alThink:'대답이 너무 빨랐어. 반짝이는 데를 찾아보자. 카페, 우체국, 해변…',
+  tes:['한밤중에 우체국 창문에 촛불이 흔들렸대.','부엉 아저씨 달력에 눈송이가 하나 그려져 있더라.','소포 선반에서 째깍째깍 소리가 났다는 애가 있어.'],
+  tipEnd:['근데 부엉 아저씨는 아무것도 모른대. 직접 가서 물어봐.','실마리는 셋. 카페, 우체국, 해변이래!'],
+  npThink:'까치가 뭔가 더 알 것 같은데.',
+  clues:[
+    {n:1,ty:'말',ic:'🗣',mi:'💤',ml:'모카곰',pl:'cafe',mk:[62,74],at:[60,64],game:'sleep',nm:'모카곰의 잠꼬대',src:'카페 카운터',tx:'"…그날 밤 자정에… 우체국 창문에 불이 켜져 있었어… 부엉 아저씨는 아홉 시면 꼭 자는데… 이상하지… 창문에 그림자가… 둘이었어… 음냐."'},
+    {n:2,ty:'물건',ic:'✨',mi:'✨',ml:'',pl:'post',mk:[66,63],at:[62,72],game:'torch',nm:'은빛 가루',src:'우체국 바닥, 소포 선반 아래',tx:'손끝에 묻어나는 은빛 가루. 어디서 많이 본 반짝임이다. 나방 날개에서 떨어지는 가루 같은…'},
+    {n:3,ty:'쪽지',ic:'📜',mi:'✨',ml:'',pl:'beach',mk:[30,55],at:[33,62],game:'torn',nm:'접수증 반쪽',src:'해변 모래사장',tx:'"받는 곳: 시계탑 / 배달일: 첫눈 오는 날" 보낸 사람 칸은 찢겨 나갔다.'}],
+  concl:'아홉 시면 잔다던 우체국에 자정까지 불이 켜져 있었고, 창문엔 그림자가 둘 비쳤다. 바닥엔 은빛 가루, 해변엔 \'첫눈 오는 날 시계탑으로\' 가는 접수증. 금빛 소포는 누군가 그날 밤 맡긴 것이다.',
+  res:'솔부엉 아저씨는 정말 몰랐던 걸까, 모르는 척한 걸까. 누가 맡겼는지, 상자 안에 뭐가 들었는지는 아직 아무도 모른다.',
+  after:'…부엉. 첫눈이 오려면 아직 멀었단다.',rw:{sec:10,sp:2},
+  np:{head:'받는 곳은 \'시계탑\'… 우체국 선반에 금빛 소포',sub:'보낸 사람 칸은 비어 있어… 솔부엉 국장 "그런 소포 접수한 적 없다"',csno:'소문 2',
+    cshow:'실마리는 말 · 물건 · 쪽지 세 가지. 카페, 우체국, 해변 어딘가에 숨어 있어요. 이번 실마리는 그냥은 안 잡힙니다.',
+    body:['이브 빌리지 우체국 소포 선반에 주인을 알 수 없는 상자 하나가 놓여 있는 것이 본지 취재 결과 확인됐다. 상자는 반짝이는 금빛 리본으로 단단히 묶여 있으며, 받는 곳에는 또박또박 \'시계탑\'이라고 적혀 있다.',
+     '보낸 사람 칸은 비어 있다. 우체국 접수 장부에도 이 소포에 대한 기록은 없다. 솔부엉 국장은 "그런 소포는 접수한 적이 없다, 부엉"이라며 고개를 저었다.',
+     '본지는 지난 소문에서 만물상 뒷문에 금빛 리본 조각이 떨어져 있었다고 보도한 바 있다. 같은 리본인지는 아직 확인되지 않았다.',
+     '시계탑에 소포를 보내는 사람은 없다. 시계탑은 주소가 아니기 때문이다. 그런데도 누군가는 시계탑 앞으로 상자를 부치려 한 것으로 보인다.',
+     '그날 밤 우체국 근처에서 무엇을 보고 들었는지, 까치 기자에게 제보 바란다. 사소한 잠꼬대라도 좋다.']},
+  pic:null}};
+const CASE_OPEN={2:'2026-12-09'};// 수첩에 보이는 수수께끼 줄 (id 있는 것만 진짜, 나머지는 그림자 예고)
+const CS_LINE=[{id:1,no:'소문 1',ic:'🔮'},{id:2,no:'소문 2',ic:'🦉'},{no:'소문 3',ic:'🍃'},{no:'수수께끼 4',ic:'❔'},{no:'수수께끼 5',ic:'❔'},{no:'수수께끼 6',ic:'❔'}];
 const NEWS_BACK=['☕ 카페: 오늘의 음료는 군밤 라테, 포춘쿠키는 덤.','🔥 해변: 어젯밤 모닥불에 걱정 12개가 탔다.','🍃 들판: 꼬마전구 세 개 교체 완료.'];
 // 테스트용 가짜 주민 게시글 (h=가진 단서, w=구하는 단서)
 const CS_FAKE=[{nm:'수딘',h:[2],w:[1]},{nm:'밍디',h:[3],w:[2]},{nm:'응비',h:[1],w:[3]},{nm:'채채',h:[],w:[1,2]}];
 const csEl=document.getElementById('cs'),csBody=document.getElementById('csBody'),csd=document.getElementById('csd');
+// ===================== 소문 미니게임 (실마리 얻기) =====================
+const MG={
+  box(h){Case.open(`<div class="mg">${h}</div>`);return csBody.querySelector('.mg');},
+  sh(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;},
+  // ☕ 졸린 모카곰: 잠꼬대 이어 붙이기 (딴소리 빼고)
+  sleep(win){const R=[{ok:['그날 밤','자정에','우체국 창문에','불이','켜져 있었어'],x:['마카롱','음냐']},{ok:['부엉 아저씨는','아홉 시면','꼭 자는데','이상하지'],x:['시나몬','우유 거품']},{ok:['창문에','그림자가','둘이었어'],x:['케이크 한 판','스읍']}];
+    let r=0,k=0,miss=0,said=[],cards=[],busy=false,line='쿨… 쿨… (모카곰이 카운터에 엎드려 졸고 있어)';
+    const deal=()=>{cards=this.sh(R[r].ok.concat(R[r].x));};deal();
+    const draw=()=>{if(r>=R.length){this.box(`<div class="hd">☕ 모카곰 · 꾸벅꾸벅 💤</div><div class="mgsay">${esc(line)}</div>${said.map(t=>`<div class="mgdone">"…${esc(t)}…"</div>`).join('')}`);return;}const el=this.box(`<div class="hd">☕ 모카곰 · 꾸벅꾸벅 💤</div><div class="mgsay">${esc(line)}</div>
+      <div class="mgdots">${R.map((_,i)=>`<i class="${i<r?'ok':i===r?'on':''}"></i>`).join('')}<span>잠꼬대 ${r+1} / ${R.length}</span><span class="mis">${'💢'.repeat(miss)}</span></div>
+      ${said.map(t=>`<div class="mgdone">"…${esc(t)}…"</div>`).join('')}
+      <div class="mgline">${R[r].ok.map((w,i)=>i<k?`<b>${esc(w)}</b>`:'<u></u>').join('')}</div>
+      <div class="mgcards">${cards.map((w,i)=>`<button data-w="${i}"${busy?' disabled':''}>${esc(w)}</button>`).join('')}</div>
+      <div class="mghint">잠꼬대를 순서대로 이어 줘. 딴소리는 빼고! 세 번 틀리면 모카곰이 깨.</div>`);
+      el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>pick(+b.dataset.w,b));};
+    const pick=(i,b)=>{if(busy)return;const w=cards[i];
+      if(w===R[r].ok[k]){k++;Snd.syn&&Snd.syn('tap');cards.splice(i,1);
+        if(k===R[r].ok.length){const t=R[r].ok.join(' ');said.push(t);line='"…'+t+'…" 음냐.';busy=true;draw();
+          setTimeout(()=>{busy=false;r++;k=0;if(r>=R.length){line='쿠울… (다시 깊이 잠들었어)';draw();setTimeout(win,900);return;}deal();line='음냐… 그리고오…';draw();},1300);return;}
+        draw();return;}
+      miss++;b.classList.add('bad');Snd.syn&&Snd.syn('buzz',0.4);
+      if(miss>=3){busy=true;line='…응? 나 뭐라 했어? (모카곰이 깼어. 잠깐 기다리면 다시 졸 거야)';draw();
+        setTimeout(()=>{r=0;k=0;miss=0;said=[];busy=false;deal();line='꾸벅… 꾸벅… 쿨…';draw();},2600);return;}
+      line=w===R[r].ok[k]?'':rnd(['음냐… 그게 아니라…','으음… 아니야아…','쩝쩝… 다시…']);k=0;deal();setTimeout(draw,350);};
+    draw();},
+  // 🔦 어둠 속 손전등: 우체국 바닥에서 은빛 가루 찾기
+  torch(win){const spots=this.sh([[18,62],[34,78],[52,66],[70,80],[84,60],[60,88],[26,88],[44,56]]);
+    const IT=[{t:'dust',say:'…은빛 가루?'},{t:'btn',say:'이건 그냥 단추네.'},{t:'stp',say:'누가 흘린 우표 조각.'},{t:'snd',say:'모래…? 해변에서 묻어 왔나.'},{t:'snd',say:'모래알이야. 여기도 있네.'},{t:'btn',say:'단추가 또 있어. 부엉 아저씨 거?'}].map((o,i)=>Object.assign(o,{x:spots[i][0],y:spots[i][1]}));
+    const el=this.box(`<div class="hd">🔦 소포 선반 아래</div><div class="mgsay" id="mgT">불이 꺼졌어. 손가락으로 끌어서 바닥을 비춰 봐.</div>
+      <div class="mgstage" id="mgS"><div class="mgbg"></div>${IT.map((o,i)=>`<button class="mgI ${o.t}" data-i="${i}" style="left:${o.x}%;top:${o.y}%"></button>`).join('')}<div class="mgdark"></div></div>
+      <div class="mghint">반짝이는 게 다 진짜는 아니야. 은빛 가루를 찾아!</div>`);
+    const S=el.querySelector('#mgS'),D=el.querySelector('.mgdark'),T=el.querySelector('#mgT');let lx=50,ly=85,done=false;
+    const mv=e=>{const r=S.getBoundingClientRect();lx=(e.clientX-r.left)/r.width*100;ly=(e.clientY-r.top)/r.height*100;D.style.setProperty('--x',lx+'%');D.style.setProperty('--y',ly+'%');};
+    D.style.setProperty('--x',lx+'%');D.style.setProperty('--y',ly+'%');
+    S.addEventListener('pointerdown',e=>{mv(e);S.setPointerCapture&&S.setPointerCapture(e.pointerId);});S.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')mv(e);});
+    S.addEventListener('pointerup',e=>{if(done)return;mv(e);const r=S.getBoundingClientRect();let best=-1,bd=1e9;IT.forEach((o,i)=>{const dx=(o.x-lx)/100*r.width,dy=(o.y-ly)/100*r.height,d=Math.hypot(dx,dy);if(d<bd){bd=d;best=i;}});
+      if(best<0||bd>26)return;const o=IT[best];T.textContent=o.say;Snd.syn&&Snd.syn('tap');S.querySelector(`[data-i="${best}"]`).classList.add('seen');
+      if(o.t==='dust'){done=true;S.classList.add('lit');setTimeout(win,1100);}});},
+  // 🧩 찢어진 접수증 맞추기
+  torn(win){const W=320,H=240,F=getComputedStyle(document.body).fontFamily,full=document.createElement('canvas');full.width=W*2;full.height=H*2;const g=full.getContext('2d');g.scale(2,2);
+    g.fillStyle='#f6edd8';g.fillRect(0,0,W,H);g.strokeStyle='#c9b48e';g.lineWidth=1;for(let y=70;y<H-20;y+=30){g.beginPath();g.moveTo(18,y+8);g.lineTo(W-18,y+8);g.stroke();}
+    g.fillStyle='#5a3a2b';g.textBaseline='alphabetic';g.font=`bold 17px ${F}`;g.fillText('이브 빌리지 우체국 · 소포 접수증',22,38);
+    g.font=`15px ${F}`;g.fillText('보낸 사람 :',22,76);g.strokeStyle='#8a7a6a';g.lineWidth=2;g.beginPath();for(let x=110;x<290;x+=8){g.lineTo(x,70+(x%16?-5:4));}g.stroke();
+    g.fillText('받는 곳 :',22,106);g.font=`bold 17px ${F}`;g.fillText('시계탑',110,106);
+    g.font=`15px ${F}`;g.fillText('배달일 :',22,136);g.font=`bold 17px ${F}`;g.fillText('첫눈 오는 날',110,136);
+    g.font=`15px ${F}`;g.fillText('무게 : 가벼움',22,166);g.fillText('취급 : 조심히',22,196);
+    g.strokeStyle='#c0392b';g.fillStyle='#c0392b';g.lineWidth=2.5;g.beginPath();g.arc(258,180,30,0,7);g.stroke();g.font=`bold 15px ${F}`;g.fillText('부엉',242,186);
+    const jag=(i)=>3+((i*37)%7);
+    const piece=(qx,qy)=>{const c=document.createElement('canvas'),w=W/2,h=H/2;c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);x.beginPath();
+      const pts=[];const N=12;
+      // 테두리: 바깥쪽은 반듯, 안쪽(찢긴 쪽)은 들쭉날쭉
+      const inR=qx===0,inB=qy===0,inL=qx===1,inT=qy===1;
+      for(let i=0;i<=N;i++)pts.push([i*w/N,inT?jag(i+qx*5):0]);
+      for(let i=1;i<=N;i++)pts.push([inR?w-jag(i+qy*3):w,i*h/N]);
+      for(let i=N-1;i>=0;i--)pts.push([i*w/N,inB?h-jag(i+qx*2+1):h]);
+      for(let i=N-1;i>0;i--)pts.push([inL?jag(i+qy*4+2):0,i*h/N]);
+      pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.save();x.clip();x.drawImage(full,qx*w*2,qy*h*2,w*2,h*2,0,0,w,h);x.restore();return c.toDataURL();};
+    const P=[[0,0],[1,0],[0,1],[1,1]].map(([a,b],i)=>({i,src:piece(a,b),rot:0}));
+    const flip=this.sh([0,1,2,3]).slice(0,3);flip.forEach(i=>P[i].rot=180);
+    let tray=this.sh([0,1,2,3]),slot=[null,null,null,null],sel=null,done=false,msg='바람에 날려 온 종잇조각이야. 맞춰 보자.';
+    const draw=()=>{const el=this.box(`<div class="hd">🧩 모래 위 종잇조각</div><div class="mgsay">${esc(msg)}</div>
+      <div class="mgboard${done?' ok':''}">${slot.map((p,k)=>`<button class="mgslot" data-s="${k}">${p!==null?`<img src="${P[p].src}" style="transform:rotate(${P[p].rot}deg)">`:''}</button>`).join('')}</div>
+      <div class="mgtray">${tray.map(p=>`<button class="mgpc${sel===p?' on':''}" data-p="${p}"><img src="${P[p].src}" style="transform:rotate(${P[p].rot}deg)"></button>`).join('')}</div>
+      <div class="mghint">조각을 누르고 → 빈칸을 눌러 놓기. 놓은 조각을 누르면 뒤집혀. 조각을 고른 채로 찬 칸을 누르면 바꿔 끼워.</div>`);
+      el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(done)return;const p=+b.dataset.p;sel=sel===p?null:p;Snd.syn&&Snd.syn('tap');draw();});
+      el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(done)return;const k=+b.dataset.s;
+        if(sel!==null){const old=slot[k];slot[k]=sel;tray=tray.filter(x=>x!==sel);if(old!==null)tray.push(old);sel=null;}
+        else if(slot[k]!==null){P[slot[k]].rot=(P[slot[k]].rot+180)%360;}
+        else return;
+        Snd.syn&&Snd.syn('page',0.3);check();draw();});};
+    const check=()=>{if(slot.every((p,k)=>p===k&&P[p].rot===0)){done=true;msg='"받는 곳: 시계탑 / 배달일: 첫눈 오는 날"… 보낸 사람 칸만 찢겨 나갔어.';setTimeout(win,2200);}
+      else if(slot.every(p=>p!==null))msg=rnd(['글씨가 이어지질 않아. 어디가 틀렸지?','거꾸로 된 조각이 있나 봐.','음… 순서가 이상해.']);};
+    draw();}};
 const Case={
   D(){return Me.d.cs||(Me.d.cs={st:null,id:1,cl:{},ht:{},done:{},post:{},roll:0});},
   st(){return Me.ready&&Me.d&&Me.d.cs?Me.d.cs.st:null;},
@@ -2390,22 +2513,24 @@ const Case={
   has(c,n){return !!this.D().cl[c.id+'-'+n];},
   got(c){return [1,2,3].filter(n=>this.has(c,n));},
   give(c,n,from){const D=this.D(),k=c.id+'-'+n;if(D.cl[k])return false;D.cl[k]={f:from||'',t:Date.now()};Me.save();
-    if(this.got(c).length===3&&!D.done[c.id]){D.done[c.id]=Date.now();if(c.id===1){const q=Quest.q(true);if(!q.grad)q.grad=Quest.today();setTimeout(()=>{try{Res.reg();Errand.check();Note.on&&Note.render();}catch(e){}},12000);}Me.save();Me.log(`실마리 세 개가 맞춰졌다. ${c.concl}`,'cs'+c.id+'_x');setTimeout(()=>think('실마리가 셋 다 모였어! 수첩 수수께끼 칸에서 맞춰 보자.'),900);}
+    if(this.got(c).length===3&&!D.done[c.id]){D.done[c.id]=Date.now();if(c.id===1){const q=Quest.q(true);if(!q.grad)q.grad=Quest.today();setTimeout(()=>{try{Res.reg();Errand.check();Note.on&&Note.render();}catch(e){}},12000);}if(c.rw&&!(D.rwd||{})[c.id]){D.rwd=D.rwd||{};D.rwd[c.id]=1;setTimeout(()=>{try{Me.addSec(c.rw.sec||0);if(c.rw.sp){const S=postD().st;S.p=(S.p||0)+c.rw.sp;}Me.save();Me.log(`${c.no}의 실마리를 다 맞췄다. 까치가 수고비로 ${c.rw.sec}초랑 펜팔 우표 ${c.rw.sp}장을 줬다.`,'cs'+c.id+'_rw');toast(`🎁 ${c.no} 해결! +${c.rw.sec}초 · 펜팔 우표 ${c.rw.sp}장`,3200);}catch(e){}},9000);}Me.save();Me.log(`실마리 세 개가 맞춰졌다. ${c.concl}`,'cs'+c.id+'_x');setTimeout(()=>think('실마리가 셋 다 모였어! 수첩 수수께끼 칸에서 맞춰 보자.'),900);}
     if(Note.on)Note.render();return true;},
   // 신문 1면이 수수께끼 기사가 되는 때: 혼자 푸는 소문은 신문을 살 때까지, 같이 푸는 건 연 그날만
+  adv(){try{const D=this.D(),n=D.id+1,c=CASES[n];if(!c||!D.done[D.id]||!CASE_OPEN[n]||Quest.today()<CASE_OPEN[n]||!Quest.post6())return;D.id=n;D.st='open';D.od=Quest.today();Me.save();}catch(e){}},
   today(){const D=this.D(),c=this.C();if(D.st!=='open'||!c||D.done[c.id])return false;return c.solo?!this.paid():D.od===Quest.today();},
   set(st){const D=this.D();D.st=st;if(st==='open')D.od=Quest.today();Me.save();this.badge();this.marks();},
+  front(){try{const D=this.D(),c=this.C(),td=Quest.today();if(D.st!=='open'||!c)return false;if(this.today())return true;const p=D.pp&&D.pp[c.id];return c.solo&&p===td;}catch(e){return false;}},
   paid(){const D=this.D();return !!(D.pp&&D.pp[this.C().id]);},
   paper(){Paper.open();},
   badge(){},
   // 지도 위 표시(❗ 같은 것)
-  marks(){document.querySelectorAll('.csMk:not(.qMk):not(.errMk),.csBird').forEach(e=>e.remove());const st=this.st();if(!st||!me)return;const c=this.C();const M=[];
+  marks(){document.querySelectorAll('.csMk:not(.qMk):not(.errMk),.csBird').forEach(e=>e.remove());if(Me.d&&Me.d.cs)this.adv();const st=this.st();if(!st||!me)return;const c=this.C();const M=[],D0=this.D(),nd=!D0.done[c.id],al=!c.gate||(D0.al&&D0.al[c.id]);
     if(placeKey==='plaza'){
-      if(this.today()&&!this.paid())M.push({at:[12,41],go:[14,58.5],ic:'🗞️',t:'오늘 신문',f:()=>News.open()});
+      if(this.today()&&!this.paid()){M.push({at:[12,41],go:[14,58.5],ic:'🗞️',t:'오늘 신문',f:()=>News.open()});D0.wt=D0.wt||{};if(!D0.wt[c.id]&&c.id>1){D0.wt[c.id]=1;Me.save();setTimeout(()=>think('마을이 좀 술렁이네. 가판대에 오늘 신문 나왔나?'),1200);}}
       if(st==='open'&&this.paid()&&!this.D().ht[c.id]&&!this.D().done[c.id]&&(c.solo||this.D().od===Quest.today()))M.push({at:[22,50],go:[20,60],ic:'🐦',t:'제보',f:()=>this.tip()});}
-    const nd=!this.D().done[c.id];
-    if(st==='open'&&nd&&this.paid()&&placeKey==='curio')M.push({at:[41.5,56.5],go:[42,72],ic:'❗',t:c.nm,f:()=>this.alibi()});
-    if(st==='open'&&nd&&this.paid())c.clues.forEach(q=>{if(q.pl===placeKey&&!this.has(c,q.n))M.push({at:q.mk,go:q.at,ic:q.mi,t:q.ml,f:()=>this.find(q)});});
+    if(st==='open'&&nd&&this.paid()&&c.door&&placeKey===c.door.pl&&D0.ht[c.id]&&!al)M.push({at:c.door.mk,go:c.door.at,ic:'❗',t:c.nm,f:()=>{const b=PLACES[placeKey].bld.find(b=>b.to===c.sus.pl);if(b)goInside(b);}});
+    if(st==='open'&&nd&&this.paid()&&c.sus&&placeKey===c.sus.pl&&(!c.gate||D0.ht[c.id]))M.push({at:c.sus.mk,go:c.sus.at,ic:'❗',t:c.nm,f:()=>this.alibi()});
+    if(st==='open'&&nd&&this.paid()&&al)c.clues.forEach(q=>{if(q.pl===placeKey&&!this.has(c,q.n))M.push({at:q.mk,go:q.at,ic:q.mi,t:q.ml,f:()=>this.find(q)});});
     M.forEach(m=>{const b=document.createElement('button');b.className='csMk';b.innerHTML=`<span>${m.ic}</span>${m.t?`<i>${esc(m.t)}</i>`:''}`;b.style.left=m.at[0]+'%';b.style.top=m.at[1]+'%';
       const stop=e=>e.stopPropagation();b.addEventListener('pointerdown',stop);b.addEventListener('pointerup',e=>{e.stopPropagation();this.walk(m.go,m.f);});tagsEl.appendChild(b);});},
   walk(p,f){if(!me||switching)return;if(Math.hypot((p[0]-me.x)*AR,p[1]-me.y)<1.6&&!me.sitting){f();return;}goTo(me,p[0],p[1]);Net.move(p[0],p[1],-1);me.onArrive=f;},
@@ -2413,12 +2538,13 @@ const Case={
   talk(nm,lines,done){let i=0;const r=()=>{csd.innerHTML=`<b>${esc(nm)}</b>${esc(lines[i])}<em>${i<lines.length-1?'▼':'닫기'}</em>`;};r();csd.classList.add('on');
     csd.onclick=()=>{i++;if(i>=lines.length){csd.classList.remove('on');csd.onclick=null;if(done)done();}else r();};},
   open(h,lock){csBody.innerHTML=h;csEl.classList.add('on');csEl.classList.toggle('lock',!!lock);},close(){csEl.classList.remove('on','lock');},
-  tip(){const c=this.C(),t=this.myT(c);this.talk('🐦 까치 · 마을 기자',['까악! 제보가 하나 들어왔어. 너한테만 말해주는 거야.',c.tes[t],c.solo?'실마리는 세 개래. 광장, 만물상, 절벽 위 들판… 잘 뒤져 봐!':'다른 사람들은 또 다른 얘기를 들었다던데? 서로 물어봐!'],()=>{const D=this.D();D.ht[c.id]=t+1;Me.save();Me.log(`까치가 나한테만 몰래 알려줬다. "${c.tes[t]}"`,'cs'+c.id+'_t');});},
-  alibi(){const c=this.C();this.talk(c.npc,c.alibi,()=>Me.log('달무리 아저씨가 그날 밤엔 별을 보러 갔다며 억울해했다. 근데 왠지 내 눈을 피했다.','cs'+c.id+'_a'));},
+  tip(){const c=this.C(),t=this.myT(c);this.talk('🐦 까치 · 마을 기자',['까악! 제보가 하나 들어왔어. 너한테만 말해주는 거야.',c.tes[t]].concat(c.tipEnd||[c.solo?'실마리는 세 개래. 잘 뒤져 봐!':'다른 사람들은 또 다른 얘기를 들었다던데? 서로 물어봐!']),()=>{const D=this.D();D.ht[c.id]=t+1;Me.save();Me.log(`까치가 나한테만 몰래 알려줬다. "${c.tes[t]}"`,'cs'+c.id+'_t');this.marks();if(c.door)setTimeout(()=>think(`${c.nm} 아저씨한테 가 봐야겠다.`),500);});},
+  after(pl){try{const D=this.D();for(const id in CASES){const c=CASES[id];if(c.after&&c.sus&&c.sus.pl===pl&&D.done[c.id]&&!(D.aft||{})[c.id]){D.aft=D.aft||{};D.aft[c.id]=1;Me.save();return c.after;}}}catch(e){}return '';},
+  alibi(){const c=this.C();this.talk(c.npc,c.alibi,()=>{Me.log(c.alLog,'cs'+c.id+'_a');const D=this.D();if(c.gate&&!(D.al&&D.al[c.id])){D.al=D.al||{};D.al[c.id]=1;Me.save();this.marks();if(c.alThink)setTimeout(()=>think(c.alThink),600);}});},
   find(q){const c=this.C();
     if(!c.solo&&this.myN(c)!==q.n){this.talk('📝 나',['…여긴 아무것도 없네. 누가 먼저 가져갔나 봐.','광장 게시판에서 구해 볼까?']);return;}
-    Snd.syn&&Snd.syn('page',0.5);
-    Me.log(`${q.src}에서 실마리를 하나 찾았다. ${q.nm}.`,'cs'+c.id+'_c'+q.n);this.give(c,q.n,'');this.marks();this.clueCard(c,q);},
+    const win=()=>{Snd.syn&&Snd.syn('page',0.5);Me.log(`${q.src}에서 실마리를 하나 찾았다. ${q.nm}.`,'cs'+c.id+'_c'+q.n);this.give(c,q.n,'');this.marks();this.clueCard(c,q);};
+    if(q.game&&MG[q.game]){MG[q.game](win);return;}win();},
   // 실마리 카드: 말풍선과 다르게 '수첩에 붙이는 사진' 느낌 + 수첩 펼치기 안내
   clueCard(c,q,from){Snd.syn&&Snd.syn('ding',0.5);document.getElementById('bagBtn').classList.add('newc');
     this.open(`<div class="clueC"><div class="tp">🔍 실마리 발견 · ${esc(c.npc)} 수수께끼</div><div class="pol"><div class="ph">${q.ic}</div><b>${esc(q.nm)}</b><i>${esc(from?from+'에게 받음':q.src)}</i></div><p>${esc(q.tx)}</p><div class="no">실마리 ${q.n} / 3 · ${this.got(c).length}개 모음</div>
@@ -2437,17 +2563,17 @@ const Case={
     const pb=csBody.querySelector('[data-a=post]');if(pb)pb.onclick=()=>{D.post[c.id]=1;Me.save();this.board();};},
   // 수첩 '수수께끼' 탭: 앞으로 펼쳐질 수수께끼는 그림자, 시작된 건 컬러
   list(){const D=Me.d.cs;
-    const it=CS_LINE.map(x=>{const c=x.id&&CASES[x.id],on=c&&D&&D.st&&D.id===c.id;
+    const it=CS_LINE.map(x=>{const c=x.id&&CASES[x.id],on=c&&D&&((D.done&&D.done[c.id])||(D.st&&D.id===c.id));
       if(!on)return `<div class="mc sh"><span>${x.ic}</span><div><b>${x.no}</b><i>아직 펼쳐지지 않은 이야기</i></div></div>`;
       const done=D.done[c.id];return `<button class="mc" data-cs="${c.id}"><span>${c.npc.split(' ')[0]}</span><div><b>${x.no} · ${esc(c.ttl)}</b><i>${done?'실마리가 맞춰졌어 ✓':'실마리 '+this.got(c).length+'/3 모으는 중'}</i></div></button>`;}).join('');
     return `<h3>마을의 수수께끼</h3><div class="sub">시계는 아직 5시 30분에 멈춰 있어</div>${it}`;},
   scrap(id){const D=Me.d.cs,c=CASES[id],done=D.done[c.id];
     const sl=c.clues.map(q=>{const x=D.cl[c.id+'-'+q.n];return x?`<div class="scr" style="--r:${(q.n-2)*2.2}deg"><div class="st">${q.ic} 실마리 ${q.n}/3</div><div class="sn">${esc(q.nm)}</div><div class="sx">${esc(q.tx)}</div><div class="sf">${esc(x.f?x.f+'에게 받음':q.src+'에서')}</div></div>`
       :`<div class="scr no"><div class="st">${q.ic} 실마리 ${q.n}/3</div><div class="sx">${c.solo?'비어 있어 · 아직 못 찾았어':'비어 있어 · 구해야 해'}</div></div>`;}).join('');
-    const ht=D.ht[c.id]?`<div class="hear">🐦 까치가 몰래 알려준 말<br>"${esc(c.tes[D.ht[c.id]-1])}"</div>`:'';
-    const pic=done?`<div class="pic">${c.pic?`<img src="${c.pic}" alt="" onerror="this.parentNode.classList.add('none');this.remove()">`:''}</div><div class="scr big"><div class="st">🧩 맞춰진 실마리</div><div class="sx">${esc(c.concl)}</div></div>`:'';
-    const stp=D.st==='open'&&!done?`<div class="csteps"><div class="${this.paid()?'ok':''}">${this.paid()?'✓':'①'} 가판대에서 오늘 신문 사기</div><div class="${this.got(c).length===3?'ok':''}">${this.got(c).length===3?'✓':'②'} 실마리 3개 모으기 (${this.got(c).length}/3)${c.solo?'':' · 못 찾은 건 게시판에서 구하기'}</div></div>`:'';
-    return `<h3><button data-bk="1">‹</button><span style="flex:1">${esc(c.kind)} 1</span></h3><div class="sub">${esc(c.ttl)} · 의심받는 사람 ${esc(c.npc)}</div>${stp}${pic}${ht}${sl}${D.st==='closed'?`<div class="hear">📋 그 뒤로 알려진 것<br>${esc(c.res)}</div>`:''}`;},
+    const hh=D.ht[c.id]?`<div class="hear">🐦 까치가 몰래 알려준 말<br>"${esc(c.tes[D.ht[c.id]-1])}"</div>`:'';
+    const pic=done?`<div class="pic">${c.pic?`<img src="${c.pic}" alt="" onerror="this.parentNode.classList.add('none');this.remove()">`:''}<em>그림 그리는 중…</em></div><div class="scr big"><div class="st">🧩 맞춰진 실마리</div><div class="sx">${esc(c.concl)}</div></div>`:'';
+    const g=c.gate,ht=!!D.ht[c.id],al=!!(D.al&&D.al[c.id]),stp=D.st==='open'&&!done&&D.id===c.id?`<div class="csteps"><div class="${this.paid()?'ok':''}">${this.paid()?'✓':'①'} 가판대에서 오늘 신문 사기</div>${g?`<div class="${ht?'ok':''}">${ht?'✓':'②'} 광장에서 까치 제보 듣기</div><div class="${al?'ok':''}">${al?'✓':'③'} ${esc(c.nm)}에게 물어보기</div>`:''}<div class="${this.got(c).length===3?'ok':''}">${this.got(c).length===3?'✓':g?'④':'②'} 실마리 3개 모으기 (${this.got(c).length}/3)${c.solo?'':' · 못 찾은 건 게시판에서 구하기'}</div></div>`:'';
+    return `<h3><button data-bk="1">‹</button><span style="flex:1">${esc(c.no||c.kind)}</span></h3><div class="sub">${esc(c.ttl)} · 의심받는 사람 ${esc(c.npc)}</div>${stp}${pic}${done&&c.res?`<div class="scr big"><div class="st">❓ 아직 모르는 것</div><div class="sx">${esc(c.res)}</div></div>`:''}${hh}${sl}`;},
   admin(k){if(!Me.test){toast('테스트 모드에서만 돼',1500);return;}const D=this.D();
     if(k==='c_open')this.set('open');if(k==='c_paid'){const D=this.D();D.pp=D.pp||{};D.pp[this.C().id]=1;Me.save();this.marks();}if(k==='c_close')this.set('closed');
     if(k==='c_reset'){delete Me.d.cs;Object.values(Me.d.diary).forEach(g=>{if(g.e)g.e=g.e.filter(x=>!(x.g&&String(x.g).startsWith('cs')));if(g.tg)Object.keys(g.tg).forEach(t=>{if(t.startsWith('cs'))delete g.tg[t];});});Me.save();this.marks();}
@@ -3115,7 +3241,7 @@ const Paper={
   no(t){if(!t||t===Quest.today()){const n=Quest.cur&&Quest.cur()||0;return Math.max(1,n-3);}return Math.max(1,this.pday(t)-3);},
   label(t){t=t||Quest.today();if(this.dated(t)){const d=new Date(t+'T12:00');return `${d.getMonth()+1}월 ${d.getDate()}일자`;}return `제 ${this.no(t)}호`;},
   issue(t){const td=Quest.today();t=t||td;
-    if(t===td){const c=Case.today()?Case.C():null;if(c&&c.np)return Object.assign({cs:1},c.np);}
+    if(t===td){const c=Case.front()?Case.C():null;if(c&&c.np)return Object.assign({cs:1},c.np);}
     if(this.dated(t))return NEWS_DAYS[t]||NEWS_POOL[((this.dIdx(t)%NEWS_POOL.length)+NEWS_POOL.length)%NEWS_POOL.length];
     const no=this.no(t);if(no===3&&CASES[1].np)return Object.assign({cs:1},CASES[1].np);
     if(NEWS_DAYS[t])return NEWS_DAYS[t];if(NEWS_NO[no])return NEWS_NO[no];return NEWS_POOL[no%NEWS_POOL.length];},
@@ -3123,7 +3249,7 @@ const Paper={
   // 지난 신문: 가판대가 열린 날(4일차)부터 어제까지
   past(){const td=Quest.today(),q=Quest.q(),L=[];let st=null;if(isHR())st=NP_EPOCH;else if(q&&q.days[4]&&q.days[4].got)st=q.days[4].gotDay||ymd(new Date(q.days[4].got));if(!st)return L;
     const d=new Date(td+'T12:00');for(let i=0;i<14;i++){d.setDate(d.getDate()-1);const k=ymd(d);if(k<st)break;L.push(k);}return L;},
-  markCase(){if(Case.today()){const cd=Case.D();cd.pp=cd.pp||{};cd.pp[Case.C().id]=1;Me.save();Case.marks();}},
+  markCase(){if(Case.today()){const cd=Case.D();cd.pp=cd.pp||{};cd.pp[Case.C().id]=Quest.today();Me.save();Case.marks();}},
   async buy(t){const td=Quest.today();t=t||td;const live=t===td;if(this.bought(t)){if(live)this.markCase();this.open(t);return 'again';}const P=live?5:NP_OLD;if((Me.d.sec||0)<P)return 'poor';
     const ok=await Pay.fx(P);if(ok===false)return 'poor';const D=Me.d.np||(Me.d.np={});D[t]=1;Me.save();
     if(live){Quest.mark('paper');this.markCase();Me.log(`가판대에서 오늘 신문을 샀다. "${this.issue().head}"`,'np_'+td);}
@@ -3147,7 +3273,7 @@ const Paper={
       <div class="low"><div class="side"><div class="lb">마을 소식</div><ul>${side}</ul><div class="lb">까치 기자 수첩</div><p class="kk">${esc(note)}</p><div id="npWish"></div></div><div class="ads"><div class="lb">광고</div>${ads}<div class="ad pz"><b>✏️ 오늘의 낱말퍼즐</b><span>가판대에서 따로 판매 (3초) · 다 풀어 오면 10초</span></div></div></div>
       <div class="foot">이브빌리지 타임스는 시간이 멈춘 마을의 유일한 일간지입니다. 오늘 신문은 내일도 오늘 신문입니다.</div></div>`;
     if(live)Wish.yesterday().then(L=>{const w=el.querySelector('#npWish');if(w&&L.length)w.innerHTML=`<div class="lb">🪙 마을 소원 <small style="font-weight:400;opacity:.6">어제 분수에서</small></div><ul>${L.map(t=>`<li>"${esc(t)}"</li>`).join('')}</ul>`;});
-    el.classList.add('on');Snd.syn&&Snd.syn('page',0.7);el.querySelector('.x').onclick=()=>{el.classList.remove('on');if(live&&I.cs&&Case.D()&&!Case.D().npTold){Case.D().npTold=1;Me.save();setTimeout(()=>Case.talk('🐦 까치 · 마을 기자',(Case.C()&&Case.C().solo?['까악! 신문 읽었지?','실마리는 마을 여기저기에 있어. 말, 물건, 쪽지. 세 개 다 찾아 봐.','광장, 만물상, 절벽 위 들판… 반짝이는 데를 잘 봐!']:['까악! 신문 읽었지?','실마리는 마을 여기저기에 있어. 말, 물건, 쪽지. 사람마다 찾을 수 있는 게 달라.','못 찾은 건 광장 게시판에 "구해요" 붙여 봐. 서로 편지로 나눌 수 있어.'])),400);}};}};
+    el.classList.add('on');Snd.syn&&Snd.syn('page',0.7);el.querySelector('.x').onclick=()=>{el.classList.remove('on');const cd=Case.D(),cc=Case.C();if(live&&I.cs&&cd&&cc&&cc.npThink&&!(cd.npt||{})[cc.id]){cd.npt=cd.npt||{};cd.npt[cc.id]=1;Me.save();setTimeout(()=>{think(cc.npThink);Case.marks();},700);}else if(live&&I.cs&&cd&&cc&&cc.id===1&&!cd.npTold){Case.D().npTold=1;Me.save();setTimeout(()=>Case.talk('🐦 까치 · 마을 기자',(Case.C()&&Case.C().solo?['까악! 신문 읽었지?','실마리는 마을 여기저기에 있어. 말, 물건, 쪽지. 세 개 다 찾아 봐.','광장, 만물상, 절벽 위 들판… 반짝이는 데를 잘 봐!']:['까악! 신문 읽었지?','실마리는 마을 여기저기에 있어. 말, 물건, 쪽지. 사람마다 찾을 수 있는 게 달라.','못 찾은 건 광장 게시판에 "구해요" 붙여 봐. 서로 편지로 나눌 수 있어.'])),400);}};}};
 // ---- 광장 게시판: 코르크판 · 압정 · 포스트잇 (쓴 사람에게 답장 + 실마리 동봉) ----
 const BOARD_RULES=['처음 보는 얼굴에게 먼저 인사하기.','모르는 사이라도 쪽지 한 장이면 아는 사이.','게시판 쪽지엔 답장해 주기. 짧아도 괜찮아요.','받은 만큼 나누기. 실마리도, 조개도.','도서관에서는 쉿.'];
 // 오래 붙어 있던 막광고들 [클래스, 위치 left%,top px,width%,회전, 내용html]
@@ -3895,7 +4021,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1208h';
+const APP_V='v1209a';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
