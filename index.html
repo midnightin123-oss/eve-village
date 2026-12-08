@@ -573,11 +573,20 @@
   .seaSpl{position:absolute;pointer-events:none;} .seaSpl i{position:absolute;width:calc(var(--z)*.22);height:calc(var(--z)*.22);border-radius:50%;background:rgba(255,255,255,.85);animation:seaSp .8s ease-out forwards;}
   .seaSpl i:nth-child(1){--dx:-1;--dy:-1.6}.seaSpl i:nth-child(2){--dx:1;--dy:-1.9}.seaSpl i:nth-child(3){--dx:-.4;--dy:-2.3}.seaSpl i:nth-child(4){--dx:.5;--dy:-1.3}
   @keyframes seaSp{0%{transform:translate(0,0);opacity:1}60%{transform:translate(calc(var(--dx)*var(--z)*.5),calc(var(--dy)*var(--z)*.5))}100%{transform:translate(calc(var(--dx)*var(--z)*.7),0);opacity:0}}
-  #fishHeld{position:absolute;pointer-events:none;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));}
+  #fishHeld{position:fixed;z-index:30;pointer-events:none;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));}
   #boxPop{position:absolute;transform:translate(-50%,-50%);pointer-events:none;color:#fff;font-weight:700;font-size:15px;text-shadow:0 2px 6px rgba(0,0,0,.5);animation:fmPop .9s ease-out;}
   #fishUI .hint{position:absolute;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));transform:translateX(-50%);color:#fff;font-size:14px;text-shadow:0 2px 6px rgba(0,0,0,.5);white-space:nowrap;}
   #rodShop{position:fixed;inset:0;z-index:14;display:none;align-items:flex-end;justify-content:center;background:rgba(20,14,26,.35);}
   #rodShop.on{display:flex;}
+  #baitBox{position:fixed;inset:0;z-index:14;display:none;align-items:flex-end;justify-content:center;background:rgba(20,14,26,.35);}
+  #baitBox.on{display:flex;}
+  #baitBox .card{width:min(94vw,420px);margin-bottom:calc(16px + env(safe-area-inset-bottom));background:#fbf4e4;color:#4a2e24;border-radius:18px;padding:14px;font-family:'Gowun Dodum',sans-serif;display:flex;flex-direction:column;gap:8px;}
+  #baitBox .hd{font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:baseline;}#baitBox .hd small{font-weight:400;font-size:12.5px;opacity:.75;}
+  #baitBox .note{font-size:12.5px;opacity:.8;}#baitBox .none{text-align:center;padding:14px;font-size:13.5px;opacity:.8;}
+  #baitBox .bc{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #e6d3b3;border-radius:14px;padding:8px 12px;text-align:left;color:inherit;font:inherit;}
+  #baitBox .bc img{width:38px;height:38px;object-fit:contain;}#baitBox .bc div{flex:1;display:flex;flex-direction:column;}#baitBox .bc span{font-size:12px;opacity:.7;}#baitBox .bc em{font-style:normal;font-weight:700;color:#c0603e;}
+  #baitBox .cl{background:none;border:0;color:#8a6a58;font:inherit;padding:6px;}
+  #fishUI .bt{background:rgba(40,28,52,.7);color:#fff4e2;border:0;border-radius:999px;padding:7px 11px;font-size:12.5px;font-family:inherit;margin-left:auto;}#fishUI .bt.empty{background:rgba(190,80,60,.85);}
   #rodShop .card{width:min(94vw,420px);margin-bottom:calc(16px + env(safe-area-inset-bottom));background:#fbf4e4;color:#4a2e24;border-radius:18px;padding:14px;font-family:'Gowun Dodum',sans-serif;}
   #rodShop .hd{font-weight:700;font-size:15px;} #rodShop .note{font-size:12.5px;opacity:.75;margin:3px 0 10px;font-style:italic;}
   #rodShop .rc{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-radius:12px;padding:8px 10px;margin-bottom:6px;background:#f1e4cb;color:inherit;font:inherit;}
@@ -906,7 +915,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1209k</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1209l</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -4126,7 +4135,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1209k';
+const APP_V='v1209l';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
@@ -4144,6 +4153,7 @@ function checkExit(){if(switching||Tut.lock)return;for(const ex of P.exits){if(i
 const SEA_OPEN=null; // 'YYYY-MM-DD' 모두에게 여는 날. 그 전엔 H 관리자 모드·테스트에서만
 const SAIL_C=['#ffffff','#f6b3c4','#ff8f7e','#ffb766','#ffe27f','#bde58f','#86d6be','#92c8ff','#a3adff','#cfa6ff','#6c5a7c','#d9504f'];
 const SAIL_P=[['n','무늬 없음'],['s','줄무늬'],['d','물방울'],['c','체크'],['h','반반']];
+const BAIT={shell_w:10,shell_p:12,shell_v:16};
 const RODS=[null,{n:'대나무 낚싯대',p:20,reach:32,win:0.95,tol:1.0,line:'가볍고 손에 착 붙어. 대신 멀리는 못 던져.'},
   {n:'은빛 릴 낚싯대',p:60,reach:42,win:1.1,tol:1.3,line:'릴이 달려서 버티는 힘이 좋아. 멀리까지 던져져.'},
   {n:'별빛 낚싯대',p:150,reach:52,win:1.25,tol:1.6,line:'밤하늘 조각으로 만들었대. 귀한 게 잘 문다더라. 아마도.'}];
@@ -4152,13 +4162,31 @@ const ROD_A={"1s":[0.045,0.985,0.983,0.002,468,889],"1b":[0.031,0.974,0.993,0.08
 const SEA_ZN={near:'해변 가까운 얕은 물',open:'먼 바다',light:'등대 아래',rock:'바위 근처'};
 const SH_SZ={s:0.6,m:0.85,l:1.15,x:1.5};
 // ⚠️ 임시 물고기: 종류·이름·농담은 현디랑 정해서 바꿀 것 (sz=그림자 크기)
-const FISH_TMP=[
-  {k:'t1',ic:'🐟',n:'임시 물고기 A',z:['near','open','rock'],cm:[10,22],w:10,sz:'s',brag:'임시 물고기 A 잡았다! …이름은 아직 없대.'},
-  {k:'t2',ic:'🐠',n:'임시 물고기 B',z:['near','rock'],cm:[8,16],w:8,sz:'s',brag:'임시 물고기 B 잡았다! 작지만 꿈은 커.'},
-  {k:'t3',ic:'🐡',n:'임시 물고기 C',z:['open','rock'],cm:[14,30],w:6,sz:'m',brag:'임시 물고기 C 잡았다! 볼이 빵빵하네.'},
-  {k:'t4',ic:'🐟',n:'임시 큰 물고기 D',z:['open','light'],cm:[40,80],w:4,sz:'l',big:1,pull:1,brag:'임시 큰 물고기 D 잡았다! 팔 빠지는 줄.'},
-  {k:'t5',ic:'🦑',n:'임시 물고기 E',z:['light','open'],cm:[20,45],w:3,sz:'m',big:1,pull:0.8,brag:'임시 물고기 E 잡았다! 다리가 몇 개야.'},
-  {k:'t6',ic:'🐋',n:'임시 귀한 물고기 F',z:['light'],cm:[90,150],w:1,sz:'x',big:1,pull:1.4,rare:1,brag:'임시 귀한 물고기 F 잡았다!! 이건 자랑해야 해.'}];
+// 물고기 (그림: sea/f/<k>.webp · 모두 왼쪽을 봄) — nc:요리 불가, junk:잡동사니
+const FISH=[
+  {k:'anchovy',n:'멸치',z:['near','open'],cm:[6,12],w:12,sz:'s',brag:'멸치 잡았다! 작다고 무시하지 마. 국물의 주인공이야.'},
+  {k:'goby',n:'망둥어',z:['near','rock'],cm:[10,20],w:10,sz:'s',brag:'망둥어 잡았다! 아무거나 다 무는 애래.'},
+  {k:'puffer',n:'졸복',z:['near','rock'],cm:[10,18],w:7,sz:'s',nc:1,brag:'졸복 잡았다! 졸린 얼굴로 화내는 중.'},
+  {k:'crab',n:'꽃게',z:['rock','near'],cm:[8,16],w:7,sz:'s',brag:'꽃게 잡았다! 옆으로 도망가려다 걸렸다.'},
+  {k:'filefish',n:'쥐치',z:['rock','open'],cm:[15,25],w:7,sz:'s',brag:'쥐치 잡았다! 표정이 월요일 아침이야.'},
+  {k:'rockfish',n:'볼락',z:['rock'],cm:[15,28],w:7,sz:'m',brag:'볼락 잡았다! 볼이 발그레하네.'},
+  {k:'ureok',n:'우럭',z:['rock'],cm:[25,45],w:6,sz:'m',big:1,pull:0.8,brag:'우럭 잡았다! 위장 무늬인데 들켰지.'},
+  {k:'scorpion',n:'쏨뱅이',z:['rock'],cm:[15,30],w:5,sz:'m',brag:'쏨뱅이 잡았다! 성격 있어 보여. 가시 조심.'},
+  {k:'octopus',n:'문어',z:['rock'],cm:[40,90],w:3,sz:'m',big:1,pull:1.1,brag:'문어 잡았다! 다리 여덟 개로 버티더라.'},
+  {k:'mackerel',n:'고등어',z:['open'],cm:[25,40],w:10,sz:'m',brag:'고등어 잡았다! 등 무늬 파도 같아.'},
+  {k:'hairtail',n:'갈치',z:['open','light'],cm:[60,120],w:5,sz:'m',big:1,pull:0.9,brag:'갈치 잡았다! 은빛 칼 같은 애.'},
+  {k:'yellowtail',n:'방어',z:['open'],cm:[50,90],w:3,sz:'l',big:1,pull:1.2,brag:'방어 잡았다! 겨울 방어는 못 참지.'},
+  {k:'squid',n:'꼴뚜기',z:['light','open'],cm:[8,15],w:6,sz:'s',brag:'꼴뚜기 잡았다! 어물전 망신은 안 시킬게.'},
+  {k:'flying',n:'날치',z:['open','light'],cm:[20,35],w:4,sz:'m',brag:'날치 잡았다! 날다가 잡혔대.'},
+  {k:'seabream',n:'참돔',z:['open','light'],cm:[40,70],w:3,sz:'l',big:1,pull:1.1,brag:'참돔 잡았다! 바다의 왕자님 표정이 시큰둥.'},
+  {k:'flounder',n:'광어',z:['near','open'],cm:[35,70],w:4,sz:'l',big:1,pull:0.9,brag:'광어 잡았다! 눈이 한쪽에 몰려 있어.'},
+  {k:'tuna',n:'참치',z:['light'],cm:[100,200],w:1,sz:'x',big:1,pull:1.5,rare:1,brag:'참치 잡았다!! 팔 빠지는 줄. 이건 자랑해야 해.'},
+  {k:'sunfish',n:'개복치',z:['light','open'],cm:[120,250],w:1,sz:'x',big:1,pull:1.2,rare:1,brag:'개복치 잡았다!! 놀라지 마, 쟤 쉽게 놀라.'},
+  {k:'jelly',n:'별빛 해파리',z:['light'],cm:[10,25],w:3,sz:'s',nc:1,brag:'별빛 해파리 건졌다! 몸속에 별이 떠 있어.'},
+  {k:'smelt',n:'눈꽃 빙어',z:['light'],cm:[10,15],w:2,sz:'s',rare:1,brag:'눈꽃 빙어 잡았다! 비늘에 눈송이가 박혀 있어.'},
+  {k:'boot',n:'장화',z:['near','open'],cm:[0,0],w:3,sz:'s',nc:1,junk:1,brag:'…장화 낚았다. 한 짝만. 주인 찾습니다.'},
+  {k:'bottle',n:'유리병',z:['near','open','rock'],cm:[0,0],w:2,sz:'s',nc:1,junk:1,img:'items/bottle.webp',brag:'유리병 낚았다! 안에 쪽지가 있다. 노을범한테 따 달라고 하자.'}];
+FISH.forEach(f=>{f.img=f.img||('sea/f/'+f.k+'.webp');});
 const Sea={pos:null,zn:'open',M:new Map(),G:null,dom:new Map(),
   open(){try{return !!SEA_OPEN&&Quest.today()>=SEA_OPEN&&Quest.post6();}catch(e){return false;}},
   can(){return isHR()||!!Me.test||this.open();},
@@ -4238,7 +4266,7 @@ const Sea={pos:null,zn:'open',M:new Map(),G:null,dom:new Map(),
     },
   back(){if(switching)return;this.stopFx();const p=this.pos||[40,74];travel(null,null,()=>{enter('sea',p,[p[0]+5,p[1]-5]);this.F=null;this.net();},500);},
   // ---- 물고기 그림자 ----
-  pick(){const lv=(Me.d.rod||1),L=FISH_TMP.filter(f=>f.z.includes(this.zn)&&(!f.rare||lv>=2));let tot=0;const W=L.map(f=>{const w=f.w*(f.rare||f.big?1+(lv-1)*0.5:1);tot+=w;return w;});let r=Math.random()*tot;for(let i=0;i<L.length;i++){r-=W[i];if(r<=0)return L[i];}return L[0];},
+  pick(){const lv=(Me.d.rod||1),L=FISH.filter(f=>f.z.includes(this.zn)&&(!f.rare||lv>=2));let tot=0;const W=L.map(f=>{const w=f.w*(f.rare||f.big?1+(lv-1)*0.5:1);tot+=w;return w;});let r=Math.random()*tot;for(let i=0;i<L.length;i++){r-=W[i];if(r<=0)return L[i];}return L[0];},
   bA:null,
   boatAlpha(){if(this.bA)return this.bA;const img=rtex('b_boatc').image;if(!img||!img.width)return null;const W=96,H=Math.round(96*img.height/img.width),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(img,0,0,W,H);
     try{const d=g.getImageData(0,0,W,H).data;this.bA={W,H,a:d};}catch(e){return null;}return this.bA;},
@@ -4255,14 +4283,22 @@ const Sea={pos:null,zn:'open',M:new Map(),G:null,dom:new Map(),
     if(this.SH){const n0=this.SH.length;this.SH=this.SH.filter(S=>!S.dead);if(this.SH.length<n0||(this.SH.length<2&&Math.random()<dt*0.3))setTimeout(()=>{if(placeKey==='fish'&&this.SH&&this.SH.length<4)this.SH.push(this.newSh());},2500+Math.random()*3000);}},
   // ---- 낚시 미니게임 ----
   ui(){let u=document.getElementById('fishUI');if(placeKey!=='fish'){if(u)u.remove();return;}
-    if(!u){u=document.createElement('div');u.id='fishUI';u.innerHTML=`<div class="top"><span class="zn"></span><button class="bk">🚣 자리 옮기기</button></div><div class="hint"></div><div class="aimG"><s></s><i></i></div><div class="ten"><i></i><b></b></div><div class="reel"><div class="wh"><i></i></div><span>빙글빙글 돌려서 감기</span></div><button class="big"></button>`;document.body.appendChild(u);
-      u.querySelector('.bk').onclick=()=>this.back();const B=u.querySelector('.big');
+    if(!u){u=document.createElement('div');u.id='fishUI';u.innerHTML=`<div class="top"><span class="zn"></span><button class="bt"></button><button class="bk">🚣 자리 옮기기</button></div><div class="hint"></div><div class="aimG"><s></s><i></i></div><div class="ten"><i></i><b></b></div><div class="reel"><div class="wh"><i></i></div><span>빙글빙글 돌려서 감기</span></div><button class="big"></button>`;document.body.appendChild(u);
+      u.querySelector('.bk').onclick=()=>this.back();u.querySelector('.bt').onclick=()=>this.baitBox();const B=u.querySelector('.big');
       const RL=u.querySelector('.reel .wh');let ra=null;const ang=e=>{const r=RL.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2));};
       RL.addEventListener('pointerdown',e=>{e.preventDefault();RL.setPointerCapture&&RL.setPointerCapture(e.pointerId);ra=ang(e);});
       RL.addEventListener('pointermove',e=>{if(ra==null)return;const a=ang(e);let d=a-ra;d=Math.atan2(Math.sin(d),Math.cos(d));ra=a;this.crank(d);});
       ['pointerup','pointercancel'].forEach(k=>RL.addEventListener(k,()=>{ra=null;}));
       B.addEventListener('pointerdown',e=>{e.preventDefault();this.down();});B.addEventListener('pointerup',e=>{e.preventDefault();this.up();});B.addEventListener('pointerleave',()=>{if(this.F&&this.F.hold)this.up();});}
-    const R=this.rod();u.querySelector('.zn').textContent=`${SEA_ZN[this.zn]||'바다'} · ${R?R.n:''}`;this.paint();},
+    const R=this.rod();u.querySelector('.zn').textContent=`${SEA_ZN[this.zn]||'바다'} · ${R?R.n:''}`;this.baitTag();this.paint();},
+  baitTag(){const b=document.querySelector('#fishUI .bt');if(!b)return;const n=Me.d.bait||0;b.textContent='🦪 미끼 '+n;b.classList.toggle('empty',!n);},
+  // 조개살 발라서 미끼통 채우기
+  baitBox(){Snd.syn&&Snd.syn('tap');let el=document.getElementById('baitBox');if(!el){el=document.createElement('div');el.id='baitBox';document.body.appendChild(el);el.addEventListener('pointerup',e=>{if(e.target===el&&performance.now()-(el._t||0)>450)el.classList.remove('on');});}
+    el._t=performance.now();
+    const bag=Me.d.bag||{},has=Object.keys(BAIT).filter(k=>bag[k]>0),n=Me.d.bait||0;
+    el.innerHTML=`<div class="card"><div class="hd">🦪 미끼통 <small>남은 미끼 ${n}번</small></div><div class="note">조개 하나 바르면 미끼가 통에 채워져. 물고기가 물면 하나씩 줄어.</div>${has.length?has.map(k=>`<button class="bc" data-b="${k}"><img src="${ITEMS[k].img||('items/'+k+'.webp')}" alt="" onerror="this.style.visibility='hidden'"><div><b>${esc(ITEMS[k].name)}</b><span>${bag[k]}개 있음</span></div><em>+${BAIT[k]}번</em></button>`).join(''):'<div class="none">조개가 없네… 해변에서 주워 오자.</div>'}<button class="cl">닫기</button></div>`;
+    el.classList.add('on');el.querySelector('.cl').onclick=()=>el.classList.remove('on');
+    el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const k=b.dataset.b;if(!((Me.d.bag||{})[k]>0))return;Me.addItem(k,-1);Me.d.bait=(Me.d.bait||0)+BAIT[k];Me.save();Snd.syn&&Snd.syn('plop',0.5);this.baitTag();this.baitBox();if(!this._btold){this._btold=1;setTimeout(()=>{el.classList.remove('on');this.me(`조개살 발라서 미끼통 채웠다. ${Me.d.bait}번은 넉넉하겠어.`);},500);}});},
   paint(){const u=document.getElementById('fishUI');if(!u||!this.F)return;const F=this.F,B=u.querySelector('.big'),H=u.querySelector('.hint');
     const L={wait:'줄 걷기',bite:'지금!'};B.textContent=L[F.st]||'';B.style.display=L[F.st]?'block':'none';B.classList.toggle('hot',F.st==='bite');
     H.textContent=F.st==='idle'&&!Me.d.fsH?'던지고 싶은 곳을 꾹 누르고, 게이지가 노란 칸일 때 떼기':F.st==='reel'&&!Me.d.fsR?'릴을 빙글빙글 돌려! 줄이 빨개지면 잠깐 멈추기':'';
@@ -4270,6 +4306,7 @@ const Sea={pos:null,zn:'open',M:new Map(),G:null,dom:new Map(),
   me(t){say(me,t);},
   // 물을 눌렀을 때
   aimDown(e){const F=this.F;if(!F||placeKey!=='fish'||F.st!=='idle'||switching)return;const nx=(e.clientX+panX)/SW*100,ny=(e.clientY+panY)/SH*100;if(ny<36||nx<P.seats[0].x+4)return;
+    if(!(Me.d.bait>0)){this.me('미끼가 없네… 조개살부터 발라야겠다.');this.baitBox();return;}
     F.st='aim';F.aim=[nx,ny];F.t0=performance.now();const g=document.querySelector('#fishUI .aimG');if(g){g.style.left=Math.min(innerWidth-30,e.clientX+26)+'px';g.style.top=(e.clientY-60)+'px';}this.paint();},
   tapWater(nx,ny){const F=this.F;if(!F||placeKey!=='fish')return;if(F.st==='aim'){const u=((performance.now()-F.t0)/1100)%2,p=u<1?u:2-u;F.st='idle';this.cast(F.aim[0],F.aim[1],p);return;}if(F.st==='idle'){return;}if(F.st==='bite'){this.hook();return;}if(F.st==='wait'){this.down();}},
   down(){const F=this.F;if(!F)return;
@@ -4292,7 +4329,7 @@ const Sea={pos:null,zn:'open',M:new Map(),G:null,dom:new Map(),
       for(let i=0;i<n;i++){setTimeout(()=>{if(!ok()||F.tg!==S)return;S.st='nib';F.nib=performance.now();Snd.syn&&Snd.syn('plop',0.16);try{navigator.vibrate&&navigator.vibrate(25);}catch(e){}},t);t+=650+Math.random()*900;}
       setTimeout(()=>{if(!ok()||F.tg!==S)return;
         if(Math.random()<leaveP){S.st='leave';S.a=S.ang+Math.PI+(Math.random()-0.5);F.tg=null;this.me(rnd(['…그냥 가 버렸다.','툭툭 하더니 흥 하고 가네.','간만 보고 갔어.']));setTimeout(()=>{if(ok())this.notice();},1200);return;}
-        F.st='bite';F.tb=performance.now();Snd.syn&&Snd.syn('splash',0.7);try{navigator.vibrate&&navigator.vibrate(S.f.big?200:110);}catch(e){}this.paint();this.net();
+        F.st='bite';F.tb=performance.now();Me.d.bait=Math.max(0,(Me.d.bait||0)-1);Me.save();this.baitTag();Snd.syn&&Snd.syn('splash',0.7);try{navigator.vibrate&&navigator.vibrate(S.f.big?200:110);}catch(e){}this.paint();this.net();
         setTimeout(()=>{if(this.F===F&&F.st==='bite'){S.st='flee';S.a=Math.random()*6.28;F.tg=null;this.miss('놓쳤다… 눈 깜빡할 새에.');}},this.rod().win*1000);},t);},500+Math.random()*900);},
   miss(t){const F=this.F;F.st='miss';this.me(t);this.paint();this.net();setTimeout(()=>{if(this.F===F){F.st='idle';F.bob=null;this.paint();this.net();}},1100);},
   hook(){const F=this.F,S=F.tg;if(!S)return;F.fish=S.f;S.dead=1;Snd.syn&&Snd.syn('splash',0.5);if(F.fish.big){F.st='reel';F.T=0.25;F.G=0;F.hold=0;F.ra=0;F.spk=performance.now()+900;this.me('걸렸다! 크다…!');this.paint();this.net();this.reelLoop();}else this.got();},
@@ -4306,9 +4343,9 @@ const Sea={pos:null,zn:'open',M:new Map(),G:null,dom:new Map(),
       if(F.T>=1){this.miss('툭… 줄이 끊어졌다.');return;}if(F.G>=1){this.got();return;}requestAnimationFrame(step);};requestAnimationFrame(step);},
   // 잡았다: 첨벙 → 번쩍 들어 올리고 자랑 → 아이스박스에 쏙
   got(){const F=this.F,f=F.fish,cm=Math.round(f.cm[0]+Math.random()*(f.cm[1]-f.cm[0]));F.st='lift';F.tl=performance.now();F.cm=cm;{const st=P.seats[0];setTimeout(()=>{if(this.F===F)faceTo(me,st.x-4,st.y+40);},350);}F.from=F.bob.slice();F.bob=null;Snd.syn&&Snd.syn('splash',0.8);this.paint();
-    const D=Me.d.fdex||(Me.d.fdex={}),e=D[f.k]||(D[f.k]={n:0,max:0}),first=!e.n;e.n++;e.max=Math.max(e.max,cm);const L=Me.d.fsh||(Me.d.fsh=[]);L.push({k:f.k,cm,t:Date.now(),z:this.zn});if(L.length>200)L.shift();Me.save();
-    Me.log(`바다(${SEA_ZN[this.zn]})에서 ${f.n}(${cm}cm)를 잡았다.`,'fish'+Date.now());this.cg={n:f.n,t:Date.now()};this.net();
-    setTimeout(()=>{if(this.F===F){say(me,`${f.brag} (${cm}cm)`);if(first)setTimeout(()=>toast(`📖 처음 잡은 물고기! ${f.n}`,2200),600);}},700);
+    if(f.k==='bottle')Me.addItem('bottle',1);const D=Me.d.fdex||(Me.d.fdex={}),e=D[f.k]||(D[f.k]={n:0,max:0}),first=!e.n;e.n++;e.max=Math.max(e.max,cm);const L=Me.d.fsh||(Me.d.fsh=[]);L.push({k:f.k,cm,t:Date.now(),z:this.zn});if(L.length>200)L.shift();Me.save();
+    Me.log(f.junk?`바다(${SEA_ZN[this.zn]})에서 ${josa(f.n,'을','를')} 건졌다.`:`바다(${SEA_ZN[this.zn]})에서 ${f.n}(${cm}cm)를 잡았다.`,'fish'+Date.now());this.cg={n:f.n,t:Date.now()};this.net();
+    setTimeout(()=>{if(this.F===F){say(me,f.junk?f.brag:`${f.brag} (${cm}cm)`);if(first)setTimeout(()=>toast(f.junk?`📖 처음 건진 것! ${f.n}`:`📖 처음 잡은 물고기! ${f.n}`,2200),600);}},700);
     setTimeout(()=>{if(this.F===F){F.st='stow';F.ts=performance.now();Snd.syn&&Snd.syn('plop',0.35);}},3200);
     setTimeout(()=>{if(this.F===F){faceTo(me,...P.seats[0].look);F.st='idle';F.box=performance.now();Snd.syn&&Snd.syn('tap',0.5);this.paint();this.net();}},4100);},
   stopFx(){const s=document.getElementById('fishSvg');if(s)s.remove();['rodImg','fishHeld'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove();});},
@@ -4344,7 +4381,7 @@ const Sea={pos:null,zn:'open',M:new Map(),G:null,dom:new Map(),
     svg.innerHTML='<defs><filter id="fsb"><feGaussianBlur stdDeviation="2.2"/></filter></defs>'+h;
     // 잡은 물고기: 물 → 머리 위 → 아이스박스
     let fe=document.getElementById('fishHeld');const fish=F.fish;
-    if((F.st==='lift'||F.st==='stow')&&fish){if(!fe){fe=document.createElement('div');fe.id='fishHeld';document.getElementById('fxTop').appendChild(fe);}fe.textContent=fish.ic;fe.style.fontSize=(s*0.32*(SH_SZ[fish.sz]*0.8+0.4))+'px';
+    if((F.st==='lift'||F.st==='stow')&&fish){if(!fe){fe=document.createElement('div');fe.id='fishHeld';document.getElementById('fxTop').appendChild(fe);}if(fe.dataset.k!==fish.k){fe.dataset.k=fish.k;fe.innerHTML=`<img src="${fish.img}" alt="" style="width:100%;display:block">`;}fe.style.width=(s*0.8*(SH_SZ[fish.sz]*0.75+0.35))+'px';
       me.bn.Head.getWorldPosition(v);const Hx=v.x,Hy=-v.y-s*0.42;let x,y,r=0;
       if(F.st==='lift'){const u=Math.min(1,(now-F.tl)/700),[fx,fy]=this.P(...F.from);x=fx+(Hx-fx)*u;y=fy+(Hy-fy)*u-Math.sin(u*Math.PI)*s*0.5;r=(1-u)*-40+Math.sin(now/120)*(u>=1?6:0);}
       else{const u=Math.min(1,(now-F.ts)/900),c=this.boatPt(0.16,0.42)||[Hx,Hy+s];x=Hx+(c[0]-Hx)*u;y=Hy+(c[1]-Hy)*u-Math.sin(u*Math.PI)*s*0.6;r=u*200;fe.style.opacity=u>0.92?(1-u)*12:1;}
