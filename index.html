@@ -915,7 +915,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1209l</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1209m</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -1308,6 +1308,7 @@ function goTo(c,x,y,seat){
   const p=findPath(c.x,c.y,gx,gy);if(p&&p.length){if(seat)p[p.length-1]=[gx,gy];c.path=p;c.target=p[0];}else{c.path=null;c.target=null;if(seat)startSit(c);}}
 /* ===================== 3-b. 가려짐: 그림 조각을 깊이 순서대로 덮기 ===================== */
 let occGroup=new THREE.Group();scene.add(occGroup);const texCache={};
+function dropGroup(g,mats){scene.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(mats&&o.material&&o.material.dispose)o.material.dispose();});}
 function mapTex(key){if(!texCache[key]){const t=new THREE.TextureLoader().load(window.MAPS[key]);t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearFilter;texCache[key]=t;}return texCache[key];}
 const bldHit={};function bldAlpha(b,u,v){const key='b_'+b.img;let d=bldHit[key];const img=rtex(key).image;
   if(!d){if(!img||!img.width)return true;const cv=document.createElement('canvas');cv.width=128;cv.height=Math.max(1,Math.round(128*img.height/img.width));const g=cv.getContext('2d');g.drawImage(img,0,0,cv.width,cv.height);
@@ -1317,7 +1318,7 @@ let bldGroup=new THREE.Group();scene.add(bldGroup);let shadowTex=null;
 function getShadowTex(){if(shadowTex)return shadowTex;const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');const gr=g.createRadialGradient(64,64,4,64,64,64);
   gr.addColorStop(0,'rgba(30,12,24,0.55)');gr.addColorStop(0.6,'rgba(30,12,24,0.28)');gr.addColorStop(1,'rgba(30,12,24,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);shadowTex=new THREE.CanvasTexture(cv);return shadowTex;}
 const bldMat={};
-function buildBld(){scene.remove(bldGroup);bldGroup=new THREE.Group();scene.add(bldGroup);if(!P.bld)return;
+function buildBld(){dropGroup(bldGroup);bldGroup=new THREE.Group();scene.add(bldGroup);if(!P.bld)return;
   P.bld.forEach(b=>{const key='b_'+b.img;const tex=rtex(key);
     const tk=b.tint?key+b.tint+(b.dim?'d':''):key;
     const mat=bldMat[tk]||(bldMat[tk]=new THREE.ShaderMaterial({uniforms:{uMap:{value:tex},uTint:{value:new THREE.Vector3(...(b.tint?hexN(b.tint):[1,1,1]))},uAmt:{value:b.tint?1:0},uDim:{value:b.dim?1:0}},transparent:true,depthWrite:true,side:THREE.DoubleSide,
@@ -1339,7 +1340,7 @@ function buildBld(){scene.remove(bldGroup);bldGroup=new THREE.Group();scene.add(
     s.position.set(b.cx/100*SW+w*0.02,-(b.by/100*SH-hh*0.05),-3.45e6);if(!b.noShadow)bldGroup.add(s);
     if(!(tex.image&&tex.image.width)){const t0=tex;const chk=setInterval(()=>{if(t0.image&&t0.image.width){clearInterval(chk);if(P.bld&&P.bld.includes(b))buildBld();}},150);}});}
 let candleGroup=new THREE.Group();scene.add(candleGroup);
-function buildCandles(){scene.remove(candleGroup);candleGroup=new THREE.Group();scene.add(candleGroup);if(!P.candles)return;
+function buildCandles(){dropGroup(candleGroup,true);candleGroup=new THREE.Group();scene.add(candleGroup);if(!P.candles)return;
   const mat=new THREE.ShaderMaterial({uniforms:{uMap:{value:rtex(P.floatTex||'candles')}},transparent:true,depthWrite:false,
     vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:'uniform sampler2D uMap;varying vec2 vUv;void main(){vec4 c=texture2D(uMap,vUv);if(c.a<0.02)discard;gl_FragColor=c;}'});
@@ -1347,13 +1348,14 @@ function buildCandles(){scene.remove(candleGroup);candleGroup=new THREE.Group();
     uv.setXY(0,k.u0,1-k.v0);uv.setXY(1,k.u1,1-k.v0);uv.setXY(2,k.u0,1-k.v1);uv.setXY(3,k.u1,1-k.v1);uv.needsUpdate=true;
     const m=new THREE.Mesh(g,mat);const cx=(k.x+k.w/2)/100*SW,cy=(k.y+k.h/2)/100*SH;m.position.set(cx,-cy,61/100*SH*ZK);m.userData={by:-cy,ph:i*1.73,sp:0.7+((i*37)%10)/25,amp:P.floatAmp||1,rot:!!P.floatTex};candleGroup.add(m);});}
 function bobCandles(t){candleGroup.children.forEach(m=>{const u=m.userData;m.position.y=u.by+(Math.sin(t*u.sp+u.ph)*SH*0.0042+Math.sin(t*u.sp*2.3+u.ph)*SH*0.0011)*u.amp;if(u.rot)m.rotation.z=Math.sin(t*u.sp*0.7+u.ph)*0.08;});}
-function buildOcc(){buildCandles();buildBld();scene.remove(occGroup);occGroup=new THREE.Group();scene.add(occGroup);
-  const mat=new THREE.ShaderMaterial({uniforms:Object.assign({uMap:{value:rtex(P.img)},uMask:{value:rtex('mask_'+P.img)}},VIDU,DOF),
+const occMat={};
+function buildOcc(){buildCandles();buildBld();dropGroup(occGroup);occGroup=new THREE.Group();scene.add(occGroup);
+  const mk=P.img+'|'+(P.dof?1:0);const mat=occMat[mk]||(occMat[mk]=new THREE.ShaderMaterial({uniforms:Object.assign({uMap:{value:rtex(P.img)},uMask:{value:rtex('mask_'+P.img)}},VIDU,DOF),
     vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`uniform sampler2D uMap,uMask;varying vec2 vUv;
 ${VID_GLSL}
 ${DOF_GLSL}
- void main(){if(texture2D(uMask,vUv).g<0.5)discard;gl_FragColor=vec4(vidMix(dofS(uMap,vUv),vUv),1.);}`});
+ void main(){if(texture2D(uMask,vUv).g<0.5)discard;gl_FragColor=vec4(vidMix(dofS(uMap,vUv),vUv),1.);}`}));
   (P.occ||[]).forEach(o=>{const sh=new THREE.Shape(o.p.map(([x,y])=>new THREE.Vector2(x/100*SW,-y/100*SH)));const g=new THREE.ShapeGeometry(sh);
     const pos=g.attributes.position,uv=[];for(let i=0;i<pos.count;i++){uv.push(pos.getX(i)/SW,1+pos.getY(i)/SH);}g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
     const m=new THREE.Mesh(g,mat);m.position.z=o.b/100*SH*ZK;occGroup.add(m);});}
@@ -2475,8 +2477,9 @@ const Home={edit:false,sel:null,drag:null,host:null,
     if(m&&(m!==this.mode(o)||on!==(o.on||null))){o.m=m;if(on)o.on=on;else delete o.on;d.dx=0;d.dy=m==='wall'?-this.dims(o).h*0.5:0;}
     const ox=o.x,oy=o.y;o.x=q(px-d.dx);o.y=q(py-d.dy);this.clamp(o);this.magnet(o);
     for(const c of d.kids){c.p.x=c.x+(o.x-d.x);c.p.y=c.y+(o.y-d.y);}
-    const ok=this.ok(o);this.build();buildOcc();this.hi(ok);},
-  up(){const d=this.drag;if(!d)return;this.drag=null;const o=d.o;if(!this.ok(o)){o.x=d.x;o.y=d.y;if(d.m)o.m=d.m;else delete o.m;if(d.on)o.on=d.on;else delete o.on;for(const c of d.kids){c.p.x=c.x;c.p.y=c.y;}if(d.moved)say(me,'거긴 놓을 수 없어');}else if(d.moved)Snd.syn('tap');this.refresh();}};
+    const key=o.x+','+o.y+','+(o.m||'')+','+(o.on||'');if(key===d.lk)return;d.lk=key;
+    if(d.raf)return;d.raf=requestAnimationFrame(()=>{d.raf=0;if(this.drag!==d)return;const ok=this.ok(o);this.build();buildBld();this.hi(ok);});},
+  up(){const d=this.drag;if(!d)return;this.drag=null;if(d.raf){cancelAnimationFrame(d.raf);d.raf=0;}const o=d.o;if(!this.ok(o)){o.x=d.x;o.y=d.y;if(d.m)o.m=d.m;else delete o.m;if(d.on)o.on=d.on;else delete o.on;for(const c of d.kids){c.p.x=c.x;c.p.y=c.y;}if(d.moved)say(me,'거긴 놓을 수 없어');}else if(d.moved)Snd.syn('tap');this.refresh();}};
 {const ov=document.getElementById('homeEdit');
   ov.addEventListener('pointerdown',e=>{if(!Home.edit)return;e.preventDefault();ov.setPointerCapture(e.pointerId);Home.down(e);});
   ov.addEventListener('pointermove',e=>{if(Home.edit)Home.move(e);});
@@ -4135,7 +4138,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1209l';
+const APP_V='v1209m';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
@@ -4164,28 +4167,36 @@ const SH_SZ={s:0.6,m:0.85,l:1.15,x:1.5};
 // ⚠️ 임시 물고기: 종류·이름·농담은 현디랑 정해서 바꿀 것 (sz=그림자 크기)
 // 물고기 (그림: sea/f/<k>.webp · 모두 왼쪽을 봄) — nc:요리 불가, junk:잡동사니
 const FISH=[
-  {k:'anchovy',n:'멸치',z:['near','open'],cm:[6,12],w:12,sz:'s',brag:'멸치 잡았다! 작다고 무시하지 마. 국물의 주인공이야.'},
-  {k:'goby',n:'망둥어',z:['near','rock'],cm:[10,20],w:10,sz:'s',brag:'망둥어 잡았다! 아무거나 다 무는 애래.'},
-  {k:'puffer',n:'졸복',z:['near','rock'],cm:[10,18],w:7,sz:'s',nc:1,brag:'졸복 잡았다! 졸린 얼굴로 화내는 중.'},
-  {k:'crab',n:'꽃게',z:['rock','near'],cm:[8,16],w:7,sz:'s',brag:'꽃게 잡았다! 옆으로 도망가려다 걸렸다.'},
-  {k:'filefish',n:'쥐치',z:['rock','open'],cm:[15,25],w:7,sz:'s',brag:'쥐치 잡았다! 표정이 월요일 아침이야.'},
-  {k:'rockfish',n:'볼락',z:['rock'],cm:[15,28],w:7,sz:'m',brag:'볼락 잡았다! 볼이 발그레하네.'},
-  {k:'ureok',n:'우럭',z:['rock'],cm:[25,45],w:6,sz:'m',big:1,pull:0.8,brag:'우럭 잡았다! 위장 무늬인데 들켰지.'},
-  {k:'scorpion',n:'쏨뱅이',z:['rock'],cm:[15,30],w:5,sz:'m',brag:'쏨뱅이 잡았다! 성격 있어 보여. 가시 조심.'},
-  {k:'octopus',n:'문어',z:['rock'],cm:[40,90],w:3,sz:'m',big:1,pull:1.1,brag:'문어 잡았다! 다리 여덟 개로 버티더라.'},
-  {k:'mackerel',n:'고등어',z:['open'],cm:[25,40],w:10,sz:'m',brag:'고등어 잡았다! 등 무늬 파도 같아.'},
-  {k:'hairtail',n:'갈치',z:['open','light'],cm:[60,120],w:5,sz:'m',big:1,pull:0.9,brag:'갈치 잡았다! 은빛 칼 같은 애.'},
-  {k:'yellowtail',n:'방어',z:['open'],cm:[50,90],w:3,sz:'l',big:1,pull:1.2,brag:'방어 잡았다! 겨울 방어는 못 참지.'},
-  {k:'squid',n:'꼴뚜기',z:['light','open'],cm:[8,15],w:6,sz:'s',brag:'꼴뚜기 잡았다! 어물전 망신은 안 시킬게.'},
-  {k:'flying',n:'날치',z:['open','light'],cm:[20,35],w:4,sz:'m',brag:'날치 잡았다! 날다가 잡혔대.'},
-  {k:'seabream',n:'참돔',z:['open','light'],cm:[40,70],w:3,sz:'l',big:1,pull:1.1,brag:'참돔 잡았다! 바다의 왕자님 표정이 시큰둥.'},
-  {k:'flounder',n:'광어',z:['near','open'],cm:[35,70],w:4,sz:'l',big:1,pull:0.9,brag:'광어 잡았다! 눈이 한쪽에 몰려 있어.'},
-  {k:'tuna',n:'참치',z:['light'],cm:[100,200],w:1,sz:'x',big:1,pull:1.5,rare:1,brag:'참치 잡았다!! 팔 빠지는 줄. 이건 자랑해야 해.'},
-  {k:'sunfish',n:'개복치',z:['light','open'],cm:[120,250],w:1,sz:'x',big:1,pull:1.2,rare:1,brag:'개복치 잡았다!! 놀라지 마, 쟤 쉽게 놀라.'},
-  {k:'jelly',n:'별빛 해파리',z:['light'],cm:[10,25],w:3,sz:'s',nc:1,brag:'별빛 해파리 건졌다! 몸속에 별이 떠 있어.'},
-  {k:'smelt',n:'눈꽃 빙어',z:['light'],cm:[10,15],w:2,sz:'s',rare:1,brag:'눈꽃 빙어 잡았다! 비늘에 눈송이가 박혀 있어.'},
-  {k:'boot',n:'장화',z:['near','open'],cm:[0,0],w:3,sz:'s',nc:1,junk:1,brag:'…장화 낚았다. 한 짝만. 주인 찾습니다.'},
-  {k:'bottle',n:'유리병',z:['near','open','rock'],cm:[0,0],w:2,sz:'s',nc:1,junk:1,img:'items/bottle.webp',brag:'유리병 낚았다! 안에 쪽지가 있다. 노을범한테 따 달라고 하자.'}];
+  // 🏖 해변 가까운 얕은 물
+  {k:'anchovy',n:'멸치대장',z:['near'],cm:[6,12],w:12,sz:'s',brag:'멸치대장 잡았다! 작아도 표정은 장군감.'},
+  {k:'goby',n:'망설이 망둥어',z:['near'],cm:[10,20],w:10,sz:'s',brag:'망설이 망둥어 잡았다! 물까 말까 하다가 물었대.'},
+  {k:'puffer',n:'졸복',z:['near'],cm:[10,18],w:8,sz:'s',nc:1,brag:'졸복 잡았다! 자다 깨서 부은 거래.'},
+  {k:'crab',n:'한손잡이 꽃게',z:['near'],cm:[8,16],w:7,sz:'s',brag:'한손잡이 꽃게 잡았다! 큰 집게로 악수 청하는 중.'},
+  {k:'filefish',n:'쥐포될뻔한 쥐치',z:['near'],cm:[15,25],w:7,sz:'m',brag:'쥐포될뻔한 쥐치 잡았다! 걱정 마, 너는 구워 먹을게. 아 이게 아닌가.'},
+  // 🪨 바위 근처
+  {k:'rockfish',n:'볼빨간 볼락',z:['rock'],cm:[15,28],w:8,sz:'m',brag:'볼빨간 볼락 잡았다! 부끄러워서 볼이 더 빨개졌어.'},
+  {k:'greenling',n:'깜짝 놀래미',z:['rock'],cm:[20,40],w:7,sz:'m',brag:'깜짝 놀래미 잡았다! 나도 놀랐어.'},
+  {k:'scorpion',n:'투덜 쏨뱅이',z:['rock'],cm:[15,30],w:6,sz:'m',brag:'투덜 쏨뱅이 잡았다! 계속 뭐라고 중얼거려.'},
+  {k:'octopus',n:'문어발 문어',z:['rock'],cm:[40,90],w:3,sz:'m',big:1,pull:1.1,brag:'문어발 문어 잡았다! 여기저기 발 걸치다 걸렸대.'},
+  // 🌊 먼 바다
+  {k:'mackerel',n:'퇴근하는 고등어',z:['open'],cm:[25,40],w:10,sz:'m',brag:'퇴근하는 고등어 잡았다! 칼퇴하다 걸렸네. 미안.'},
+  {k:'hairtail',n:'은빛 넥타이 갈치',z:['open'],cm:[60,120],w:5,sz:'l',big:1,pull:0.9,brag:'은빛 넥타이 갈치 잡았다! 넥타이 매고 어디 가던 길이야.'},
+  {k:'yellowtail',n:'방어운전 방어',z:['open'],cm:[50,90],w:4,sz:'l',big:1,pull:1.2,brag:'방어운전 방어 잡았다! 그렇게 조심하더니.'},
+  {k:'squid',n:'먹물아끼는 오징어',z:['open'],cm:[15,30],w:6,sz:'m',brag:'먹물아끼는 오징어 잡았다! 끝까지 안 쏘네. 아껴서 뭐 하게.'},
+  {k:'flying',n:'이륙직전 날치',z:['open'],cm:[20,35],w:4,sz:'m',brag:'이륙직전 날치 잡았다! 활주로에서 내려왔어.'},
+  // 🗼 등대 아래
+  {k:'seabream',n:'노을빛 참돔',z:['light'],cm:[40,70],w:4,sz:'l',big:1,pull:1.1,brag:'노을빛 참돔 잡았다! 노을이랑 색이 똑같아.'},
+  {k:'flounder',n:'한쪽만보는 광어',z:['light'],cm:[35,70],w:4,sz:'l',big:1,pull:0.9,brag:'한쪽만보는 광어 잡았다! 나 말고 딴 데 보는 중.'},
+  {k:'tuna',n:'뱃살자랑 참치',z:['light'],cm:[100,200],w:1.2,sz:'x',big:1,pull:1.5,rare:1,brag:'뱃살자랑 참치 잡았다!! 뱃살 자랑할 만하네. 팔 빠지는 줄.'},
+  {k:'sunfish',n:'멍때리는 개복치',z:['light'],cm:[120,250],w:0.5,sz:'x',big:1,pull:1.2,rare:1,brag:'멍때리는 개복치 잡았다!! 잡힌 줄도 모르는 것 같아.'},
+  // ✨ 특별
+  {k:'jelly',n:'별빛 해파리',z:['light'],cm:[10,25],w:1,sz:'m',nc:1,rare:1,brag:'별빛 해파리 건졌다! 몸속에 별이 떠 있어.'},
+  {k:'smelt',n:'첫눈 빙어',z:['light','open','near','rock'],cm:[10,15],w:6,sz:'s',snow:1,brag:'첫눈 빙어 잡았다!! 첫눈이 오는 날에만 나온대.'},
+  // 🥾 꽝
+  {k:'boot',n:'낡은 장화',z:['near','open','rock','light'],cm:[0,0],w:2.5,sz:'m',nc:1,junk:1,brag:'…낡은 장화 낚았다. 한 짝만. 물이 줄줄.'},
+  {k:'bottle',n:'유리병 쪽지',z:['near','open','rock'],cm:[0,0],w:1.5,sz:'s',nc:1,junk:1,img:'items/bottle.webp',brag:'유리병 쪽지 낚았다! 노을범한테 따 달라고 하자.'}];
+// 첫눈 오는 날 (정해지면 날짜 넣기)
+const FIRST_SNOW=null;
 FISH.forEach(f=>{f.img=f.img||('sea/f/'+f.k+'.webp');});
 const Sea={pos:null,zn:'open',M:new Map(),G:null,dom:new Map(),
   open(){try{return !!SEA_OPEN&&Quest.today()>=SEA_OPEN&&Quest.post6();}catch(e){return false;}},
@@ -4266,7 +4277,7 @@ const Sea={pos:null,zn:'open',M:new Map(),G:null,dom:new Map(),
     },
   back(){if(switching)return;this.stopFx();const p=this.pos||[40,74];travel(null,null,()=>{enter('sea',p,[p[0]+5,p[1]-5]);this.F=null;this.net();},500);},
   // ---- 물고기 그림자 ----
-  pick(){const lv=(Me.d.rod||1),L=FISH.filter(f=>f.z.includes(this.zn)&&(!f.rare||lv>=2));let tot=0;const W=L.map(f=>{const w=f.w*(f.rare||f.big?1+(lv-1)*0.5:1);tot+=w;return w;});let r=Math.random()*tot;for(let i=0;i<L.length;i++){r-=W[i];if(r<=0)return L[i];}return L[0];},
+  pick(){const lv=(Me.d.rod||1),L=FISH.filter(f=>f.z.includes(this.zn)&&(!f.rare||lv>=2)&&(!f.snow||(FIRST_SNOW&&Quest.today()===FIRST_SNOW)));let tot=0;const W=L.map(f=>{const w=f.w*(f.rare||f.big?1+(lv-1)*0.5:1);tot+=w;return w;});let r=Math.random()*tot;for(let i=0;i<L.length;i++){r-=W[i];if(r<=0)return L[i];}return L[0];},
   bA:null,
   boatAlpha(){if(this.bA)return this.bA;const img=rtex('b_boatc').image;if(!img||!img.width)return null;const W=96,H=Math.round(96*img.height/img.width),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.drawImage(img,0,0,W,H);
     try{const d=g.getImageData(0,0,W,H).data;this.bA={W,H,a:d};}catch(e){return null;}return this.bA;},
