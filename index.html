@@ -931,7 +931,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button><button data-t="dex">도감</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1209t</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1209u</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -2915,7 +2915,7 @@ const Quest={
     if(this._wait)return;this._wait=1;setTimeout(()=>{this._wait=0;if(this.cur()!==n)return;Tut.bird(n+1);},1500);},
   // H 답장은 다음 날 우체통에 도착 (날짜 넘기기 반영)
   // H 답장: 모두에게 같은 틀로 자동 (편지 보내고 1분쯤 뒤 도착)
-  replyText(){const n=me.name;return `${voc(n)}, 편지 잘 받았어!\n와 줘서 정말 고마워. 네가 이 마을에 왔다고 생각하니까 벌써 든든해.\n\n우리 처음 만났던 날 기억나? 나는 아직도 가끔 그날 생각을 해. 그때부터 지금까지 곁에 있어 줘서 고마워.\n\n여기 있는 사람들은 서로 잘 모르지만, 다 내가 아끼는 사람들이야. 천천히 친해져 봐. 네가 좋아할 거야.\n\n오늘은 천천히 마을 구경하고 푹 쉬어. 다음 쪽지도 편지새가 곧 가져갈 거야.\n\n— H`;},
+  replyText(n){n=n||me.name;return `${voc(n)}, 편지 잘 받았어!\n와 줘서 정말 고마워. 네가 이 마을에 왔다고 생각하니까 벌써 든든해.\n\n우리 처음 만났던 날 기억나? 나는 아직도 가끔 그날 생각을 해. 그때부터 지금까지 곁에 있어 줘서 고마워.\n\n여기 있는 사람들은 서로 잘 모르지만, 다 내가 아끼는 사람들이야. 천천히 친해져 봐. 네가 좋아할 거야.\n\n오늘은 천천히 마을 구경하고 푹 쉬어. 다음 쪽지도 편지새가 곧 가져갈 거야.\n\n— H`;},
   // 기본 답장은 안 보냄: H(현디)가 관리자 메뉴에서 직접 써서 보냄. 미리 써 둔 맞춤 답장(H_REPLY)만 자동으로
   reply(){if(Me.d.hrDone)return;Me.d.hrPend={text:this.replyText(),at:Date.now()+3000,c:1};Me.save();setTimeout(()=>this.replyGo(),3500);},
   async replyGo(){const P=Me.d.hrPend;if(P&&!P.c){delete Me.d.hrPend;Me.save();return;}if(!P||this._rg||(P.at?Date.now()<P.at:this.today()<=P.day))return;if((Camp._all||[]).some(m=>m.fromH&&!m.showAt&&m.from!==Net.uid)){delete Me.d.hrPend;Me.save();return;}
@@ -2968,6 +2968,8 @@ function toggleFps(){if(window._fps){window._fps.el.remove();cancelAnimationFram
 /* ===================== 관리자 (현디 전용) ===================== */
 const ADMIN_NAMES=['현디'];
 const admEl=document.getElementById('adm'),admBody=document.getElementById('admBody'),admBtn=document.getElementById('admBtn'),admTag=document.getElementById('admTag');
+admBody.addEventListener('click',async e=>{const x=e.target.closest('[data-hsend]');if(!x)return;e.stopPropagation();e.preventDefault();const m=(Camp.hbox||[])[+x.dataset.hsend];if(!m||!m.from)return;if(!Net.online){toast('온라인일 때만 보낼 수 있어',1500);return;}x.disabled=true;
+  try{const D=Net.fn;await D.push(D.ref(Net.db,'mail/'+m.from),{k:'l',from:Net.uid,fromH:true,fromName:'H',text:Quest.replyText(m.fromName||'이웃'),ts:D.serverTimestamp()});const RP=Me.d.hRep||(Me.d.hRep={});RP[m.id]=Date.now();Me.save();x.outerHTML='· ✅ 답장 보냄';toast(`${m.fromName||'이웃'} 우체통에 H 답장 넣었어`,2000);}catch(err){x.disabled=false;toast('보내기 실패: '+(err&&err.code||''),2000);}},true);
 const ORD=['첫','두','세','네','다섯','여섯'];
 function resRank(r){const t=r.tut;if(t==null)return r.cs1==='done'?99:(r.day||0);if(t==='g')return 99;return parseInt(t)*2+(String(t).endsWith('d')?1:0);}
 function resTut(r){const t=r.tut;
@@ -3016,7 +3018,7 @@ const Admin={
       :`<div class="st">모든 장소가 열려 있고 부탁은 건너뛰어. 마을 전체에 영향을 주는 건 여기서 해.</div>
       ${sec('👥 가입한 주민',`<div class="st" id="resList">불러오는 중…</div>`)}
       ${sec('🪪 주민 진짜 이름',`<div class="st">${(Camp.rn||[]).map(m=>`${esc(m.fromName||'?')} = <b>${esc(m.text||'')}</b>`).join('<br>')||'아직 없어'}</div>`)}
-      ${sec('📮 H에게 온 편지',`<div class="st">${hm.map((m,i)=>`<a data-hm="${i}" style="text-decoration:underline">${esc(m.fromName||'?')}</a> ${new Date(m.ts||0).toLocaleDateString()}`).join('<br>')||'아직 없어'}</div>`)}
+      ${sec('📮 H에게 온 편지',`<div class="st">${hm.map((m,i)=>`<a data-hm="${i}" style="text-decoration:underline">${esc(m.fromName||'?')}</a> ${new Date(m.ts||0).toLocaleDateString()} ${(Me.d.hRep||{})[m.id]?'· ✅ 답장 보냄':`<button class="b" data-hsend="${i}" style="padding:2px 8px;font-size:12px">↩ 답장 지금 보내기</button>`}`).join('<br>')||'아직 없어'}</div>`)}
       ${sec('🔥 태운 걱정 (이름 없음)','<div class="st" id="wlist">불러오는 중…</div>')}
       ${sec('🎮 현디 플레이 테스트',`<div class="st">현디 플레이 기록 · 지금 ${Quest.cur()||0}일차. </div><div class="row">${b('ar_all','✅ 오늘 부탁 다 한 걸로')}</div><div class="lb">현디 플레이용 초 채우기 (지금 ${(Me.d.sec||0).toLocaleString()}초)</div><div class="row">${b('ar_s100','+100초')}${b('ar_s500','+500초')}${b('ar_s0','0초로')}</div><div class="row">${b('ar_mail','📭 받은 편지 비우기')}${b('ar_wipe','🧹 플레이 기록 다 지우고 처음부터')}</div>`)}`}`;
     if(SEC.length){const first=admBody.querySelector('.stb');const bar=document.createElement('div');bar.className='stabs';bar.innerHTML=SEC.map((t,i)=>`<button data-st="${i}" class="${(this.stab||0)===i?'on':''}">${t}</button>`).join('');first.parentNode.insertBefore(bar,first);
@@ -3051,7 +3053,7 @@ const Admin={
         <div class="lb">해변</div><div class="row">${b('respawn','물건 다시 깔기')}${b('pick','오늘 줍기 횟수 지우기')}${b('kit','해변 물건 세트')}</div>`)}
       ${!T&&me&&me.name===H_NAME?sec('asres','🧑 처음부터 해보기',Me.d.asRes?`<div class="st">일반 주민처럼 하는 중 · ${Quest.cur()||0}일차</div><div class="row">${b('ar_next','⏭ 날짜 넘기기')}${b('ar_all','✅ 오늘 부탁 다 한 걸로')}</div>`:`<div class="st">현디 기록(수첩·부탁·수수께끼·초·가방·텐트)을 전부 지우고 도착 장면부터 다시 시작해. 되돌릴 수 없어.</div><div class="row">${b('ar_wipe','🧹 기록 다 지우고 처음부터')}</div>`,true):''}
       ${!T&&me&&me.name===H_NAME?sec('worry','🔥 태운 걱정 (이름 없음)',`<div class="st" id="wlist">불러오는 중…</div>`,false):''}
-      ${!T&&me&&me.name===H_NAME?sec('hmail','📮 H에게 온 편지',`<div class="st">${(Camp.inbox||[]).filter(m=>m.k==='l'&&m.from!=='H').map(m=>`${esc(m.fromName||'?')} ${new Date(m.ts||0).toLocaleDateString()}`).join('<br>')||'아직 없어'}</div>`,true):''}
+      ${!T&&me&&me.name===H_NAME?sec('hmail','📮 H에게 온 편지',`<div class="st">${(Camp.hbox||[]).map((m,i)=>`${esc(m.fromName||'?')} ${new Date(m.ts||0).toLocaleDateString()} ${(Me.d.hRep||{})[m.id]?'· ✅ 답장 보냄':`<button class="b" data-hsend="${i}" style="padding:2px 8px;font-size:12px">↩ 답장 지금 보내기</button>`}`).join('<br>')||'아직 없어'}</div>`,true):''}
       ${T?sec('case',`🔍 수수께끼 · 소문 1 (${({open:'진행 중',closed:'종료'})[Case.st()]||'꺼짐'} · 내 실마리 ${me?Case.myN(CASES[1]):'-'}/3)`,`<div class="row">${b('c_prev2','🔍 소문 2 미리 해보기 (12/9로)')}${b('c_open','① 수수께끼 날 열기')}${b('c_paid','신문 산 걸로 하기')}${b('c_close','② 닫기')}${b('c_roll','내 실마리 번호 바꾸기')}${b('c_all','실마리 3개 다 받기')}${b('c_reset','기록 지우기')}</div>`):''}
       ${sec('me','🎒 초 · 가방 · 도장',`<div class="row">${b('p100','+100초')}${b('sec','초 0으로')}${b('bag','가방 비우기')}${b('stampnow','오늘 도장 찍기')}${b('stamp','오늘 도장 지우기')}</div>`)}
       ${sec('sys','⚠ 전체 · 성능',`<div class="row">${b('all','전부 처음으로')}${b('fps','FPS 표시 '+(window._fps?'끄기':'켜기'))}${b('errclr','오류 기록 지우기')}</div><div class="st" style="word-break:break-all">${(()=>{try{const e=JSON.parse(LS.getItem('ev_err')||'null');return e?`최근 오류 (${new Date(e.t).toLocaleString('ko-KR')} · ${esc(e.pl)} · ${esc(e.where)}): ${esc(e.m)}`:'최근 오류 없음';}catch(_){return '';}})()}</div>`)}`;
@@ -4195,7 +4197,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1209t';
+const APP_V='v1209u';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
