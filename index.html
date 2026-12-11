@@ -288,6 +288,7 @@
   @keyframes fFl{0%{transform:scale(.3);opacity:0}20%{transform:scale(1.15);opacity:1}100%{transform:scale(.8);opacity:0}}
   .fember{position:fixed;width:4px;height:4px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 6px #ff9a3a;pointer-events:none;z-index:9;}
   #mallow{display:none;position:fixed;width:0;height:0;z-index:5;pointer-events:none;transform-origin:0 0;} #mallow .st{position:absolute;left:0;top:-1.5px;width:52px;height:3px;background:#8a5a34;border-radius:2px;} #mallow .ml{position:absolute;left:44px;top:-7px;width:16px;height:14px;border-radius:5px;background:#fbf6ea;box-shadow:inset -2px -2px 0 rgba(0,0,0,.12);transition:background 1.2s;}
+  #bdBan{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:61;pointer-events:none;background:rgba(255,248,236,.96);color:#5a3326;border-radius:20px;padding:16px 26px;text-align:center;box-shadow:0 8px 30px rgba(60,20,40,.25);font-family:'Gowun Dodum',sans-serif;} #bdBan b{display:block;font-size:20px;white-space:nowrap;} #bdBan span{display:block;font-size:13px;opacity:.7;margin-top:4px;}
   #fskew{display:none;position:fixed;width:0;height:0;z-index:5;pointer-events:none;transform-origin:0 0;} #fskew .st{position:absolute;left:0;top:-1.5px;width:calc(var(--fw) + 34px);height:3px;background:#8a5a34;border-radius:2px;}
   #fskew .fw{position:absolute;left:calc(14px + var(--fw)/2 + 10px);top:0;width:var(--fw);height:var(--fw);} #fskew .fw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;} #fskew .ck{opacity:0;}
   #fskew .stm{position:absolute;left:calc(14px + var(--fw)/2);top:-34px;width:22px;height:30px;opacity:0;background:radial-gradient(ellipse at 50% 80%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);filter:blur(3px);animation:stm 1.6s ease-in-out infinite;}
@@ -937,7 +938,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button><button data-t="dex">도감</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1211a</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1211b</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -4233,7 +4234,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1211a';
+const APP_V='v1211b';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
@@ -4246,8 +4247,14 @@ const Bday={today(){const d=ymd();return BDAY.find(b=>b.d===d);},mine(){const b=
   confetti(){const C=['#f6a5b8','#ffd56b','#9fd8f0','#b9e3a4','#d7b4f3','#ffffff'];for(let i=0;i<90;i++){const e=document.createElement('i');e.style.cssText=`position:fixed;z-index:60;pointer-events:none;top:-12px;left:${Math.random()*100}vw;width:${6+Math.random()*6}px;height:${8+Math.random()*8}px;background:${C[i%C.length]};border-radius:${Math.random()<0.4?'50%':'2px'};`;document.body.appendChild(e);
     e.animate([{transform:`translate(0,0) rotate(0)`,opacity:1},{transform:`translate(${(Math.random()-.5)*160}px,${window.innerHeight*(0.9+Math.random()*0.3)}px) rotate(${Math.random()*720}deg)`,opacity:.9}],{duration:2600+Math.random()*2200,delay:Math.random()*900,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>e.remove();}
     Snd.syn&&Snd.syn('ding',0.6);},
+  _ok:0,
+  free(){if(!placeKey||document.hidden||switching||thBusy)return false;const on=e=>e&&e.classList&&e.classList.contains('on');if([noteEl,bagEl,shopEl,pstEl,csEl,admEl,dressEl,hTip,document.getElementById('np'),document.getElementById('fcard'),document.getElementById('firep'),document.getElementById('pubp'),document.getElementById('baitBox'),document.getElementById('ns')].some(on))return false;
+    if(titleEl&&titleEl.isConnected&&titleEl.offsetWidth>0)return false;if(document.querySelector('.bdrop'))return false;return true;},
+  banner(b){const d=document.createElement('div');d.id='bdBan';d.innerHTML=`<b>🎂 생일 축하해, ${esc(b.n)}!</b><span>오늘은 ${esc(b.n)}의 날</span>`;document.body.appendChild(d);
+    d.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.8)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.04)',offset:.15},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.85},{opacity:0,transform:'translate(-50%,-50%) scale(.96)'}],{duration:3800,easing:'ease-out'}).onfinish=()=>d.remove();},
   async tick(){const b=this.mine();if(!b)return;const k='bd_'+b.d;const F=Me.d.bd||(Me.d.bd={});
-    if(!F[k+'fx']&&placeKey&&!document.hidden){F[k+'fx']=1;Me.save();this.confetti();toast('🎂 생일 축하해, '+b.n+'!',3500);setTimeout(()=>think('오늘 내 생일인 거 어떻게 알았지?\n편지새가 뭔가 물고 갔어.'),2500);}
+    if(!F[k+'fx']){if(!this.free()){this._ok=0;return;}if(++this._ok<2)return; // 다른 창·말풍선·안내가 다 닫히고 8초쯤 조용할 때만
+      F[k+'fx']=1;Me.save();this.confetti();this.banner(b);setTimeout(()=>think('오늘 내 생일인 거 어떻게 알았지?\n편지새가 뭔가 물고 갔어.'),4300);return;}
     if(!F[k+'l']&&ONL()&&!this._ls){this._ls=1;try{const D=Net.fn;await D.push(D.ref(Net.db,'mail/'+Net.uid),{k:'l',from:Net.uid,fromH:true,fromName:'H',text:b.letter.slice(0,400),ts:D.serverTimestamp()});F[k+'l']=1;Me.save();}catch(e){console.warn('생일 편지 실패',e);}this._ls=0;}}};
 setInterval(()=>{try{if(Me.ready&&me)Bday.tick();}catch(e){}},4000);
 setInterval(()=>{try{if(!Me.ready||!me)return;if(!Me.d.hrDone&&!Me.d.hrPend&&Quest.q()&&Quest.q().ev&&Quest.q().ev.mail)Me.d.hrPend={text:Quest.replyText(),at:Date.now(),c:1};Quest.replyGo();}catch(e){}},5000);
