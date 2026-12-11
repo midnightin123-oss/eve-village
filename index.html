@@ -937,7 +937,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button><button data-t="dex">도감</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1210h</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1211a</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -2330,8 +2330,8 @@ const Bench={
     RL.forEach((o,i)=>{if(!o)return;if(SO.includes(o.k)){PLACES.curio.bld.push(soldTag(...RBENCH_SLOT[i]));return;}const [x,y]=RBENCH_SLOT[i],im=o.img||o.k,ar=o.img==='out'?1:o.img?(o.img==='cloth_gear'?0.797:1.075):DECO[o.k][3],w=(5+(y-63)*0.16)*(o.k==='myst'?1.35:o.k==='starlights'?1.3:1)/Math.max(0.8,Math.sqrt(ar));
       window.MAPS['b_dx_'+im]=im==='out'?'ui/i_dress.webp':'deco/'+im+'.webp';PLACES.curio.bld.push({img:'dx_'+im,ar:im==='out'?1:ar,cx:x,by:y,w,z:y,fp:[[x-w/2,y-1],[x+w/2,y]],deco:o.k,today:o.today,noShadow:1});});},
   dcard(k,today){if(k==='sold'){Case.talk('🔮 달무리 · 만물상',[rnd(['그건 네가 사 갔잖아. 벌써 잊었어?','다 팔렸어. 내일 또 들어와. 아마.','빈자리 보면서 아쉬워하지 마. 내일이면 또 채워져.'])]);return;}if(k==='myst'&&this.myst()!=='cloth_gear'){const mk=this.mystK(),d=DECO[mk];
-      this.card('myst',{img:'deco/cloth_s.webp',nm:'미스터리 상품',p:MYST_PRICE,line:(MYST_HINT[mk]||'뭔가 들어 있어.')+' 뭔지는 사야 알아. 환불은 없어.',rot:1,tag:'날마다 바뀜',
-        buy:()=>{Home.room().inv.push({k:mk});Me.save();Me.log(`만물상 미스터리 상품을 샀다. 열어 보니 ${d[0]}였다.`,'myst'+Quest.today());Bench.sell('myst');return {img:'deco/'+mk+'.webp',nm:d[0],line:'열어 보니 '+d[0]+'! '+d[2]+' 텐트 꾸미기 메뉴에 넣어 뒀어.'};}});return;}
+      const bdM=!!(Bday.mine()&&!(Me.d.bd||{})['my_'+ymd()]);this.card('myst',{img:'deco/cloth_s.webp',nm:'미스터리 상품',p:bdM?0:MYST_PRICE,line:bdM?'생일이라며? 이건 내가 주는 거야. 뭔지는 열어 봐야 알아. 0초.':(MYST_HINT[mk]||'뭔가 들어 있어.')+' 뭔지는 사야 알아. 환불은 없어.',rot:1,tag:'날마다 바뀜',
+        buy:()=>{if(bdM)(Me.d.bd||(Me.d.bd={}))['my_'+ymd()]=1;Home.room().inv.push({k:mk});Me.save();Me.log(`만물상 미스터리 상품을 샀다. 열어 보니 ${d[0]}였다.`,'myst'+Quest.today());Bench.sell('myst');return {img:'deco/'+mk+'.webp',nm:d[0],line:'열어 보니 '+d[0]+'! '+d[2]+' 텐트 꾸미기 메뉴에 넣어 뒀어.'};}});return;}
     if(k.startsWith('out')){const i=k.slice(3),S=OUT_SHOP[i];this.card(k,{img:'deco/out_'+i+'.webp',nm:S.nm,p:S.p,line:S.line,rot:1,tag:'새로 들어온 옷',buy:()=>{if(!Array.isArray(Me.d.clo))Me.d.clo=Object.values(Me.d.clo||{});Me.d.clo.push(i);Me.save();Me.log(`만물상에서 ${S.nm}를 샀다. 옷장에 걸려 있다.`,'clo'+i);Bench.apply();buildBld();},done:'옷장에 걸어 뒀어. 입어 보는 건 공짜야.'});return;}if(k==='myst'){const g=this.myst()==='cloth_gear';Case.talk('🔮 달무리 · 만물상',['그건… 오늘은 안 팔아. 왜냐고 묻지 마.','들어올 때부터 천 밑에서 째깍째깍 소리가 나더라고. 오늘따라 왠지 내놓기가 싫어. 들추지 말게.']);if(g&&Quest.mark)Quest.mark('myst');return;}
     const d=DECO[k],nw=Stock.isNew(k);this.card(k,{img:'deco/'+k+'.webp',nm:d[0],p:d[1],line:d[2],rot:nw,tag:nw?'신상 · 오늘 처음 들어옴':''});},
   card(k){Snd.syn&&Snd.syn('tap');try{if(Stock.isNew(k))Daily.mark('newlook');}catch(e){}let el=document.getElementById('fcard');if(!el){el=document.createElement('div');el.id='fcard';document.body.appendChild(el);el.addEventListener('pointerup',e=>{if(e.target===el)el.classList.remove('on');});}
@@ -3834,7 +3834,7 @@ var Cafe={pending:null,mode:'main',
     setTimeout(()=>think(`${d[1]} 접시를 들었다.\n모카곰한테 가서 계산하자. ${CAFE_DS_PRICE(k)}초.`),300);},
   async dsPay(){const D=Me.d.ds;if(!D||D.pay!==0)return;const d=CAFE_DS.find(x=>x[0]===D.k),C=await this.dsCount();
     if((C[D.k]||0)>=d[3]){delete Me.d.ds;Me.save();this.dsOff();Hand.sync();this.say='아, 그거 방금 다 나갔어. 미안. 진열장에 도로 넣어 둘게.';this.mode=me.sitting?'main':'stand';this.render();return;}
-    const ok=await Pay.fx(CAFE_DS_PRICE(D.k));if(ok===false){this.say=`${CAFE_DS_PRICE(D.k)}초도 없어? 그럼 쇼케이스에 다시 넣어 놓자. 눈으로만 먹어.`;this.render();return;}
+    const bdF=!!(Bday.mine()&&!(Me.d.bd||{})['ds_'+ymd()]);const ok=bdF?true:await Pay.fx(CAFE_DS_PRICE(D.k));if(bdF){(Me.d.bd||(Me.d.bd={}))['ds_'+ymd()]=1;setTimeout(()=>{this.say='생일엔 케이크가 공짜야. 오늘만. 생일 축하해.';this.render();},60);}if(ok===false){this.say=`${CAFE_DS_PRICE(D.k)}초도 없어? 그럼 쇼케이스에 다시 넣어 놓자. 눈으로만 먹어.`;this.render();return;}
     D.pay=1;const L=Me.d.dsLog||(Me.d.dsLog={});Object.keys(L).forEach(x=>{if(x!==ymd())delete L[x];});(L[ymd()]=L[ymd()]||{})[D.k]=1;Me.save();
     if(ONL()){try{const N=Net.fn,u={};u['ds/'+ymd()+'/'+D.k]=1;N.update(N.ref(Net.db,'residents/'+Net.uid),u).catch(()=>{});Res.at=0;}catch(e){}}
     Snd.syn&&Snd.syn('ding',0.4);Me.log(`쇼케이스에서 「${d[1]}」를 골라 계산했다. ${d[2]}`,'ds'+ymd()+D.k);
@@ -4002,7 +4002,7 @@ ITEMS.worry={name:'걱정종이',sec:0,w:0,nosell:true,txt:'노을범에게 산 
 const Pub={on:false,song:null,yt:null,small:0,reqs:[],off:0,
   menu(){const d=ymd(),h=[...d].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),idx=[...PUB_DRINKS.keys()];
     for(let i=idx.length-1;i>0;i--){const j=(h*(i+3)+i*7)%(i+1);[idx[i],idx[j]]=[idx[j],idx[i]];}
-    return idx.slice(0,3).map(i=>PUB_DRINKS[i]).concat([PUB_SOFT[h%PUB_SOFT.length]]);},
+    const bd=Bday.today();return (bd?[bd.drink]:[]).concat(idx.slice(0,3).map(i=>PUB_DRINKS[i]).concat([PUB_SOFT[h%PUB_SOFT.length]]));},
   isH(){return me&&me.name===H_NAME;},
   enter(){this.tab();this.tip();if(ONL()&&!this.on){this.on=true;const D=Net.fn;
       D.onValue(D.ref(Net.db,'.info/serverTimeOffset'),s=>{this.off=s.val()||0;});
@@ -4233,12 +4233,23 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1210h';
+const APP_V='v1211a';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
 // 맞춤 답장이 나중에 생긴 경우: 이미 H에게 편지를 보낸 사람에게 한 번 더 보내 줌
 setInterval(()=>{try{const A=Camp._all;if(!A)return;const vis=A.filter(m=>m.k!=='w'&&m.k!=='rn'&&!m.toH&&!(m.showAt&&m.showAt>Date.now())&&!(m.fromH&&m.showAt));if(vis.length!==(Camp.inbox||[]).length){Camp.inbox=vis.sort((a,b)=>(b.ts||0)-(a.ts||0));Camp.count();Camp.hAlert();}}catch(e){}},60000); // 내일 아침에 도착하는 H 답장
+// 🎂 생일: 접속하면 꽃가루 + H 생일 편지 / 모카곰 디저트 · 달무리 미스터리 상품 공짜, 펍 생일 칵테일
+const BDAY=[{n:'비비',d:'2026-12-11',drink:['🎂','비비의 날','오늘 생일인 주민 이름을 붙였어. 딸기 우유에 별가루 톡톡. 다 같이 한 잔씩.',14,['🎂','생일 축하해!','up']],
+  letter:`비비야, 생일 축하해!\n\n오늘은 이 마을에서 제일 특별한 날이야. 시계는 여전히 다섯 시 반이지만, 오늘 하루는 너를 위해 멈춰 있는 거라고 생각해 줘.\n\n네가 이 마을에 와 줘서, 그리고 릴레이 책에 그렇게 예쁜 문장을 남겨 줘서 고마워. 발자국이 별자리처럼 이어진다는 말, 나 아직도 가끔 생각해.\n\n오늘은 모카곰한테 케이크 하나 받아 가고, 노을범 펍에서 네 이름 붙은 한 잔도 마셔 봐. 달무리도 뭔가 준비했대.\n\n태어나 줘서 고마워. 오늘 하루 많이 웃어.\n\n— H`}];
+const Bday={today(){const d=ymd();return BDAY.find(b=>b.d===d);},mine(){const b=this.today();return b&&me&&me.name===b.n?b:null;},
+  confetti(){const C=['#f6a5b8','#ffd56b','#9fd8f0','#b9e3a4','#d7b4f3','#ffffff'];for(let i=0;i<90;i++){const e=document.createElement('i');e.style.cssText=`position:fixed;z-index:60;pointer-events:none;top:-12px;left:${Math.random()*100}vw;width:${6+Math.random()*6}px;height:${8+Math.random()*8}px;background:${C[i%C.length]};border-radius:${Math.random()<0.4?'50%':'2px'};`;document.body.appendChild(e);
+    e.animate([{transform:`translate(0,0) rotate(0)`,opacity:1},{transform:`translate(${(Math.random()-.5)*160}px,${window.innerHeight*(0.9+Math.random()*0.3)}px) rotate(${Math.random()*720}deg)`,opacity:.9}],{duration:2600+Math.random()*2200,delay:Math.random()*900,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>e.remove();}
+    Snd.syn&&Snd.syn('ding',0.6);},
+  async tick(){const b=this.mine();if(!b)return;const k='bd_'+b.d;const F=Me.d.bd||(Me.d.bd={});
+    if(!F[k+'fx']&&placeKey&&!document.hidden){F[k+'fx']=1;Me.save();this.confetti();toast('🎂 생일 축하해, '+b.n+'!',3500);setTimeout(()=>think('오늘 내 생일인 거 어떻게 알았지?\n편지새가 뭔가 물고 갔어.'),2500);}
+    if(!F[k+'l']&&ONL()&&!this._ls){this._ls=1;try{const D=Net.fn;await D.push(D.ref(Net.db,'mail/'+Net.uid),{k:'l',from:Net.uid,fromH:true,fromName:'H',text:b.letter.slice(0,400),ts:D.serverTimestamp()});F[k+'l']=1;Me.save();}catch(e){console.warn('생일 편지 실패',e);}this._ls=0;}}};
+setInterval(()=>{try{if(Me.ready&&me)Bday.tick();}catch(e){}},4000);
 setInterval(()=>{try{if(!Me.ready||!me)return;if(!Me.d.hrDone&&!Me.d.hrPend&&Quest.q()&&Quest.q().ev&&Quest.q().ev.mail)Me.d.hrPend={text:Quest.replyText(),at:Date.now(),c:1};Quest.replyGo();}catch(e){}},5000);
 const BELLS={},CLK={};function bellSpam(k){const t=BELLS[k]||[];return t.length>=3;}
 function ringBell(a){if(!a.bell)return;{const k=a.act||'x',n=performance.now(),t=(BELLS[k]||[]).filter(v=>n-v<9000);t.push(n);BELLS[k]=t;}Snd.syn&&Snd.syn('ding',0.8);const d=document.createElement('div');d.className='bellRing';d.style.left=a.bell[0]+'%';d.style.top=a.bell[1]+'%';d.innerHTML='<i></i>';tagsEl.appendChild(d);setTimeout(()=>d.remove(),1300);}
