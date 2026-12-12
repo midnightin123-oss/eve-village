@@ -947,7 +947,7 @@
 <div id="note" class="ov"><div class="nb"><button class="x" aria-label="닫기">×</button><div class="tabs"><button data-t="cal">달력</button><button data-t="day">일기</button><button data-t="req">부탁</button><button data-t="mys">수수께끼</button><button data-t="fr">친구</button><button data-t="dex">도감</button></div><div class="pgs"><div id="noteL"></div><div id="noteR"></div></div></div></div><div id="toast"></div><div id="tutb"></div><div id="hTip"></div><div id="coach"></div><div id="cs"><div class="card"><button class="x" aria-label="닫기">×</button><div id="csBody"></div></div></div><div id="csd"></div><button id="admBtn" aria-label="관리자">⚙</button><div id="admTag">테스트 중 · 기록이 저장되지 않아요</div><div id="adm" class="ov"><div class="card"><button class="x" aria-label="닫기">×</button><div id="admBody"></div></div></div><div id="pst"><div class="card"><button class="x" aria-label="닫기">×</button><div id="pstBody"></div></div></div><div id="shop"><div class="card"><button class="x" aria-label="닫기">×</button><div id="shopBody"></div></div></div><button id="sndBtn" aria-label="소리"><img src="ui/i_snd_on.webp" alt=""></button><div id="dress"></div><div id="who">1명 접속 중</div>
 <button id="standBtn">일어나기</button><button id="fireBtn">🔥 모닥불 앞에서 뭐 할까</button><button id="focusBtn"></button><button id="outBtn">나가기</button><button id="decoBtn">꾸미기</button><div id="homeEdit"></div><div id="homeBar"></div><form id="chat" autocomplete="off"><input id="msg" maxlength="60" placeholder="이웃에게 한마디"><button type="submit">보내기</button></form>
 <div id="fade"><div class="fcap" id="fcap"></div></div>
-<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1212a</div>
+<div id="title"><div style="position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.45">v1212b</div>
 <div class="scr" id="invScr"><div class="env" id="envBtn"><div class="flap"></div><div class="seal">H</div></div><p class="tt">현디에게서 초대장이 왔어요</p><p class="hint">봉투를 눌러 열어봐</p>
   <div class="letter" id="invLetter"><div class="lt">이브 빌리지로의 초대</div>
     <p>내가 아는 소중한 사람들을 전부 이 마을에 불렀어.<br>그러니까 여기 오는 사람은 다 내 친구야. 너희끼리는 처음 보는 사이일 수도 있지만.</p>
@@ -2263,25 +2263,25 @@ const OUT_SHOP={hood_brown:{cl:3,col:'#8a5a3c',nm:'갈색 곰돌이귀 후드',p
   // on=그날 하루만 옷 칸에 진열 (마을 생활 날짜)
   hood_white:{cl:3,col:'#f1ede4',nm:'하얀 북극곰 후드',p:32,on:'2026-12-09',line:'북극곰 후드야. 눈밭에 누우면 아무도 못 찾아. 찾아 달라고 하지 마.'},
   cape_green:{cl:5,col:'#3f7448',nm:'초록 트리 망토',p:28,on:'2026-12-10',line:'트리 색 망토야. 두르고 가만히 있으면 누가 오너먼트 달아 줄지도 몰라.'},
-  knit_cream:{cl:1,col:'#f1e9da',nm:'크림 니트 스웨터',p:34,on:'2026-12-12',line:'꽈배기 니트야. 입으면 겨울이 조금 덜 추워. 조금.'},
+  knit_cream:{cl:1,col:'#f1e9da',nm:'크림 니트 스웨터',p:34,on:'2099-12-31',line:'꽈배기 니트야. 입으면 겨울이 조금 덜 추워. 조금.'},
   duffle_cream:{cl:6,col:'#f1e9da',nm:'크림 더플코트',p:44,off:1,line:'나무 단추 더플코트야. 단추는 진짜 나무야. 먹지 마.'},
-  vest_cream:{cl:7,col:'#f1e9da',nm:'크림 패딩 조끼',p:38,on:'2026-12-12',line:'빵빵한 조끼야. 팔은 자유, 몸통은 따뜻.'},
-  knit_red:{cl:1,col:'#b8453c',nm:'빨간 니트 스웨터',p:34,on:'2026-12-12',line:'산타 할아버지랑 색 겹쳐. 마주치면 네가 양보해.'},
-  knit_green:{cl:1,col:'#4f7a52',nm:'초록 니트 스웨터',p:34,on:'2026-12-12',line:'솔잎 색이야. 따끔하진 않아. 털실이니까.'},
-  knit_navy:{cl:1,col:'#2f3a63',nm:'남색 니트 스웨터',p:34,on:'2026-12-12',line:'어디 입고 가도 차분해 보여. 속은 몰라도.'},
-  knit_oat:{cl:1,col:'#c9a77c',nm:'오트밀 니트 스웨터',p:34,on:'2026-12-12',line:'보리차 색이야. 입으면 괜히 따뜻한 거 마시고 싶어져.'},
-  vest_black:{cl:7,col:'#3a3838',nm:'까만 패딩 조끼',p:38,on:'2026-12-12',line:'눈 묻으면 바로 티 나. 털어 줄 사람 옆에 둬.'},
-  vest_pink:{cl:7,col:'#e8a7b0',nm:'딸기우유 패딩 조끼',p:38,on:'2026-12-12',line:'마시는 거 아니야. 몇 번째 말하는지 모르겠네.'},
-  vest_mint:{cl:7,col:'#9fcfbf',nm:'민트 패딩 조끼',p:38,on:'2026-12-12',line:'민트초코 파는 사 가더라. 반민초는 쳐다도 안 보고.'},
-  vest_orange:{cl:7,col:'#e0873a',nm:'귤색 패딩 조끼',p:38,on:'2026-12-12',line:'겨울엔 귤이지. 까먹지 말고 벗어.'},
-  hood_pink:{cl:3,col:'#e3a3ab',nm:'분홍 곰돌이귀 후드',p:32,on:'2026-12-12',line:'이런 곰은 없다고? 여긴 다 있어.'},
-  hood_gray:{cl:3,col:'#9a958f',nm:'회색 곰돌이귀 후드',p:32,on:'2026-12-12',line:'졸려 보인다는 소리 많이 들을 거야. 사실이고.'},
-  hood_honey:{cl:3,col:'#d6a24a',nm:'꿀색 곰돌이귀 후드',p:32,on:'2026-12-12',line:'꿀 색 곰이야. 손에 꿀 묻히고 만지지 마.'},
-  cape_purple:{cl:5,col:'#6b4a8a',nm:'보라 달무리 망토',p:28,on:'2026-12-12',line:'내 색이야. 비싸게 받고 싶은데 참았어.'},
-  cape_snow:{cl:5,col:'#efe6d6',nm:'눈 망토',p:28,on:'2026-12-12',line:'눈 오는 날 두르면 반쯤 사라져.'},
+  vest_cream:{cl:7,col:'#f1e9da',nm:'크림 패딩 조끼',p:38,on:'2099-12-31',line:'빵빵한 조끼야. 팔은 자유, 몸통은 따뜻.'},
+  knit_red:{cl:1,col:'#b8453c',nm:'빨간 니트 스웨터',p:34,on:'2099-12-31',line:'산타 할아버지랑 색 겹쳐. 마주치면 네가 양보해.'},
+  knit_green:{cl:1,col:'#4f7a52',nm:'초록 니트 스웨터',p:34,on:'2099-12-31',line:'솔잎 색이야. 따끔하진 않아. 털실이니까.'},
+  knit_navy:{cl:1,col:'#2f3a63',nm:'남색 니트 스웨터',p:34,on:'2099-12-31',line:'어디 입고 가도 차분해 보여. 속은 몰라도.'},
+  knit_oat:{cl:1,col:'#c9a77c',nm:'오트밀 니트 스웨터',p:34,on:'2099-12-31',line:'보리차 색이야. 입으면 괜히 따뜻한 거 마시고 싶어져.'},
+  vest_black:{cl:7,col:'#3a3838',nm:'까만 패딩 조끼',p:38,on:'2099-12-31',line:'눈 묻으면 바로 티 나. 털어 줄 사람 옆에 둬.'},
+  vest_pink:{cl:7,col:'#e8a7b0',nm:'딸기우유 패딩 조끼',p:38,on:'2099-12-31',line:'마시는 거 아니야. 몇 번째 말하는지 모르겠네.'},
+  vest_mint:{cl:7,col:'#9fcfbf',nm:'민트 패딩 조끼',p:38,on:'2099-12-31',line:'민트초코 파는 사 가더라. 반민초는 쳐다도 안 보고.'},
+  vest_orange:{cl:7,col:'#e0873a',nm:'귤색 패딩 조끼',p:38,on:'2099-12-31',line:'겨울엔 귤이지. 까먹지 말고 벗어.'},
+  hood_pink:{cl:3,col:'#e3a3ab',nm:'분홍 곰돌이귀 후드',p:32,on:'2099-12-31',line:'이런 곰은 없다고? 여긴 다 있어.'},
+  hood_gray:{cl:3,col:'#9a958f',nm:'회색 곰돌이귀 후드',p:32,on:'2099-12-31',line:'졸려 보인다는 소리 많이 들을 거야. 사실이고.'},
+  hood_honey:{cl:3,col:'#d6a24a',nm:'꿀색 곰돌이귀 후드',p:32,on:'2099-12-31',line:'꿀 색 곰이야. 손에 꿀 묻히고 만지지 마.'},
+  cape_purple:{cl:5,col:'#6b4a8a',nm:'보라 달무리 망토',p:28,on:'2099-12-31',line:'내 색이야. 비싸게 받고 싶은데 참았어.'},
+  cape_snow:{cl:5,col:'#efe6d6',nm:'눈 망토',p:28,on:'2099-12-31',line:'눈 오는 날 두르면 반쯤 사라져.'},
   cape_navy:{cl:5,col:'#2b3566',nm:'남색 밤하늘 망토',p:28,on:'2026-12-11',line:'밤하늘 색 망토야. 여긴 늘 다섯 시 반이라 밤이 안 와. 그래서 내가 대신 팔아.'}};
 function ownCl(v){if(!v)return true;const L=Me.d.clo;return Array.isArray(L)?L.includes(v):!!(L&&Object.values(L).includes(v));}
-const CC_OPEN='2026-12-12',CC_POS=[68,71.5,14],CC_CL=[1,7,3,5,6],CC_NM={1:'니트',7:'패딩 조끼',3:'곰귀 후드',5:'망토',6:'더플코트'};
+const CC_OPEN='2099-12-31',ccOn=t=>CC_OPEN<=t||(typeof Me!=='undefined'&&Me.test),CC_POS=[68,71.5,14],CC_CL=[1,7,3,5,6],CC_NM={1:'니트',7:'패딩 조끼',3:'곰귀 후드',5:'망토',6:'더플코트'};
 const RBENCH_SLOT=[[80,68.9],[82.7,74],[85.4,64.1],[87.9,68.4]]; // 미스터리 · 옷 · 잡다구리 2 (가방 버튼에 안 가리게 위쪽만)
 // 만물상 왼쪽 벤치: 가구 진열 (뒷단 고정 4 + 앞단 날마다 4)
 const FURN_DESC={tank1:'물고기 셋이면 꽉 차. 셋이서 친하게 지내라고.',tank2:'아래 장엔 물고기 밥 대신 양말을 넣어도 돼.',tank3:'작은 난파선이 들어 있어. 보물은 없어. 확인했어.',bookcase:'천장까지는 안 닿아. 책은 몇 권 꽂아 뒀어. 읽은 척하기 좋지.',horse:'흔들면 어디로 가는 기분이 들어. 실제론 제자리야. 그게 좋은 거지.',coat:'목도리 하나 모자 하나 걸어 뒀어. 주인은 안 찾으러 오더구먼.',gramo:'판은 하나뿐이야. 그 노래만 나와. 질릴 때쯤 좋아져.',hammock:'누우면 살살 흔들려. 일어나기 싫어지는 건 내 책임 아니야.',daybed:'낮에도 누워도 되는 침대야. 이 마을은 늘 해질녘이니까 언제든 낮잠이지.',vanity:'거울 앞에 앉으면 한 번 더 웃게 돼. 의자는 덤이야.',dtable:'둘이 마주 앉기 딱 좋은 크기야. 혼자면 접시를 두 개 놓든가.',stool:'앉으면 딱 그만큼 편해. 더도 덜도 아니고.',ladder:'올라가는 사다리 아니야. 화분 올려 두는 사다리야. 올라가지 마.',xtree:'작아도 트리는 트리야. 불은 알아서 켜져.',sewing:'발판을 밟으면 드르륵 소리가 나. 실은 안 들어 있어. 마음으로 꿰매.',sled:'눈이 오면 탈 수 있어. …언젠가 오겠지. 담요는 서비스.',curio:'안에 든 건 내가 모은 잡동사니야. 다 같이 팔아. 정은 덤이구먼.',desk:'서랍 하나짜리 책상이야. 편지 쓰기 좋고, 위에 작은 걸 올려 둬도 돼. 숙제는 안 해 준다.',sofa:'둘이 앉으면 딱 좋아. 혼자 앉으면 더 좋고. 이건 취향이야.',mirror:'비춰 보면 오늘도 5시 반 얼굴이야. 매일 같은 얼굴이라 좋지 뭐.',trunk:'어디서 왔는지 모르는 트렁크야. 열어 보진 마. 아무것도 없으니까 실망만 해.',beanbag:'한번 앉으면 못 일어나. 경고했다.',cabinet:'찻잔 보관하는 장이야. 찻잔은 그려진 거라 꺼낼 순 없어. 미안.',bench:'둘이 나란히 앉는 벤치야. 사이에 도토리 하나 정도 놓을 틈은 있어.',bear:'곰인형이야. 모카곰이랑 닮았다고? 본인한텐 말하지 마.',basket:'장작 바구니야. 난로 옆에 두면 그럴듯해. 장작은 진짜 안 타니까 걱정 마.',rocking:'앉아서 흔들흔들하다 보면 잠이 와. 여기선 자도 시간이 안 가니까 손해 볼 것도 없지.',dresser:'서랍이 세 칸이야. 뭘 넣어 둘지는 네 사정이고, 위에는 작은 걸 올려 둬도 돼.',piano:'칠 줄 몰라도 괜찮아. 건반 하나만 눌러도 방이 조금 덜 조용해지거든. 위에 액자 하나 올려 두면 그럴듯하고.',table:'그 테이블? 뭘 올려도 불평 한마디 안 하지. 나보다 낫구먼.',chair:'앉으면 앉아지는 의자야. 그게 다냐고? 의자한테 뭘 더 바라나.',plant:'물 안 줘도 돼. 여긴 시간이 안 가니까 시들 틈이 없어.',side:'협탁이야. 침대 옆에 두면 협탁, 아무 데나 두면 그냥 탁이지.',
@@ -2356,7 +2356,7 @@ const Bench={
     const soldTag=(x,y,k)=>{window.MAPS['b_dx_sold']='deco/sold.webp';return {img:'dx_sold',ar:150/220,cx:x,by:y,w:7+(y-63)*0.18,z:y,fp:[[x-3,y-1],[x+3,y]],deco:'sold',noShadow:1};};window.MAPS['b_dx_sold']='deco/sold.webp';try{rtex('b_dx_sold');}catch(e){}
     PLACES.curio.bld=L.map((k,i)=>{if(SO.includes(k))return soldTag(...BENCH_SLOT[i]);const [x,y]=BENCH_SLOT[i],kk=k.split(':')[0],sw=Math.min(FURN[kk].sw,1.1),w=(6.4+(y-63)*0.2)*(0.62+0.42*sw)*(kk==='win'?0.85:1),key='fx_'+k.replace(':','_');
       window.MAPS['b_'+key]=this.img(k);return {img:key,ar:BENCH_SIDE[kk]?(FURN[kk].ars||FURN[kk].ar):FURN[kk].ar,cx:x,by:y,w:BENCH_SIDE[kk]?w*0.85:w,z:y,fp:[[x-w/2,y-1],[x+w/2,y]],furn:k,rot:Stock.isNew(k),noShadow:1,flip:!!BENCH_SIDE[kk]};}).filter(Boolean);
-    const T=this.rtoday(),day=(Quest.cur&&Quest.cur()||0)+1,td0=Quest.today(),oD=Object.keys(OUT_SHOP).filter(i=>OUT_SHOP[i].on===td0&&!ownCl(i)),oc=oD.length?oD:Object.keys(OUT_SHOP).filter(i=>!OUT_SHOP[i].off&&!OUT_SHOP[i].on&&OUT_SHOP[i].day<=day&&!ownCl(i)),RL=CC_OPEN<=td0?[{k:'myst',img:this.myst()}].concat(T.map(k=>({k}))):[{k:'myst',img:this.myst()},oc.length?{k:'out'+oc[0],img:'out',cl:oc[0]}:null].concat(T.map(k=>({k})));RL.length=4;if(CC_OPEN<=td0){window.MAPS['b_dx_rackcl']='deco/rack_cloth.webp';const [x,y,w]=CC_POS;PLACES.curio.bld.push({img:'dx_rackcl',ar:400/520,cx:x,by:y,w,z:y,fp:[[x-w/2,y-1.2],[x+w/2,y]],deco:'rackcl',noShadow:1});}
+    const T=this.rtoday(),day=(Quest.cur&&Quest.cur()||0)+1,td0=Quest.today(),oD=Object.keys(OUT_SHOP).filter(i=>OUT_SHOP[i].on===td0&&!ownCl(i)),oc=oD.length?oD:Object.keys(OUT_SHOP).filter(i=>!OUT_SHOP[i].off&&!OUT_SHOP[i].on&&OUT_SHOP[i].day<=day&&!ownCl(i)),RL=ccOn(td0)?[{k:'myst',img:this.myst()}].concat(T.map(k=>({k}))):[{k:'myst',img:this.myst()},oc.length?{k:'out'+oc[0],img:'out',cl:oc[0]}:null].concat(T.map(k=>({k})));RL.length=4;if(ccOn(td0)){window.MAPS['b_dx_rackcl']='deco/rack_cloth.webp';const [x,y,w]=CC_POS;PLACES.curio.bld.push({img:'dx_rackcl',ar:400/520,cx:x,by:y,w,z:y,fp:[[x-w/2,y-1.2],[x+w/2,y]],deco:'rackcl',noShadow:1});}
     RL.forEach((o,i)=>{if(!o)return;if(SO.includes(o.k)){PLACES.curio.bld.push(soldTag(...RBENCH_SLOT[i]));return;}const [x,y]=RBENCH_SLOT[i],im=o.img||o.k,ar=o.img==='out'?1:o.img?(o.img==='cloth_gear'?0.797:1.075):DECO[o.k][3],w=(5+(y-63)*0.16)*(o.k==='myst'?1.35:o.k==='starlights'?1.3:1)/Math.max(0.8,Math.sqrt(ar));
       window.MAPS['b_dx_'+im]=im==='out'?'ui/i_dress.webp':'deco/'+im+'.webp';PLACES.curio.bld.push({img:'dx_'+im,ar:im==='out'?1:ar,cx:x,by:y,w,z:y,fp:[[x-w/2,y-1],[x+w/2,y]],deco:o.k,today:o.today,noShadow:1});});},
   dcard(k,today){if(k==='rackcl'){Closet.open();return;}if(k==='sold'){Case.talk('🔮 달무리 · 만물상',[rnd(['그건 네가 사 갔잖아. 벌써 잊었어?','다 팔렸어. 내일 또 들어와. 아마.','빈자리 보면서 아쉬워하지 마. 내일이면 또 채워져.'])]);return;}if(k==='myst'&&this.myst()!=='cloth_gear'){const mk=this.mystK(),d=DECO[mk];
@@ -2374,11 +2374,11 @@ const Bench={
         if(X.buy){const rv=X.buy();if(rv&&rv.img){src=rv.img;nm=rv.nm;}draw(rv&&rv.line||X.done,1);return;}const [kk,v]=k.split(':');R.inv.push(kk==='win'?{k:'win',v}:{k:kk});Me.save();Me.log(`만물상에서 ${nm}를 샀다. 텐트 꾸미기 메뉴에 들어갔다.`,'furn'+Date.now());Stock.log(k);draw('텐트 꾸미기 메뉴에 넣어 뒀어. 들고 가는 건 내가 안 봤어.',1);Bench.sell(k);};};
     draw(X.line||FURN_DESC[k]||'좋은 물건이야. 아마.');el.classList.add('on');}};
 const Closet={cl:0,id:null,line:null,
-  list(){const t=Quest.today();return Object.keys(OUT_SHOP).filter(i=>{const S=OUT_SHOP[i];return !S.off&&(!S.on||S.on<=t);});},
+  list(){const t=Quest.today();return Object.keys(OUT_SHOP).filter(i=>{const S=OUT_SHOP[i];return !S.off&&(!S.on||S.on<=t||(Me.test&&S.on===CC_OPEN));});},
   open(){Snd.syn&&Snd.syn('tap');const L=this.list();if(!this.cl||!L.some(i=>OUT_SHOP[i].cl===this.cl))this.cl=CC_CL.find(c=>L.some(i=>OUT_SHOP[i].cl===c));this.id=null;this.line=null;
     let el=document.getElementById('ccor');if(!el){el=document.createElement('div');el.id='ccor';document.body.appendChild(el);el.addEventListener('pointerup',e=>{if(e.target===el)el.classList.remove('on');});}this.el=el;this.draw();el.classList.add('on');},
   draw(){const L=this.list(),t=Quest.today(),cls=CC_CL.filter(c=>L.some(i=>OUT_SHOP[i].cl===c)),items=L.filter(i=>OUT_SHOP[i].cl===this.cl);if(!items.includes(this.id))this.id=items.find(i=>!ownCl(i))||items[0];
-    const id=this.id,S=OUT_SHOP[id],own=ownCl(id),nw=i=>OUT_SHOP[i].on===t;
+    const id=this.id,S=OUT_SHOP[id],own=ownCl(id),nw=i=>OUT_SHOP[i].on===t||OUT_SHOP[i].on===CC_OPEN;
     this.el.innerHTML=`<div class="c"><div class="tg">🔮 달무리 · 만물상 옷 코너</div><div class="tb">${cls.map(c=>`<button data-c="${c}" class="${c===this.cl?'on':''}">${CC_NM[c]}${L.some(i=>OUT_SHOP[i].cl===c&&nw(i)&&!ownCl(i))?'<i></i>':''}</button>`).join('')}</div>
       <img src="deco/out_${id}.webp" alt=""><b>${esc(S.nm)}${nw(id)?' <em>신상</em>':''}</b><p>“${esc(this.line||S.line)}”</p>
       <div class="ch">${items.map(i=>`<button data-i="${i}" class="${i===id?'on':''}" style="background:${OUT_SHOP[i].col}">${ownCl(i)?'✓':''}</button>`).join('')}</div>
@@ -4279,7 +4279,7 @@ if(window.visualViewport){const vv=visualViewport,fix=()=>{const kb=Math.max(0,i
     if(kb>80){const top=vv.offsetTop+vv.height;ch.style.bottom='auto';ch.style.top=(top-ch.offsetHeight-8)+'px';if(tk){tk.style.top=(vv.offsetTop+12)+'px';tk.style.bottom='auto';tk.style.height=Math.max(120,vv.height-ch.offsetHeight-32)+'px';}}
     else{ch.style.top='';ch.style.bottom='';if(tk){tk.style.top='';tk.style.bottom='';tk.style.height='';}}};vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);setInterval(fix,400);}
 // 새 버전 알림: 열어 둔 채로 있으면 예전 버전이 남아 있으니, 새 버전이 올라오면 새로고침 버튼을 띄움
-const APP_V='v1212a';
+const APP_V='v1212b';
 setInterval(()=>{fetch('index.html?u='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/>(v\d{4}[a-z]*)</);if(m&&m[1]!==APP_V&&!document.getElementById('newV')){const b=document.createElement('button');b.id='newV';b.textContent='✨ 새 버전이 나왔어 · 눌러서 새로고침';b.onclick=()=>{location.replace(location.pathname+'?v='+m[1]+location.hash);};document.body.appendChild(b);}}).catch(()=>{});},120000);
 // 앱 나갔다 오면 소리 다시 켜기 (아이폰은 화면을 한 번 눌러야 켜짐)
 {const wake=()=>{try{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume();}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});addEventListener('pageshow',wake);addEventListener('focus',wake);document.addEventListener('pointerdown',wake,true);}
